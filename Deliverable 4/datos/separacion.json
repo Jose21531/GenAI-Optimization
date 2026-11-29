@@ -1,0 +1,283 @@
+{
+ "medida": "Jaccard de trigramas de palabras",
+ "maximo_por_conjunto": {
+  "benchmark": 0.036,
+  "diagnostico": 0.008,
+  "desarrollo": 0.051
+ },
+ "detalle": [
+  {
+   "id": "dev06",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.051,
+   "par_mas_cercano": "F02_14",
+   "familia_mas_cercana": "diet"
+  },
+  {
+   "id": "dev01",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.041,
+   "par_mas_cercano": "F02_04",
+   "familia_mas_cercana": "diet"
+  },
+  {
+   "id": "opt_16",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.036,
+   "par_mas_cercano": "F11_12",
+   "familia_mas_cercana": "multicommodity_flow"
+  },
+  {
+   "id": "opt_06",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.034,
+   "par_mas_cercano": "F04_02",
+   "familia_mas_cercana": "multi_product_blending"
+  },
+  {
+   "id": "dev08",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.034,
+   "par_mas_cercano": "F02_04",
+   "familia_mas_cercana": "diet"
+  },
+  {
+   "id": "opt_05",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.03,
+   "par_mas_cercano": "F28_09",
+   "familia_mas_cercana": "cyclic_workforce_staffing"
+  },
+  {
+   "id": "opt_17",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.027,
+   "par_mas_cercano": "F41_10",
+   "familia_mas_cercana": "minimum_spanning_tree_flow"
+  },
+  {
+   "id": "dev05",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.027,
+   "par_mas_cercano": "F28_05",
+   "familia_mas_cercana": "cyclic_workforce_staffing"
+  },
+  {
+   "id": "dev07",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.025,
+   "par_mas_cercano": "F40_14",
+   "familia_mas_cercana": "minimum_weight_vertex_cover"
+  },
+  {
+   "id": "opt_13",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.023,
+   "par_mas_cercano": "F10_09",
+   "familia_mas_cercana": "shortest_path"
+  },
+  {
+   "id": "opt_15",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.02,
+   "par_mas_cercano": "F05_02",
+   "familia_mas_cercana": "balanced_transportation"
+  },
+  {
+   "id": "dev04",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.02,
+   "par_mas_cercano": "F26_21",
+   "familia_mas_cercana": "project_selection_conflicts"
+  },
+  {
+   "id": "opt_21",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.019,
+   "par_mas_cercano": "F36_02",
+   "familia_mas_cercana": "cutting_stock_patterns"
+  },
+  {
+   "id": "opt_14",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.017,
+   "par_mas_cercano": "F09_01",
+   "familia_mas_cercana": "maximum_flow"
+  },
+  {
+   "id": "opt_22",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.017,
+   "par_mas_cercano": "F31_04",
+   "familia_mas_cercana": "capacitated_lot_sizing"
+  },
+  {
+   "id": "opt_30",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.013,
+   "par_mas_cercano": "F47_02",
+   "familia_mas_cercana": "project_scheduling_disjunctive_resource"
+  },
+  {
+   "id": "opt_07",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.012,
+   "par_mas_cercano": "F24_04",
+   "familia_mas_cercana": "capital_budgeting"
+  },
+  {
+   "id": "dev03",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.012,
+   "par_mas_cercano": "F05_02",
+   "familia_mas_cercana": "balanced_transportation"
+  },
+  {
+   "id": "dev02",
+   "conjunto": "desarrollo",
+   "max_jaccard": 0.011,
+   "par_mas_cercano": "F40_14",
+   "familia_mas_cercana": "minimum_weight_vertex_cover"
+  },
+  {
+   "id": "opt_11",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.01,
+   "par_mas_cercano": "F12_03",
+   "familia_mas_cercana": "assignment"
+  },
+  {
+   "id": "opt_20",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.01,
+   "par_mas_cercano": "F46_13",
+   "familia_mas_cercana": "job_shop_scheduling"
+  },
+  {
+   "id": "opt_01",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F27_17",
+   "familia_mas_cercana": "advertising_media"
+  },
+  {
+   "id": "opt_04",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F01_12",
+   "familia_mas_cercana": "product_mix"
+  },
+  {
+   "id": "opt_09",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F14_19",
+   "familia_mas_cercana": "uncapacitated_facility_location"
+  },
+  {
+   "id": "opt_18",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F10_09",
+   "familia_mas_cercana": "shortest_path"
+  },
+  {
+   "id": "opt_19",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F13_15",
+   "familia_mas_cercana": "generalized_assignment"
+  },
+  {
+   "id": "opt_24",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F07_13",
+   "familia_mas_cercana": "transshipment"
+  },
+  {
+   "id": "opt_26",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F19_03",
+   "familia_mas_cercana": "maximum_coverage"
+  },
+  {
+   "id": "opt_27",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.009,
+   "par_mas_cercano": "F34_11",
+   "familia_mas_cercana": "supplier_selection"
+  },
+  {
+   "id": "diagnostic_oftalmo",
+   "conjunto": "diagnostico",
+   "max_jaccard": 0.008,
+   "par_mas_cercano": "F17_06",
+   "familia_mas_cercana": "p_center"
+  },
+  {
+   "id": "opt_29",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.007,
+   "par_mas_cercano": "F22_21",
+   "familia_mas_cercana": "binary_knapsack"
+  },
+  {
+   "id": "opt_02",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.006,
+   "par_mas_cercano": "F09_01",
+   "familia_mas_cercana": "maximum_flow"
+  },
+  {
+   "id": "opt_03",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.006,
+   "par_mas_cercano": "F27_08",
+   "familia_mas_cercana": "advertising_media"
+  },
+  {
+   "id": "opt_10",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.005,
+   "par_mas_cercano": "F43_07",
+   "familia_mas_cercana": "capacitated_vehicle_routing"
+  },
+  {
+   "id": "opt_23",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.005,
+   "par_mas_cercano": "F48_03",
+   "familia_mas_cercana": "battery_dispatch"
+  },
+  {
+   "id": "opt_28",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.005,
+   "par_mas_cercano": "F35_07",
+   "familia_mas_cercana": "machine_activation_assignment"
+  },
+  {
+   "id": "opt_08",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.003,
+   "par_mas_cercano": "F17_12",
+   "familia_mas_cercana": "p_center"
+  },
+  {
+   "id": "opt_12",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.003,
+   "par_mas_cercano": "F06_02",
+   "familia_mas_cercana": "capacitated_transportation"
+  },
+  {
+   "id": "opt_25",
+   "conjunto": "benchmark",
+   "max_jaccard": 0.003,
+   "par_mas_cercano": "F41_10",
+   "familia_mas_cercana": "minimum_spanning_tree_flow"
+  }
+ ]
+}

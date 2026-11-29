@@ -54,3 +54,11 @@ Estos chequeos verifican presencia y consistencia sintáctica. Que un parámetro
 | C · Verificación y evaluación | Rayén | `agents/verificador.py`, su prompt, `tools/audit_model.py` y `eval/` |
 
 José integra el cierre de la Entrega 3 y revisa el diff y las pruebas antes de publicar. Los módulos, prompts y la configuración de generación fijados en `v3-freeze` conservan sus bytes durante la medición; el cuaderno, evaluador, documentación e informe pueden completarse sin alterar esa configuración. Para el desarrollo local se usa `MockLLM`; las corridas reales se realizan en Colab T4.
+
+## Entrega 4
+
+- El trabajo nuevo vive en `Deliverable 4/`. `Deliverable 3/` no se modifica: su procedencia está atada a `v3-freeze`.
+- **Agente afinado: el Formulador**, con el adapter QLoRA de la Entrega 2, sin reentrenar. Se descarga de Hugging Face (`sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión fijada en la configuración) y se verifica su SHA-256.
+- **Experimento: el Analista corre en Qwen3-1.7B** con thinking encendido o apagado (`config/e4_thinking_on.yaml` y `e4_thinking_off.yaml`). Es la única excepción a "un solo modelo"; Formulador y Verificador siguen en Qwen2.5-1.5B como en la Entrega 3.
+- El sistema se congeló con el tag `v4-freeze` antes de las corridas oficiales. No se cambian módulos, prompts ni configuración usados por `run_e4.py` sin registrarlo en `Deliverable 4/docs/bitacora.md`.
+- Toda decisión o cambio se agrega con fecha a `Deliverable 4/docs/bitacora.md`; las entradas anteriores no se reescriben.
