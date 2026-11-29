@@ -119,3 +119,10 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 - **Pendiente menor.** La ficha publicada en HF todavía muestra `<este repositorio>` en el ejemplo de uso. La versión corregida está en `hf/MODEL_CARD.md`; se sube al volver a correr el script de publicación.
 
 **Actualización de la ficha (29-11, noche).** Se volvió a publicar para corregir el ejemplo de uso de la ficha. La revisión vigente es `85719584b6bdcc6fc2efe57646d6a75003918182`, con los mismos hashes de pesos; las configuraciones y la prueba se fijaron a ella. Carpeta compartida por José (`fine_tune_optimizacion`): solo contiene `ejercicios_1050.md`, una versión anterior del corpus (26-09) con otro formato, que no se usó en el entrenamiento final, y subcarpetas sin archivos legibles. No trae el historial de pérdida, así que se corre `colab/01_curva_perdida.ipynb`.
+
+## 29-11-2026 (noche) · Evaluador de la Entrega 4
+
+- `evaluacion/evaluar_e4.py` aplica FOM-5 v2 con el juez, la calibración y la agregación de la Entrega 3, sin cambios (importa `Deliverable 3/eval` en solo lectura). Juzga las 15 respuestas de `thinking_on` y las 15 de `thinking_off`, guarda un juicio por línea y reanuda por ID.
+- `summarize` calcula las medias de las cinco filas de la tabla: control (prompt directo, E1), QLoRA (E2), tres agentes `full` (E3), Qwen3 sin thinking y Qwen3 con thinking. Agrega las diferencias pareadas con IC bootstrap (`thinking_on` frente a `off` y cada una frente a las filas archivadas), los estados de generación y las **métricas del Analista** desde las trazas: análisis válidos, fallos de formato, requisitos, tokens de razonamiento, cortes forzados y tiempo.
+- Acepta varias carpetas por configuración, por si los 15 casos se reparten entre cuentas, y rechaza casos duplicados o faltantes. Se probó sin GPU con las salidas archivadas de la Entrega 3.
+- Cuaderno: `colab/03_evaluar_juez.ipynb`, unos 30–40 minutos en una T4.
