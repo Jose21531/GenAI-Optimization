@@ -144,7 +144,10 @@ class _RecordingLLM:
                    input={"prompt": actual_prompt, "stage": stage, "max_new_tokens": limit})
         started = time.perf_counter()
         try:
-            kwargs = {"max_new_tokens": limit} if "max_new_tokens" in inspect.signature(self.llm.generate).parameters else {}
+            accepted = inspect.signature(self.llm.generate).parameters
+            kwargs = {"max_new_tokens": limit} if "max_new_tokens" in accepted else {}
+            if "stage" in accepted:  # Entrega 4: el enrutador elige el modelo según la etapa
+                kwargs["stage"] = stage
             raw = self.llm.generate(actual_prompt, adapter_on, **kwargs)
             if not isinstance(raw, str):
                 raise TypeError("generate debe devolver texto")
@@ -165,9 +168,15 @@ class _RecordingLLM:
         tokens_in, tokens_out = metric("tokens_in"), metric("tokens_out")
         state.tokens += (tokens_in or 0) + (tokens_out or 0)
         state.latency += elapsed
+        output = {"raw": raw, "stage": stage, "reached_limit": metric("reached_limit")}
+        # Entrega 4: el razonamiento del modo thinking queda en la traza, separado de la respuesta.
+        if metric("model"):
+            output["model"] = metric("model")
+        if metric("thinking") is not None:
+            output.update(thinking=metric("thinking"), thinking_tokens=metric("thinking_tokens"),
+                          answer_tokens=metric("answer_tokens"), forced_stop=metric("forced_stop"))
         state.emit(self.actor, "respuesta", prompt_version=self.version, adapter_on=adapter_on,
-                   output={"raw": raw, "stage": stage, "reached_limit": metric("reached_limit")},
-                   tokens_in=tokens_in, tokens_out=tokens_out, latency_ms=elapsed)
+                   output=output, tokens_in=tokens_in, tokens_out=tokens_out, latency_ms=elapsed)
         return raw
 
 

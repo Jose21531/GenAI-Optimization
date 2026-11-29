@@ -151,7 +151,7 @@ El camino crítico es T2 → T3 → T4 → T5 → T12. T2 debe quedar listo el 2
 | # | Tarea | Estado | Horas | Depende |
 |---|---|---|---:|---|
 | T1 | Fuente del corpus: ChatGPT GPT-5.6 (José), desde ejercicios de Optimización; sin script | **hecha** | 0,2 | — |
-| T2 | En `sistema/`: enrutador por rol (Analista → Qwen3), thinking en dos fases, razonamiento en la traza, `data` dict→lista, configuraciones `thinking_on`/`thinking_off` y pruebas MockLLM | copia hecha (151 pruebas OK); falta el código | 3–4 | — |
+| T2 | En `sistema/`: enrutador por rol (Analista → Qwen3), thinking en dos fases, razonamiento en la traza, `data` dict→lista, configuraciones `thinking_on`/`thinking_off` y pruebas MockLLM | **hecha** (161 pruebas OK); falta la prueba real en T4 | 3–4 | — |
 | T3 | Analista en los 8 `dev_cases` con el sistema completo, en T4 fp16; fijar el presupuesto y crear el tag `v4-freeze` | 2 pruebas locales hechas (sección 8) | 1,5 + GPU | T2 |
 | T4 | Series oficiales `opt_01`–`opt_15` con thinking on y off, en dos cuentas T4 | pendiente | ~2 h GPU c/u | T3 |
 | T5 | Juez FOM-5 v2 sobre las 30 respuestas y resumen pareado contra las filas archivadas (script nuevo que reutiliza `Deliverable 3/eval`) | pendiente | 2 + 0,5 GPU | T4 |

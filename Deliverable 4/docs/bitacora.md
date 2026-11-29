@@ -90,3 +90,13 @@ Sebastián compartió un documento de contexto (estado al 29-11, commit `050e57d
 - **Validación en el desarrollo.** En el piloto de QLoRA hubo una partición por familia: 40 familias de entrenamiento (840 pares) y 10 de validación (210): F05, F11, F17, F21, F27, F31, F38, F43, F47 y F49. El entrenamiento final usó los 1050 pares sin validación interna.
 - **Métricas del entrenamiento final.** `train_loss` final 0,1054 y torch 2.11.0+cu128. Existen `results/colab/final/user_only_run01/manifest.json` y `clean_delivery/Deliverable 2/evidence/train_metrics.json`, en la copia de trabajo de José, no en el repo. **Si `train_metrics.json` trae la pérdida por paso, no hace falta repetir el entrenamiento.**
 - **Archivos pedidos a José:** el ZIP del paquete, `train_metrics.json`, `manifest.json` y `dataset_review.md`.
+
+**Confirmado el 29-11:** la auditoría de las 50 familias (38 aprobadas, 12 corregidas) la hizo José, integrante del equipo. Se declara como la revisión manual que exige el PDF; lo que siga dudoso se marca y lo revisa Sebastián.
+
+## 29-11-2026 (noche) · Enrutador por rol (T2)
+
+- **Qué es.** El sistema de la Entrega 3 cargaba un solo modelo y los tres agentes le hablaban a ese. Ahora hay dos modelos cargados a la vez. `RoleRouter` (`sistema/model.py`) mira la etapa de cada llamada: las del Analista van a **Qwen3-1.7B** (`Qwen3Analyst`, con thinking en dos fases y tope de 4096) y las del Formulador y el Verificador a **Qwen2.5-1.5B**, con el adapter según la etapa, como en `v3-freeze`.
+- **Orquestador.** Le pasa la etapa al modelo cuando este la acepta. Guarda dentro del evento `respuesta` el modelo que contestó y, si hubo thinking, el razonamiento, sus tokens y si se forzó el cierre. No se cambió `schemas.py`.
+- **Configuraciones.** `config/e4_thinking_on.yaml` y `config/e4_thinking_off.yaml` son copias de `frozen.yaml` con un bloque `analyst_model`; solo difieren en `thinking`.
+- **Lanzador.** `run_e4.py`: modos `development` (8 casos), `official` (`opt_01`–`opt_15`) y `diagnostic`. Guarda la identidad (hashes de código, configuración, prompts y entradas) y reanuda por ID. No usa la procedencia de la Entrega 3, que está atada a `v3-freeze`.
+- **Pruebas.** 6 nuevas en `tests/test_router_e4.py`; en total pasan 161. La corrida real con los dos modelos no cabe en la GPU de 4 GB local, así que la primera prueba real va en Colab (`colab/02_sistema_thinking.ipynb`).
