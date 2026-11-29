@@ -1,0 +1,872 @@
+﻿id,variant,evaluation_identity,candidate,candidate_sha256,generation_status,rounds,clarifications,tool_calls,tokens_total,latency_ms_total,score_fom5_v2,decision_domains_v2,objective_v2,constraints_logic_v2,algebra_validity_v2,generalization_v2,requirement_coverage_v2,objective_coverage,constraint_coverage,domain_coverage,judge_v2_raw,judge_model,judge_input_tokens,judge_output_tokens,judge_latency_sec,fatal_errors_v2,execution_kind
+opt_01,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): medios de comunicación.
+\(C\): tipos de contactos.
+
+Parámetros:
+\(p_i\): costo de una unidad de la medición \(i\).
+\(v_{ci}\): beneficio del contacto tipo \(c\) producido por una unidad de la medición \(i\).
+\(B\): presupuesto.
+\(u_i\): límite de compras para la medición \(i\).
+
+Variables de decisión:
+\(x_i\in\mathbb Z^{+}\): número de unidades de la medición \(i\) contratadas.
+
+Función objetivo:
+\[
+\min \sum_{i\in I}p_ix_i
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}v_{ci}x_i\ge B \qquad \forall c\in C
+\]
+\[
+\sum_{i\in I}p_ix_i\le B
+\]
+\[
+\sum_{i\in I}u_ix_i\le u
+\qquad \forall i\in I
+\]
+\[
+x_i\le u_i \qquad \forall i\in I
+\]
+\[
+x_i\le 10 \qquad \forall i\in I
+\]
+\[
+x_i\le 12 \qquad \forall i\in I
+\]",c0be6cff7152e98b3cc0a0a7ece43877ce56e4b7bff3edf241e4cffc4a7d48aa,presupuesto_agotado,1,0,1,13462,93027.61607299975,1.0,0.0,5.0,0.0,0.0,0.0,0.2,1.0,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""met"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 0,
+    ""objective"": 5,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La restricción R2 está incorrecta: la suma de contactos debe ser mayor o igual a los mínimos por grupo (60 para jóvenes y 50 para adultos), no a B (110)."", ""La restricción R3 está incorrecta: la suma de costos debe ser menor o igual al presupuesto B=110, pero se reescribe como una restricción de contactos."", ""La restricción R4 está incorrecta: se incluyen restricciones redundantes y no se respetan los límites específicos por medio (10, 12, 9)."", ""La restricción R5 está incorrecta: se define x_i ≤ u_i, pero u_i no está definido correctamente y se incluyen restricciones adicionales no coherentes con el enunciado.""]
+}",Qwen/Qwen3-14B,1532,293,41.42927527599977,"[""La restricción R2 está incorrecta: la suma de contactos debe ser mayor o igual a los mínimos por grupo (60 para jóvenes y 50 para adultos), no a B (110)."", ""La restricción R3 está incorrecta: la suma de costos debe ser menor o igual al presupuesto B=110, pero se reescribe como una restricción de contactos."", ""La restricción R4 está incorrecta: se incluyen restricciones redundantes y no se respetan los límites específicos por medio (10, 12, 9)."", ""La restricción R5 está incorrecta: se define x_i ≤ u_i, pero u_i no está definido correctamente y se incluyen restricciones adicionales no coherentes con el enunciado.""]",real
+opt_02,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): tipos de artículo.
+\(K\): estado de la máquina.
+\(H\): disponibilidad de mano de obra extraordinaria.
+
+Parámetros:
+\(c_i\): ganancia unitaria del artículo \(i\).
+\(a_{ik}\): requerimiento del recurso \(k\) de un artículo \(i\).
+\(b_k\): disponibilidad del recurso \(k\).
+\(u_i\): oferta máxima del artículo \(i\).
+\(p\): costo unitario de una hora extraordinaria.
+\(L,H\): límites inferior y superior de disponibilidad de mano de obra.
+
+Variables de decisión:
+\(x_i\ge0\): cantidad del artículo \(i\).
+\(y_k\in\mathbb Z_{\ge0}\): horas de mano de obra extraordinaria asignadas al recurso \(k\).
+
+Función objetivo:
+\[
+\max \sum_{i\in I}c_ix_i
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}a_{ik}x_i\le b_k \qquad \forall k\in K
+\]
+\[
+\sum_{i\in I}a_{ik}x_i\le u_i-L+y_k \qquad \forall i\in I,\ \forall k\in K
+\]
+\[
+x_i\le L \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}a_{ik}x_i+\frac{py_k}{10}\le b_k \qquad \forall k\in K
+\]",96005fa8555b4140659a8f429e0e1012b57edc9b5126e9a44252dc02fee6b187,fallo_formato,0,0,0,7452,50765.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong"",
+    ""R6"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 2,
+    ""objective"": 2,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La formulación no incluye la reducción del costo de horas extraordinarias en la función objetivo"", ""No se modela correctamente la relación entre horas extraordinarias y disponibilidad de trabajo"", ""Las restricciones no reflejan adecuadamente los límites de recursos y demanda"", ""La variable de horas extraordinarias está mal definida y usada de forma inconsistente"", ""Falta la restricción de mínimo de producción para C""]
+}",Qwen/Qwen3-14B,1626,212,31.205064154999945,"[""La formulación no incluye la reducción del costo de horas extraordinarias en la función objetivo"", ""No se modela correctamente la relación entre horas extraordinarias y disponibilidad de trabajo"", ""Las restricciones no reflejan adecuadamente los límites de recursos y demanda"", ""La variable de horas extraordinarias está mal definida y usada de forma inconsistente"", ""Falta la restricción de mínimo de producción para C""]",real
+opt_03,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): tipos de paquetes.
+\(K\): estados de inventario disponibles.
+
+Parámetros:
+\(s_i\): cantidad requerida del ítem \(i\) en el paquete básico.
+\(u_i\): cantidad requerida del ítem \(i\) en el paquete no básico.
+\(w_i\): cantidad requerida del ítem \(i\) en el paquete avanzado.
+\(c_{ik}\): costo del ítem \(i\) en el estado \(k\).
+\(b_k\): oferta mínima del ítem \(i\) en el estado \(k\).
+\(B\): monto disponible.
+
+Variables de decisión:
+\(x_{ik}\in\mathbb Z_{\ge0}\): número del paquete \(i\) vendido en el estado \(k\).
+
+Función objetivo:
+\[
+\max \sum_{i\in I}\sum_{k\in K}(c_{ik}x_{ik})
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}x_{ik}\le B \qquad \forall k\in K
+\]
+\[
+\sum_{k\in K}s_ix_{ik}\le S \qquad \forall i\in I
+\]
+\[
+\sum_{k\in K}u_ix_{ik}\le U \qquad \forall i\in I
+\]
+\[
+\sum_{k\in K}w_ix_{ik}\le W \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}x_{ik}-\sum_{i\in I}x_{ik-1}\le b_k-B \qquad \forall i\in I,\ \forall k\in K
+\]
+\[
+x_{ik}\ge b_k-x_{ik-1}+B \qquad \forall i\in I,\ \forall k\in K
+\]
+\[
+\sum_{i\in I}x_{ik}-S_i \le 0 \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}x_{ik}-U_i \le 0 \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}x_{ik}-W_i \le 0 \qquad \forall i\in I
+\]
+\[
+x_{ik} \in \mathbb{Z}_{\ge 0} \qquad \forall i\in I,\ \forall k\in K
+\]",1dc3e40d059b13a6e211e15cfaaccd3cf0d46a7ff587d2e1003a93f9684c2f83,presupuesto_agotado,1,0,2,18304,144969.36690400005,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""missing"",
+    ""R5"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 0,
+    ""objective"": 0,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [
+    ""La función objetivo está definida como maximizar el costo en lugar del margen, lo cual es incorrecto."",
+    ""Las variables de decisión están definidas de manera confusa y no reflejan correctamente los paquetes y sus componentes."",
+    ""Las restricciones de inventario no están correctamente formuladas y no reflejan la composición de los paquetes."",
+    ""No se incluyen las restricciones de demanda máxima ni el mínimo de paquetes básicos."",
+    ""Las variables no están correctamente definidas como enteras no negativas.""
+  ]
+}",Qwen/Qwen3-14B,1802,235,35.24175854999976,"[""La función objetivo está definida como maximizar el costo en lugar del margen, lo cual es incorrecto."", ""Las variables de decisión están definidas de manera confusa y no reflejan correctamente los paquetes y sus componentes."", ""Las restricciones de inventario no están correctamente formuladas y no reflejan la composición de los paquetes."", ""No se incluyen las restricciones de demanda máxima ni el mínimo de paquetes básicos."", ""Las variables no están correctamente definidas como enteras no negativas.""]",real
+opt_04,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): grados de naranja.
+\(P\): tipos de producto (fruta fresca, jugo).
+
+Parámetros:
+\(b_i\): capacidad disponible del grado \(i\).
+\(c_p\): costo unitario del producto \(p\).
+\(u_p\): requerimiento mínimo de calidad del producto \(p\).
+\(L_{ip},U_{ip}\): límites inferior y superior de disponibilidad del grado \(i\) del producto \(p\).
+\(u_{fp},u_{gp}\): límites inferior y superior de producción del producto \(p\).
+\(L_{ip}',U_{ip}'\): límites inferiores y superiores de calidad del grado \(i\) del producto \(p\).
+
+Variables de decisión:
+\(x_{ip}\in\mathbb Z^{+}: \) cantidad del grado \(i\) enviada al producto \(p\).
+
+Función objetivo:
+\[
+\max \sum_{i\in I}\sum_{p\in P}c_px_{ip}
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}x_{ip}\le b_i \qquad \forall p\in P
+\]
+\[
+\frac{\sum_{i\in I}cx_{ip}}{u_p}\ge u_{fp} \qquad \forall p\in P
+\]
+\[
+\frac{\sum_{i\in I}cx_{ip}}{g_p}\ge u_{gp} \qquad \forall p\in P
+\]
+\[
+L_{ip}x_{ip}\le u_{ip}x_{ip}\le U_{ip}x_{ip}\qquad \forall i\in I,\ \forall p\in P
+\]
+\[
+L'_{ip}x_{ip}\le u'_{ip}x_{ip}\le U'_{ip}x_{ip}\qquad \forall i\in I,\ \forall p\in P
+\]",d544304eb2b7668795fa8a26403817dffa030be1cd591e9e007fc72641162f0b,fallo_formato,1,0,1,15440,148230.15906299965,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 0,
+    ""objective"": 0,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La formulación presenta múltiples errores esenciales: objetivo incorrecto, restricciones mal definidas, condiciones de calidad no linealizadas correctamente, dominios de variables incorrectos y parámetros no coherentes con el enunciado.""]
+}",Qwen/Qwen3-14B,1687,165,25.139846662999844,"[""La formulación presenta múltiples errores esenciales: objetivo incorrecto, restricciones mal definidas, condiciones de calidad no linealizadas correctamente, dominios de variables incorrectos y parámetros no coherentes con el enunciado.""]",real
+opt_05,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): días de la semana.
+\(S\): siete patrones de inicio disponibles.
+
+Parámetros:
+\(c_{is}\): costo por vendedor del patrón \(s\) el día \(i\).
+\(b_i\): mínimo requerimiento de vendedores del día \(i\).
+\(B\): máximo número de vendedores a contratar.
+
+Variables de decisión:
+\(x_{is}\in\{0,1\}\): vale 1 si se contrata el vendedor \(s\) el día \(i\).
+
+Función objetivo:
+\[
+\min \sum_{i\in I}\sum_{s\in S} c_{is}x_{is}
+\]
+
+Restricciones:
+\[
+\sum_{s\in S}x_{is}\ge b_i \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}x_{is}\le B \qquad \forall s\in S
+\]
+\[
+\sum_{s\in S}x_{is}\le 7 \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}x_{is}\ge \sum_{s\in S}b_s x_{is} \qquad \forall s\in S
+\]",3a2a8378ef2b161c00293f81323e5770616345da3bf732433e1a9a8dd15d6f77,presupuesto_agotado,1,0,0,12798,84362.8,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 0,
+    ""objective"": 0,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [
+    ""La variable de decisión está mal definida: x_{is} representa contratar un vendedor en el día i con patrón s, no un vendedor que inicia en s."",
+    ""La función objetivo está mal definida: el costo depende del patrón de inicio, no de cada día individual."",
+    ""Las restricciones no modelan correctamente la cobertura cíclica de 5 días trabajados y 2 libres."",
+    ""La restricción de máximo total de vendedores está mal definida y no corresponde al problema.""
+  ]
+}",Qwen/Qwen3-14B,1512,226,32.44910526400008,"[""La variable de decisión está mal definida: x_{is} representa contratar un vendedor en el día i con patrón s, no un vendedor que inicia en s."", ""La función objetivo está mal definida: el costo depende del patrón de inicio, no de cada día individual."", ""Las restricciones no modelan correctamente la cobertura cíclica de 5 días trabajados y 2 libres."", ""La restricción de máximo total de vendedores está mal definida y no corresponde al problema.""]",real
+opt_06,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): ingredientes.
+\(P\): proteínas.
+\(F\): fibras.
+
+Parámetros:
+\(c_i\): costo por unidad del ingrediente \(i\in I\).
+\(a_{pi}\): cantidad de proteína en una unidad del ingrediente \(i\) para la fórmula \(p\).
+\(b_{fi}\): cantidad de fibra en una unidad del ingrediente \(i\) para la fórmula \(p\).
+\(u_p\): disponibilidad total del ingrediente \(i\) para la fórmula \(p\).
+\(w_{pi}\): requerimiento mínimo de proteína y máximo de fibra en la fórmula \(p\) de ese ingrediente.
+
+Variables de decisión:
+\(x_{ip}\ge0\): cantidad del ingrediente \(i\) usado en la fórmula \(p\).
+
+Función objetivo:
+\[
+\min \sum_{p\in P}\sum_{i\in I}c_ix_{ip}
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}a_{pi}x_{ip}=u_p \qquad \forall p\in P
+\]
+\[
+\sum_{i\in I}b_{fi}x_{ip}\le w_{pi} \qquad \forall p\in P
+\]",28769d266e484f0b825e0f00a6f74b5c4b8a7d1b19e49dd578f87d4d7bcc7f4a,fallo_formato,0,0,0,8121,59638.2,2.35,5.0,5.0,0.0,2.0,2.0,0.3333333333333333,1.0,0.0,1.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""met"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong"",
+    ""R6"": ""met""
+  },
+  ""scores"": {
+    ""decision_domains"": 5,
+    ""objective"": 5,
+    ""constraints_logic"": 2,
+    ""algebra_validity"": 2,
+    ""generalization"": 2
+  },
+  ""fatal_errors"": [""Restricciones R2, R3, R4 y R5 están incorrectamente formuladas o no representan el problema original. Las restricciones de cantidad exacta, uso compartido de ingredientes, proteína mínima y fibra máxima no se modelan correctamente en la respuesta.""]
+}",Qwen/Qwen3-14B,1643,182,27.211256006999974,"[""Restricciones R2, R3, R4 y R5 están incorrectamente formuladas o no representan el problema original. Las restricciones de cantidad exacta, uso compartido de ingredientes, proteína mínima y fibra máxima no se modelan correctamente en la respuesta.""]",real
+opt_07,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): proyectos.
+\(T\): períodos presupuestarios.
+
+Parámetros:
+\(b_i\): costo del proyecto \(i\).
+\(d_i\): beneficio del proyecto \(i\) en el período \(t\).
+\(s_i\): presupuesto disponible del proyecto \(i\) en el período \(t\).
+\(r_i\): presupuesto disponible del proyecto \(i\) en el período \(t\).
+\(p_i\): presupuesto disponible del proyecto \(i\) en el período \(t\).
+\(S_t\): presupuesto disponible del período \(t\).
+\(P_t\): presupuesto disponible del proyecto \(i\) en el período \(t\).
+
+Variables de decisión:
+\(x_i\in\{0,1\}\): vale 1 si se selecciona el proyecto \(i\).
+
+Función objetivo:
+\[
+\max \sum_{i\in I}\sum_{t\in T}b_ix_i
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}d_ix_i\le S_t \qquad \forall t\in T
+\]
+\[
+\sum_{i\in I}s_ix_i\le P_t \qquad \forall t\in T
+\]
+\[
+\sum_{i\in I}r_ix_i\le R_t \qquad \forall t\in T
+\]
+\[
+\sum_{i\in I}p_ix_i\le T_t \qquad \forall t\in T
+\]
+\[
+\sum_{i\in I}dx_i+\sum_{i\in I}px_i\le D_t \qquad \forall t\in T
+\]
+\[
+b_i\ge dx_i+px_i \qquad \forall i\in I,\ \forall t\in T
+\]
+\[
+d_i>p_i \qquad \forall i\in I
+\]",fc183b6742ed64e1fd67af76754ffd923d40caa69a9e4154a171d7230efffe8c,presupuesto_agotado,1,0,1,14007,114754.75516400002,0.3,2.0,0.0,0.0,0.0,0.0,0.2,0.0,0.0,1.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""missing"",
+    ""R4"": ""missing"",
+    ""R5"": ""met""
+  },
+  ""scores"": {
+    ""decision_domains"": 2,
+    ""objective"": 2,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La función objetivo está incorrecta: suma de beneficios no definida correctamente; las restricciones de presupuesto están repetidas y mal definidas; faltan restricciones lógicas C→A y B/D incompatibilidad""]
+}",Qwen/Qwen3-14B,1594,162,24.59625314699997,"[""La función objetivo está incorrecta: suma de beneficios no definida correctamente; las restricciones de presupuesto están repetidas y mal definidas; faltan restricciones lógicas C→A y B/D incompatibilidad""]",real
+opt_08,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): posiciones.
+\(J\): jugadores disponibles.
+
+Parámetros:
+\(w_{ij}\): puntaje del jugador \(j\) en la posición \(i\).
+\(A_{ij}\): vale de admisión del jugador \(j\) en la posición \(i\).
+
+Variables de decisión:
+\(x_{ij}\in\{0,1\}\): vale 1 si el jugador \(j\) juega en la posición \(i\).
+
+Función objetivo:
+\[
+\max \sum_{i\in I}\sum_{j\in J}w_{ij}x_{ij}
+\]
+
+Restricciones:
+\[
+\sum_{j\in J}x_{ij}=1 \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}x_{ij}=1 \qquad \forall j\in J
+\]
+\[
+\sum_{i\in I}x_{ij}\ge2 \qquad \forall j\in J
+\]
+\[
+\sum_{j\in J}A_{ij}x_{ij}\le1 \qquad \forall i\in I
+\]
+\[
+x_{ij}\in\{0,1\}\qquad \forall i\in I,\ \forall j\in J
+\]",61ff77816030204386bcede546124fe75dfc6bb15bd19e450a0f36b7a3570f18,fallo_formato,0,0,0,7544,68397.2,1.7,2.0,4.0,0.0,2.0,2.0,0.3333333333333333,1.0,0.0,1.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""met"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""missing"",
+    ""R5"": ""wrong"",
+    ""R6"": ""met""
+  },
+  ""scores"": {
+    ""decision_domains"": 2,
+    ""objective"": 4,
+    ""constraints_logic"": 2,
+    ""algebra_validity"": 2,
+    ""generalization"": 2
+  },
+  ""fatal_errors"": [""Restricción R2 está incorrecta: debe asegurar que cada posición sea cubierta exactamente una vez, pero la formulación establece que cada posición debe tener exactamente un jugador, lo cual no es lo mismo que asignar un jugador a una posición. La restricción correcta debe ser sobre las posiciones, no sobre los jugadores."", ""Restricción R3 está incorrecta: la formulación establece que cada jugador debe ser asignado a exactamente una posición, lo cual viola el enunciado que permite que algunos jugadores no sean asignados (queden en reserva)."", ""La restricción R5 está incorrecta: la formulación establece que cada jugador debe estar en al menos dos posiciones, lo cual es opuesto al requisito de que al menos dos titulares deben ser de formación local.""]
+}",Qwen/Qwen3-14B,1587,297,42.63666268099996,"[""Restricción R2 está incorrecta: debe asegurar que cada posición sea cubierta exactamente una vez, pero la formulación establece que cada posición debe tener exactamente un jugador, lo cual no es lo mismo que asignar un jugador a una posición. La restricción correcta debe ser sobre las posiciones, no sobre los jugadores."", ""Restricción R3 está incorrecta: la formulación establece que cada jugador debe ser asignado a exactamente una posición, lo cual viola el enunciado que permite que algunos jugadores no sean asignados (queden en reserva)."", ""La restricción R5 está incorrecta: la formulación establece que cada jugador debe estar en al menos dos posiciones, lo cual es opuesto al requisito de que al menos dos titulares deben ser de formación local.""]",real
+opt_09,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): tipos de viviendas.
+\(K\): categorías de protección.
+
+Parámetros:
+\(a_i\): área ocupada por una unidad \(i\).
+\(c_i\): costo unitario de una unidad \(i\).
+\(d_{ik}\): margen disponible de la categoria \(k\) de la vivienda \(i\).
+\(B\): presupuesto de construcción.
+\(L\): superficie máxima disponible.
+
+Variables de decisión:
+\(x_i\in\{0,1\}\): vale 1 si se construye una unidad \(i\).
+\(u_k\in\mathbb Z\): número de viviendas de la categoria \(k\) protegidas.
+
+Función objetivo:
+\[
+\max \sum_{i\in I}\sum_{k\in K}(d_{ik}u_kc_i)
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}x_i=B
+\]
+\[
+\sum_{i\in I}a_ix_i\le B
+\]
+\[
+\sum_{i\in I}d_{ik}ux_k\ge\frac IB
+\qquad \forall k\in K
+\]
+\[
+\sum_{i\in I}x_i\ge L
+\]
+\[
+\sum_{i\in I}a_ix_i\le B
+\]
+\[
+\sum_{i\in I}d_{ik}ux_k\ge\frac BL
+\qquad \forall k\in K
+\]
+\[
+0\le u_k\le Lx_k \qquad \forall k\in K
+\]",e67304be0626f217ba7cc0b06c9f9727ba966432a37fbe1d39ce0454c936efb1,fallo_formato,0,0,0,9027,94393.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong"",
+    ""R6"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 0,
+    ""objective"": 0,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [
+    ""La formulación no representa correctamente las variables de decisión, usando x_i binarias y u_k en lugar de x_{ik} enteras no negativas."",
+    ""La función objetivo está mal definida, multiplicando incorrectamente d_{ik}, u_k y c_i, en lugar de sumar d_{ik}x_{ik} para maximizar el margen total."",
+    ""Las restricciones no reflejan correctamente las limitaciones de área, presupuesto, mínimos por tipo y la cuota de viviendas protegidas."",
+    ""La formulación no incluye las variables de decisión ni parámetros necesarios para representar el problema original.""
+  ]
+}",Qwen/Qwen3-14B,1706,262,38.29483594200019,"[""La formulación no representa correctamente las variables de decisión, usando x_i binarias y u_k en lugar de x_{ik} enteras no negativas."", ""La función objetivo está mal definida, multiplicando incorrectamente d_{ik}, u_k y c_i, en lugar de sumar d_{ik}x_{ik} para maximizar el margen total."", ""Las restricciones no reflejan correctamente las limitaciones de área, presupuesto, mínimos por tipo y la cuota de viviendas protegidas."", ""La formulación no incluye las variables de decisión ni parámetros necesarios para representar el problema original.""]",real
+opt_10,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(U\): sitios candidatos.
+\(K\): restricciones numéricas.
+\(A\): restricciones de interconjuntos.
+
+Parámetros:
+\(c_u\): costo unitario del sitio \(u\).
+\(b_k\in\{0,1\}\): vale 1 si la exploración de \(u\) y de \(v\) no se puede hacer juntas.
+\(u_a\le u_b\): vale 1 si \(u\) requiere más recursos que \(b\).
+
+Variables de decisión:
+\(x_u\in\{0,1\}\): vale 1 si se realiza la exploración del sitio \(u\).
+
+Función objetivo:
+\[
+\min \sum_{u\in U}c_u x_u
+\]
+
+Restricciones:
+\[
+\sum_{u\in U}b_{ku}x_u\le1 \qquad \forall k\in K
+\]
+\[
+\sum_{u\in U}u_ax_u\le u_b \qquad \forall b\in B,\ \forall u\in U
+\]
+\[
+\sum_{u\in U}x_u\ge1
+\]
+\[
+x_u+x_v\le1 \qquad \forall(u,v)\in A
+\]",610358a52b16a413ffe3e0a7e58c53dd59d674fa6a029312f46907b369438c8a,fallo_formato,0,0,0,7084,41177.4,1.6,2.0,5.0,0.0,1.0,1.0,0.3333333333333333,1.0,0.0,1.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""met"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong"",
+    ""R6"": ""met""
+  },
+  ""scores"": {
+    ""decision_domains"": 2,
+    ""objective"": 5,
+    ""constraints_logic"": 1,
+    ""algebra_validity"": 1,
+    ""generalization"": 1
+  },
+  ""fatal_errors"": [""Las restricciones no están correctamente formuladas ni identificadas. Las incompatibilidades (R2, R3, R4, R5) no se representan adecuadamente. Se usan conjuntos y parámetros no definidos en el enunciado, lo que hace que la formulación no sea específica del problema dado.""]
+}",Qwen/Qwen3-14B,1554,192,28.43412822800019,"[""Las restricciones no están correctamente formuladas ni identificadas. Las incompatibilidades (R2, R3, R4, R5) no se representan adecuadamente. Se usan conjuntos y parámetros no definidos en el enunciado, lo que hace que la formulación no sea específica del problema dado.""]",real
+opt_11,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(U\): universidades.
+\(A\): áreas de estudio.
+\(C\): opciones de matrícula disponibles en cada universidad.
+
+Parámetros:
+\(p_{uc}\): costo unitario de un curso \(u\) en la universidad \(c\).
+\(f_c\): costo fijo de matricularse en \(c\).
+
+Variables de decisión:
+\(y_u\in\{0,1\}\): vale 1 si se selecciona la universidad \(u\).
+\(x_{uc}\in\{0,1\}\): vale 1 si se selecciona el curso \(u\) en la universidad \(c\).
+\(z_c\in\{0,1\}\): vale 1 si se selecciona la matrícula \(c\).
+
+Función objetivo:
+\[
+\min \sum_{u\in U}f_u y_u+\sum_{u\in U}\sum_{c\in C}p_{uc}x_{uc}
+\]
+
+Restricciones:
+\[
+\sum_{u\in U}x_{uc}=1 \qquad \forall c\in C
+\]
+\[
+\sum_{c\in C}z_c=1
+\]
+\[
+x_{uc}\le y_u z_c \qquad \forall u\in U,\ \forall c\in C
+\]",d610b7c6d421fa05ab01ebcb32dc5d20d7a150364fe77c4744ff9fab35f12b37,fallo_formato,0,0,0,7709,58654.5,1.983,0.0,4.0,1.6666666666666665,2.0,2.0,0.4,1.0,0.3333333333333333,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""met"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""met"",
+    ""R5"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 2,
+    ""objective"": 4,
+    ""constraints_logic"": 2,
+    ""algebra_validity"": 2,
+    ""generalization"": 2
+  },
+  ""fatal_errors"": [""La variable z_c no está definida en el contexto del problema y no se relaciona con la matrícula de las universidades. La restricción de selección de exactamente una universidad por área está incorrectamente formulada. La vinculación entre cursos y matrículas no se modela correctamente.""]
+}",Qwen/Qwen3-14B,1608,179,26.6968753000001,"[""La variable z_c no está definida en el contexto del problema y no se relaciona con la matrícula de las universidades. La restricción de selección de exactamente una universidad por área está incorrectamente formulada. La vinculación entre cursos y matrículas no se modela correctamente.""]",real
+opt_12,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): plantas.
+\(J\): puntos de control.
+
+Parámetros:
+\(c_i\): costo fijo de instalar el tratamiento en \(i\).
+\(w_{ij}\): costo variable por unidad retirada del tratamiento en \(i\) en el punto \(j\).
+\(u_i\): capacidad máxima de la planta \(i\).
+\(d_j\): mejoría requerida en el punto \(j\).
+\(a_{ij}\): beneficio del tratamiento en \(i\) en el punto \(j\).
+
+Variables de decisión:
+\(x_{ij}\in\mathbb Z_{\ge0}\): cantidad del tratamiento instalado en \(i\) y en \(j\).
+\(y_i\in\{0,1\}\): vale 1 si se instala el tratamiento en \(i\).
+
+Función objetivo:
+\[
+\min \sum_{i\in I}\sum_{j\in J}(c_i w_{ij}+d_j a_{ij})x_{ij}
+\]
+
+Restricciones:
+\[
+\sum_{i\in I}x_{ij}\le u_i \qquad \forall j\in J
+\]
+\[
+\sum_{j\in J}x_{ij}=d_j \qquad \forall i\in I
+\]
+\[
+\sum_{i\in I}x_{ij}\le (1+y_i)u_i \qquad \forall j\in J
+\]
+\[
+\sum_{i\in I}x_{ij}\le (1-y_i)d_j \qquad \forall j\in J
+\]",3dc38d945c797a16fe678aee38abae232cf02ed9627e73c3cd0c92b76cc27aab,fallo_formato,0,0,0,9257,121460.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 0,
+    ""objective"": 0,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La formulación presenta errores esenciales en la definición de variables, parámetros, función objetivo y restricciones. Las variables de decisión están mal definidas (x_ij en lugar de x_j y y_j), la función objetivo no representa el costo total correctamente, y las restricciones no reflejan las condiciones del problema (como la relación entre instalación y remoción).""]
+}",Qwen/Qwen3-14B,1637,194,28.734232607000195,"[""La formulación presenta errores esenciales en la definición de variables, parámetros, función objetivo y restricciones. Las variables de decisión están mal definidas (x_ij en lugar de x_j y y_j), la función objetivo no representa el costo total correctamente, y las restricciones no reflejan las condiciones del problema (como la relación entre instalación y remoción).""]",real
+opt_13,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(N\): nodos.
+\(E\subseteq N\times N\): arcos dirigidos.
+\(s\in N\): origen.
+\(t\in N\): destino.
+
+Parámetros:
+\(c_{ij}\): costo del arco \((i,j)\in E\).
+
+Variables de decisión:
+\(x_{ij}\in\{0,1\}\): vale 1 si se utiliza el arco \((i,j)\).
+\(u_i\ge0\): número de veces que \(i\) se visita durante la ruta.
+
+Función objetivo:
+\[
+\min \sum_{(i,j)\in E}c_{ij}x_{ij}
+\]
+
+Restricciones:
+\[
+\sum_{j:(i,j)\in E}x_{ij}=1 \qquad \forall i\in N
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}=1 \qquad \forall j\in N
+\]
+\[
+u_s=1 \qquad u_t=0
+\]
+\[
+u_i-u_j+|N|(x_{ji}-x_{ij})\le |N|-1 \qquad \forall(i,j)\in E,\ i\ne j
+\]
+\[
+\sum_{j:(i,j)\in E}x_{ij}\le1 \qquad \forall i\in\{s,t\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\le1 \qquad \forall j\in\{s,t\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall i\in\{b,c,d\}
+\]
+\[
+\sum_{j:(i,j)\in E}x_{ij}\ge1 \qquad \forall i\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b,c,d\}
+\]
+\[
+\sum_{i:(i,j)\in E}x_{ij}\ge1 \qquad \forall j\in\{b",f6015141da90ce04f64c3ff06046edd8586c4df5630c82ad3992f60a5790d4c1,fallo_formato,1,0,1,19200,192675.0717920004,2.25,5.0,5.0,1.0,1.0,0.0,0.6,1.0,0.3333333333333333,1.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""met"",
+    ""R2"": ""wrong"",
+    ""R3"": ""missing"",
+    ""R4"": ""met"",
+    ""R5"": ""met""
+  },
+  ""scores"": {
+    ""decision_domains"": 5,
+    ""objective"": 5,
+    ""constraints_logic"": 1,
+    ""algebra_validity"": 1,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La formulación contiene restricciones redundantes y no cumple con la lógica de conservación de flujo. La restricción de pasar exactamente por C una vez no está implementada. La formulación incluye variables de decisión adicionales (u_i) que no se mencionan en el enunciado y no están justificadas. La formulación no representa correctamente un camino dirigido de A a E.""]
+}",Qwen/Qwen3-14B,2417,201,33.03715958199973,"[""La formulación contiene restricciones redundantes y no cumple con la lógica de conservación de flujo. La restricción de pasar exactamente por C una vez no está implementada. La formulación incluye variables de decisión adicionales (u_i) que no se mencionan en el enunciado y no están justificadas. La formulación no representa correctamente un camino dirigido de A a E.""]",real
+opt_14,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(N\): nodos.
+\(E\subseteq N\times N\): arcos dirigidos.
+\(s\in N\): nodo origen.
+\(t\in N\): nodo destino.
+
+Parámetros:
+\(u_i\): capacidad individual del arco \((i,i')\in E\).
+\(b_i\): oferta máxima del arco \((i,i')\).
+
+Variables de decisión:
+\(x_{ij}\ge0\): flujo por el arco \((i,i')\).
+
+Función objetivo:
+\[
+\max \sum_{(i,i')\in E}x_{ii'}
+\]
+
+Restricciones:
+\[
+\sum_{i'}x_{si}=b_s
+\]
+\[
+\sum_{i}x_{ii'}=b_{i'}
+\qquad \forall i\in N\setminus\{s,t\}
+\]
+\[
+x_{ij}\le u_jx_{i'j}
+\qquad \forall(i,i')\in E,\ \forall j\in N\setminus\{s,t\}
+\]",22871a127877ad291465319ee79a0c9249276881e044b3a9c733ab91b2afaf63,fallo_formato,0,0,0,7137,58417.1,0.3,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""wrong"",
+    ""R2"": ""wrong"",
+    ""R3"": ""missing"",
+    ""R4"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 2,
+    ""objective"": 2,
+    ""constraints_logic"": 0,
+    ""algebra_validity"": 0,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La función objetivo está mal definida: no representa el flujo neto desde S a T, sino la suma de todos los arcos, lo cual no tiene sentido en un problema de flujo máximo. Las restricciones de conservación de flujo están incorrectas y no reflejan la lógica del problema. La restricción de capacidad está mal formulada y no se relaciona correctamente con las variables de decisión.""]
+}",Qwen/Qwen3-14B,1382,193,27.696715868999945,"[""La función objetivo está mal definida: no representa el flujo neto desde S a T, sino la suma de todos los arcos, lo cual no tiene sentido en un problema de flujo máximo. Las restricciones de conservación de flujo están incorrectas y no reflejan la lógica del problema. La restricción de capacidad está mal formulada y no se relaciona correctamente con las variables de decisión.""]",real
+opt_15,thinking_off,f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48,"Conjuntos:
+\(I\): plantas.
+\(J\): clientes.
+\(K\): centros de transbordo.
+
+Parámetros:
+\(s_i\): capacidad máxima de la planta \(i\).
+\(d_j\): demanda del cliente \(j\).
+\(c_{ik}\): costo unitario de enviar desde \(i\) a \(k\).
+\(u_{jk}\): capacidad máxima del centro \(k\) para el cliente \(j\).
+
+Variables de decisión:
+\(x_{ijk}\ge0\): cantidad enviada desde \(i\) a \(k\) hacia \(j\).
+
+Función objetivo:
+\[
+\min \sum_{i\in I}\sum_{k\in K}\sum_{j\in J}c_{ik}x_{ijk}
+\]
+
+Restricciones:
+\[
+\sum_{k\in K}x_{ikj}=d_j \qquad \forall i\in I,\ \forall j\in J
+\]
+\[
+\sum_{i\in I}x_{ijk}\le s_i \qquad \forall k\in K,\ \forall j\in J
+\]
+\[
+\sum_{j\in J}x_{ijk}\le u_{kj} \qquad \forall i\in I,\ \forall k\in K
+\]",ec32062e406b3dc01cdb16171db0e80f664ba1eddf92669049d5c02481cc3838,fallo_formato,0,0,0,7512,61340.100000000006,0.55,0.0,2.0,0.0,1.0,0.0,0.08333333333333333,0.5,0.0,0.0,"{
+  ""has_formulation"": true,
+  ""requirements"": {
+    ""R1"": ""partial"",
+    ""R2"": ""wrong"",
+    ""R3"": ""wrong"",
+    ""R4"": ""wrong"",
+    ""R5"": ""wrong"",
+    ""R6"": ""wrong""
+  },
+  ""scores"": {
+    ""decision_domains"": 2,
+    ""objective"": 2,
+    ""constraints_logic"": 1,
+    ""algebra_validity"": 1,
+    ""generalization"": 0
+  },
+  ""fatal_errors"": [""La variable de decisión x_{ijk} no representa correctamente el flujo del problema, ya que combina planta, centro y cliente en una sola variable, lo que no refleja la estructura de dos etapas (planta-centro, centro-cliente)."", ""Las restricciones no reflejan correctamente la conservación de flujo en los centros de transbordo ni la capacidad de procesamiento de los centros."", ""La demanda de los clientes no se modela correctamente, ya que se enlaza incorrectamente con la oferta de las plantas.""]
+}",Qwen/Qwen3-14B,1578,239,34.761105889999726,"[""La variable de decisión x_{ijk} no representa correctamente el flujo del problema, ya que combina planta, centro y cliente en una sola variable, lo que no refleja la estructura de dos etapas (planta-centro, centro-cliente)."", ""Las restricciones no reflejan correctamente la conservación de flujo en los centros de transbordo ni la capacidad de procesamiento de los centros."", ""La demanda de los clientes no se modela correctamente, ya que se enlaza incorrectamente con la oferta de las plantas.""]",real

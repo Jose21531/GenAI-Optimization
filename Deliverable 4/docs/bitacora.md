@@ -171,3 +171,25 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 - `sistema/demo_video.py` corre el caso oftalmológico dos veces con el sistema completo y el Analista con thinking: Formulador **base** (sin adapter) y **afinado**. Solo cambia `adapter_enabled.formulador_candidate`; los modelos se cargan una vez. `sistema/ver_traza.py` muestra la traza como mensajes entre agentes (razonamiento y prompts desplegables) y los textos finales lado a lado. Cuaderno: `colab/04_demo_video.ipynb`.
 - Son archivos nuevos que no usa `run_e4.py`, así que las corridas oficiales no cambian.
 - README de la entrega, fila en el README raíz y sección de la Entrega 4 en `AGENTS.md`.
+
+## 29-11-2026 (noche) · Juez FOM-5 v2 y corrección de respuestas vacías
+
+`colab/03_evaluar_juez.ipynb` juzgó las 30 respuestas (Qwen3-14B, mismo protocolo y calibración de la Entrega 3). Los archivos están en `results/evaluation/`.
+
+**Error del juez con respuestas vacías.** Si el candidato llega vacío, el juez evalúa la referencia, responde `has_formulation: true` y pone nota alta: 3,85 en `opt_06` con thinking. Revisando la Entrega 3 aparece lo mismo en `opt_14` (texto final vacío), con 4,3 en `full`, `no_plan`, `no_audit` y `no_review`.
+- **Regla:** una respuesta vacía no tiene formulación y vale 0. Se aplica en `summarize` (`evaluar_e4.py`) a todas las filas.
+- **Qué se conserva:** los juicios originales no se tocan. `summary.json` guarda `medias` (corregidas), `medias_juez_sin_corregir` y `vacios_corregidos`; `summary_colab_sin_corregir.json` es el resumen que salió de Colab.
+- **Alcance:** el control y el QLoRA archivados no tienen respuestas vacías.
+
+| Sistema | Media corregida | Sin corregir |
+|---|---:|---:|
+| Control (E1) | 0,909 | 0,909 |
+| QLoRA (E2) | 1,130 | 1,130 |
+| Tres agentes `full` (E3) | 0,453 | 0,739 |
+| Analista Qwen3 sin thinking | 0,802 | 0,802 |
+| Analista Qwen3 con thinking | 0,671 | 0,928 |
+
+- **Thinking frente a sin thinking:** Δ −0,131, IC [−0,639; 0,421]; mejora 2, empata 7, empeora 6. Sin `opt_06`, ≈ +0,03.
+- **Sin thinking frente a la E3:** +0,349, IC [0,093; 0,634]. Es el único IC que excluye 0.
+- **Frente al QLoRA:** −0,328 sin thinking y −0,459 con thinking.
+- **Fe de erratas de la Entrega 3.** Las medias publicadas de `full`, `no_plan`, `no_audit` y `no_review` incluyen el 4,3 de `opt_14` vacío. Corregidas: 0,453, 0,812, 0,833 y 0,833; `no_evidence` no cambia (0,563). La conclusión de la E3 se mantiene: ningún sistema supera al QLoRA. `Deliverable 3/` no se modifica.

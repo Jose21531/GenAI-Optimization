@@ -1,0 +1,437 @@
+{
+  "design": "e4_thinking_first15",
+  "n": 15,
+  "ids": [
+    "opt_01",
+    "opt_02",
+    "opt_03",
+    "opt_04",
+    "opt_05",
+    "opt_06",
+    "opt_07",
+    "opt_08",
+    "opt_09",
+    "opt_10",
+    "opt_11",
+    "opt_12",
+    "opt_13",
+    "opt_14",
+    "opt_15"
+  ],
+  "judge": "FOM-5 v2 / Qwen3-14B",
+  "medias": {
+    "control_prompt_directo_E1": 0.9088666666666666,
+    "qlora_E2": 1.13,
+    "tres_agentes_E3_full": 0.7394666666666667,
+    "analista_qwen3_sin_thinking": 0.8021999999999999,
+    "analista_qwen3_con_thinking": 0.9277333333333334
+  },
+  "comparaciones": {
+    "thinking_on_vs_off": {
+      "n": 15,
+      "mean_difference": 0.12553333333333333,
+      "ci95": [
+        -0.30333333333333334,
+        0.6321616666666664
+      ],
+      "improve": 3,
+      "tie": 7,
+      "worse": 5,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 42
+    },
+    "thinking_on_vs_control_prompt_directo_E1": {
+      "n": 15,
+      "mean_difference": 0.018866666666666688,
+      "ci95": [
+        -0.6633616666666666,
+        0.6955333333333333
+      ],
+      "improve": 6,
+      "tie": 5,
+      "worse": 4,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 42
+    },
+    "thinking_on_vs_qlora_E2": {
+      "n": 15,
+      "mean_difference": -0.20226666666666665,
+      "ci95": [
+        -1.0867883333333335,
+        0.5555333333333333
+      ],
+      "improve": 3,
+      "tie": 7,
+      "worse": 5,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 42
+    },
+    "thinking_on_vs_tres_agentes_E3_full": {
+      "n": 15,
+      "mean_difference": 0.18826666666666667,
+      "ci95": [
+        -0.6366666666666667,
+        0.9226799999999997
+      ],
+      "improve": 4,
+      "tie": 7,
+      "worse": 4,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 42
+    },
+    "thinking_off_vs_control_prompt_directo_E1": {
+      "n": 15,
+      "mean_difference": -0.10666666666666663,
+      "ci95": [
+        -0.8666666666666666,
+        0.5756249999999997
+      ],
+      "improve": 6,
+      "tie": 4,
+      "worse": 5,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 42
+    },
+    "thinking_off_vs_qlora_E2": {
+      "n": 15,
+      "mean_difference": -0.3277999999999999,
+      "ci95": [
+        -1.1933333333333331,
+        0.3266666666666667
+      ],
+      "improve": 4,
+      "tie": 8,
+      "worse": 3,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 42
+    },
+    "thinking_off_vs_tres_agentes_E3_full": {
+      "n": 15,
+      "mean_difference": 0.06273333333333332,
+      "ci95": [
+        -0.636695,
+        0.5682666666666666
+      ],
+      "improve": 6,
+      "tie": 7,
+      "worse": 2,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 42
+    }
+  },
+  "generacion": {
+    "thinking_on": {
+      "estados": {
+        "presupuesto_agotado": 7,
+        "fallo_formato": 8
+      },
+      "textos_vacios": 1,
+      "tokens_total": 263435,
+      "minutos_total": 74.1
+    },
+    "thinking_off": {
+      "estados": {
+        "presupuesto_agotado": 4,
+        "fallo_formato": 11
+      },
+      "textos_vacios": 0,
+      "tokens_total": 164054,
+      "minutos_total": 23.2
+    }
+  },
+  "analista": {
+    "thinking_on": {
+      "casos": 15,
+      "con_spec_valido": 14,
+      "fallos_formato_total": 6,
+      "requisitos_mediana": 9.0,
+      "tokens_razonamiento_mediana": 3615,
+      "cortes_forzados_total": 3,
+      "segundos_analista_mediana": 213.5,
+      "por_caso": {
+        "opt_01": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 8,
+          "tokens_razonamiento": 1047,
+          "cortes_forzados": 0,
+          "segundos": 69.2
+        },
+        "opt_02": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 10,
+          "tokens_razonamiento": 358,
+          "cortes_forzados": 0,
+          "segundos": 41.6
+        },
+        "opt_03": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 9,
+          "tokens_razonamiento": 524,
+          "cortes_forzados": 0,
+          "segundos": 48.3
+        },
+        "opt_04": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 11,
+          "tokens_razonamiento": 1167,
+          "cortes_forzados": 0,
+          "segundos": 81.2
+        },
+        "opt_05": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 9,
+          "tokens_razonamiento": 2245,
+          "cortes_forzados": 0,
+          "segundos": 124.6
+        },
+        "opt_06": {
+          "llamadas": 2,
+          "fallos_formato": 2,
+          "entrego_spec": false,
+          "requisitos": 0,
+          "tokens_razonamiento": 3615,
+          "cortes_forzados": 0,
+          "segundos": 237.9
+        },
+        "opt_07": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 7,
+          "tokens_razonamiento": 1797,
+          "cortes_forzados": 0,
+          "segundos": 98.6
+        },
+        "opt_08": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 5,
+          "tokens_razonamiento": 3929,
+          "cortes_forzados": 0,
+          "segundos": 242.0
+        },
+        "opt_09": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 9,
+          "tokens_razonamiento": 4487,
+          "cortes_forzados": 1,
+          "segundos": 261.7
+        },
+        "opt_10": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 11,
+          "tokens_razonamiento": 5634,
+          "cortes_forzados": 1,
+          "segundos": 339.4
+        },
+        "opt_11": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 4,
+          "tokens_razonamiento": 4120,
+          "cortes_forzados": 1,
+          "segundos": 213.5
+        },
+        "opt_12": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 9,
+          "tokens_razonamiento": 3858,
+          "cortes_forzados": 0,
+          "segundos": 217.4
+        },
+        "opt_13": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 8,
+          "tokens_razonamiento": 618,
+          "cortes_forzados": 0,
+          "segundos": 55.9
+        },
+        "opt_14": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 13,
+          "tokens_razonamiento": 3995,
+          "cortes_forzados": 0,
+          "segundos": 234.8
+        },
+        "opt_15": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 8,
+          "tokens_razonamiento": 4173,
+          "cortes_forzados": 0,
+          "segundos": 305.2
+        }
+      }
+    },
+    "thinking_off": {
+      "casos": 15,
+      "con_spec_valido": 15,
+      "fallos_formato_total": 14,
+      "requisitos_mediana": 8,
+      "tokens_razonamiento_mediana": 0,
+      "cortes_forzados_total": 0,
+      "segundos_analista_mediana": 17.7,
+      "por_caso": {
+        "opt_01": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 9,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 17.1
+        },
+        "opt_02": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 10,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 17.7
+        },
+        "opt_03": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 10,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 18.3
+        },
+        "opt_04": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 10,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 18.0
+        },
+        "opt_05": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 7,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 19.4
+        },
+        "opt_06": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 8,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 21.9
+        },
+        "opt_07": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 7,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 14.1
+        },
+        "opt_08": {
+          "llamadas": 1,
+          "fallos_formato": 0,
+          "entrego_spec": true,
+          "requisitos": 7,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 16.6
+        },
+        "opt_09": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 12,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 20.4
+        },
+        "opt_10": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 6,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 14.1
+        },
+        "opt_11": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 10,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 19.2
+        },
+        "opt_12": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 4,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 9.2
+        },
+        "opt_13": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 11,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 27.7
+        },
+        "opt_14": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 4,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 12.1
+        },
+        "opt_15": {
+          "llamadas": 2,
+          "fallos_formato": 1,
+          "entrego_spec": true,
+          "requisitos": 8,
+          "tokens_razonamiento": 0,
+          "cortes_forzados": 0,
+          "segundos": 15.4
+        }
+      }
+    }
+  },
+  "identity": "f31cfed7bda273598d238b34c8189b4656184660a4a080e819fad64a07d27a48"
+}

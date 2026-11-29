@@ -189,12 +189,27 @@ def summarize(sources, output: Path):
         scores[name] = {i: float(r["score_fom5_v2"]) for i, r in records.items()}
     baseline = {i: float(archived["baseline"][i]["score_fom5_v2"]) for i in IDS}
     qlora = {i: float(archived["QLoRA"][i]["score_fom5_v2"]) for i in IDS}
-    d3_full = {r["id"]: float(r["score_fom5_v2"]) for r in read_jsonl(D3_FULL)}
-    rows = {"control_prompt_directo_E1": baseline, "qlora_E2": qlora, "tres_agentes_E3_full": d3_full,
-            "analista_qwen3_sin_thinking": scores["thinking_off"], "analista_qwen3_con_thinking": scores["thinking_on"]}
+    d3_rows = {r["id"]: r for r in read_jsonl(D3_FULL)}
+    d3_full = {i: float(r["score_fom5_v2"]) for i, r in d3_rows.items()}
+    raw_rows = {"control_prompt_directo_E1": baseline, "qlora_E2": qlora, "tres_agentes_E3_full": d3_full,
+                "analista_qwen3_sin_thinking": scores["thinking_off"], "analista_qwen3_con_thinking": scores["thinking_on"]}
+    # Regla de corrección (29-11): una respuesta vacía no tiene formulación y vale 0. Con el candidato
+    # vacío, el juez evalúa la referencia y le pone nota (4,3 en opt_14 de la E3; 3,85 en opt_06).
+    texts = {"control_prompt_directo_E1": {i: archived["baseline"][i]["candidate"] for i in IDS},
+             "qlora_E2": {i: archived["QLoRA"][i]["candidate"] for i in IDS},
+             "tres_agentes_E3_full": {i: r["candidate"] for i, r in d3_rows.items()},
+             "analista_qwen3_sin_thinking": {i: r["final_text"] for i, r in runs["thinking_off"].items()},
+             "analista_qwen3_con_thinking": {i: r["final_text"] for i, r in runs["thinking_on"].items()}}
+    corrections = {k: {i: raw_rows[k][i] for i in IDS if not texts[k][i].strip()} for k in raw_rows}
+    rows = {k: {i: (0.0 if i in corrections[k] else s) for i, s in v.items()} for k, v in raw_rows.items()}
+    scores = {"thinking_off": rows["analista_qwen3_sin_thinking"], "thinking_on": rows["analista_qwen3_con_thinking"]}
     summary = {
         "design": "e4_thinking_first15", "n": len(IDS), "ids": IDS, "judge": "FOM-5 v2 / Qwen3-14B",
+        "regla_vacios": "respuesta vacía = 0; el juez puntuaba la referencia cuando el candidato venía vacío",
+        "vacios_corregidos": {k: v for k, v in corrections.items() if v},
         "medias": {k: sum(v.values()) / len(IDS) for k, v in rows.items()},
+        "medias_juez_sin_corregir": {k: sum(v.values()) / len(IDS) for k, v in raw_rows.items()},
+        "por_caso": {i: {k: rows[k][i] for k in rows} for i in IDS},
         "comparaciones": {
             "thinking_on_vs_off": paired_difference(scores["thinking_on"], scores["thinking_off"]),
             **{f"{n}_vs_{ref}": paired_difference(scores[n], rows[ref])

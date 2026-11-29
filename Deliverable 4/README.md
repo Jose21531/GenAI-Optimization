@@ -37,21 +37,31 @@ QLoRA sobre Qwen2.5-1.5B-Instruct (`989aa79`), base en nf4 con doble cuantizaci�
 
 Mismos 15 enunciados de la Entrega 3 (`opt_01`–`opt_15`). Juez FOM-5 v2 con Qwen3-14B, sin cambios. Diferencias pareadas por ID. El sistema se congeló con el tag `v4-freeze` antes de medir.
 
-| Sistema | Media FOM-5 (0–5) |
-|---|---:|
-| Control · prompt directo (E1) | 0,909 |
-| 1 · QLoRA, una llamada (E2) | 1,130 |
-| 2 · Tres agentes, Analista Qwen2.5 (E3) | 0,739 |
-| 3 · Analista Qwen3 sin thinking | *pendiente del juez* |
-| 4 · Analista Qwen3 con thinking | *pendiente del juez* |
+| Sistema | Media FOM-5 (0–5) | Δ QLoRA | Δ E3 |
+|---|---:|---:|---:|
+| Control · prompt directo (E1) | 0,909 | −0,221 | +0,456 |
+| 1 · QLoRA, una llamada (E2) | **1,130** | ref. | +0,677 |
+| 2 · Tres agentes, Analista Qwen2.5 (E3)\* | 0,453 | −0,677 | ref. |
+| 3 · Analista Qwen3 sin thinking | 0,802 | −0,328 | +0,349 |
+| 4 · Analista Qwen3 con thinking | 0,671 | −0,459 | +0,218 |
 
-| Analista | con thinking | sin thinking |
+\* **Corrección de respuestas vacías.** Cuando el candidato llega vacío, el juez evalúa la referencia y le pone nota: 4,3 en `opt_14` de la E3 y 3,85 en `opt_06` con thinking. Una respuesta vacía vale 0. Sin esa corrección, la E3 daba 0,739 y la fila 4, 0,928. Los juicios originales no se tocan: `results/evaluation/summary.json` guarda las dos medias y `summary_colab_sin_corregir.json` el resumen original.
+
+| Analista Qwen3 | con thinking | sin thinking |
 |---|---:|---:|
 | Análisis válido al primer intento | 10/15 | 1/15 |
 | Análisis válido tras el reintento | 14/15 | 15/15 |
-| Tiempo total, 15 casos | 74 min | 23 min |
+| Tiempo del Analista (mediana por caso) | 214 s | 18 s |
+| Tiempo total por caso | 4,9 min | 1,5 min |
 
-**Caso de falla:** `opt_06` con thinking ([traza](results/official/thinking_on/traces/)). El Analista escribe 11 requisitos bien citados, pero omite un `]` en el JSON, dos veces; el caso termina sin formulación.
+**Lectura.**
+- **El thinking no mejora el sistema.** Con frente a sin thinking: Δ = −0,131, IC 95 % [−0,639; 0,421]; mejora 2 casos, empata 7 y empeora 6. Sin `opt_06`, Δ ≈ +0,03.
+- **Por qué no ayuda.** Razonar hace que el Analista acierte al primer intento, pero sin thinking el reintento ya corregía ese fallo, y un análisis mejor no llega a la formulación final.
+- **Costo.** El thinking triplica el tiempo y puede perder un caso entero.
+- **El cambio a Qwen3 sí mejora a la E3:** sin thinking, +0,349, IC [0,093; 0,634]. Es la única diferencia cuyo IC excluye 0.
+- **Ningún sistema de agentes supera al QLoRA de una llamada.** El cuello de botella está en la formulación: el conocimiento estructural solo lo aportó el ajuste, y el Verificador base nunca acepta.
+
+**Caso de falla: `opt_06` con thinking** ([trazas](results/official/thinking_on/traces/)). El Analista razona 2971 tokens y escribe 11 requisitos bien citados, pero omite el `]` que cierra `requirements`. Repite el mismo error al reintentar, así que el caso termina sin formulación.
 
 ## Estructura
 
