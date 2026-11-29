@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Repetición del entrenamiento: se versionan log_history, perdida.csv, curva y resumen; no los pesos
+entrenamiento/repeticion/checkpoints/
+entrenamiento/repeticion/final_adapter/
