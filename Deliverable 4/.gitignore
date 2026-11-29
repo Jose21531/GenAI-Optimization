@@ -5,3 +5,6 @@ __pycache__/
 # Repetición del entrenamiento: se versionan log_history, perdida.csv, curva y resumen; no los pesos
 entrenamiento/repeticion/checkpoints/
 entrenamiento/repeticion/final_adapter/
+informe/*.aux
+informe/*.log
+informe/*.out

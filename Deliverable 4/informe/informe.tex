@@ -1,0 +1,129 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[top=10mm,bottom=9mm,left=11mm,right=11mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,booktabs,tabularx,multicol,xcolor,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=navy]{hyperref}
+
+\definecolor{navy}{HTML}{1B3A5C}
+\definecolor{blue}{HTML}{2C6AA0}
+\definecolor{orange}{HTML}{E08A2C}
+\definecolor{linkblue}{HTML}{3A78B8}
+\definecolor{light}{HTML}{EEF1F4}
+\definecolor{green}{HTML}{1F7A5A}
+\definecolor{plum}{HTML}{7A3E8E}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{6mm}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\color{blue}\bfseries\large #1}\par\vspace{0pt}{\color{orange}\rule{9mm}{1.1pt}}\par\vspace{1pt}}
+\newcommand{\taglink}[2]{\colorbox{navy}{\color{white}\bfseries\scriptsize\strut #1}\,\href{#2}{\scriptsize abrir}}
+
+% ---- Valores que dependen de las corridas oficiales (rellenar tras el juez) ----
+\newcommand{\pend}[1]{\colorbox{orange!25}{\scriptsize #1}}
+\newcommand{\MOff}{\pend{?}}       % media FOM-5, Analista Qwen3 sin thinking
+\newcommand{\MOn}{\pend{?}}        % media FOM-5, Analista Qwen3 con thinking
+\newcommand{\DOffQ}{\pend{?}}      % Delta sin thinking - QLoRA
+\newcommand{\DOnQ}{\pend{?}}       % Delta con thinking - QLoRA
+\newcommand{\DOffF}{\pend{?}}      % Delta sin thinking - E3 full
+\newcommand{\DOnF}{\pend{?}}       % Delta con thinking - E3 full
+\newcommand{\DOnOff}{\pend{?}}     % Delta con - sin thinking
+\newcommand{\ICOnOff}{\pend{[?;?]}}% IC 95% bootstrap de \DOnOff
+\newcommand{\AnOn}{\pend{?/15}}    % análisis válidos con thinking
+\newcommand{\AnOff}{\pend{?/15}}   % análisis válidos sin thinking
+\newcommand{\MinOn}{\pend{?}}      % minutos por caso con thinking
+\newcommand{\MinOff}{\pend{?}}     % minutos por caso sin thinking
+
+\begin{document}
+\begin{center}
+{\color{navy}\fontsize{15}{17}\selectfont\bfseries Formulador afinado con QLoRA dentro de un sistema de tres agentes}\par\vspace{2pt}
+{\color{blue}\bfseries Universidad de Concepción · Departamento de Ingeniería Civil Industrial}\par
+{\small Inteligencia Artificial Generativa (580694) · Entrega 4 · 30 de noviembre de 2026}\par
+{\small Rayen Muñoz · Isidora Rivera · Sebastián Soto · José Luis Erices}\par\vspace{3pt}
+\taglink{Código}{https://github.com/Jose21531/GenAI-Optimization/tree/entrega4/Deliverable\%204}\quad
+\taglink{Pesos HF}{https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora}\quad
+\taglink{Colab}{https://github.com/Jose21531/GenAI-Optimization/tree/entrega4/Deliverable\%204/colab}\quad
+\taglink{Video}{https://drive.google.com/drive/folders/1M359YtVCZHlfftQCqXL95YfEljeaWHqg?usp=sharing}
+\end{center}
+\vspace{-4pt}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,
+  box/.style={draw=navy,rounded corners=2pt,fill=white,align=center,minimum height=8mm,text width=24mm,inner sep=2pt},
+  agent/.style={box,fill=navy,text=white,font=\scriptsize\bfseries},
+  tool/.style={box,fill=light,text width=27mm,minimum height=6mm},
+  flow/.style={->,line width=.65pt,draw=navy}]
+\node[box,text width=19mm] (input) at (0,0) {Enunciado\\sin referencia};
+\node[agent,fill=plum,draw=plum] (a) at (3.6,0) {Analista\\Qwen3-1.7B\\thinking on/off};
+\node[agent,fill=green,draw=orange,line width=1.6pt] (f) at (7.7,0) {Formulador\\Qwen2.5 + QLoRA};
+\node[agent] (v) at (11.8,0) {Verificador\\Qwen2.5 base};
+\node[box,text width=22mm] (out) at (15.7,0) {Respuesta final\\y traza};
+\node[tool] (spans) at (3.6,-1.45) {extract\_data\_spans};
+\node[tool] (audit) at (11.8,-1.45) {audit\_model};
+\node[tool,text width=27mm] (judge) at (15.7,-1.45) {FOM-5 v2 (Qwen3-14B)\\con referencia};
+\node[font=\scriptsize\bfseries,text=orange] at (7.7,-0.82) {AGENTE AFINADO};
+\node[font=\scriptsize\bfseries,text=plum] at (3.6,0.82) {EXPERIMENTO};
+\draw[flow] (input)--node[above,font=\tiny]{enunciado} (a);
+\draw[flow] (a)--node[above,font=\tiny]{ProblemSpec} (f);
+\draw[flow] (f)--node[above,font=\tiny]{borrador} (v);
+\draw[flow] (v)--node[above,font=\tiny]{acepta/para} (out);
+\draw[flow] (a.south) -- (spans.north);
+\draw[flow] (v.south) -- (audit.north);
+\draw[flow,orange] (f.north west) to[out=140,in=40,looseness=1.0] node[above]{aclaración, máx. 1} (a.north east);
+\draw[flow,orange] (v.north west) to[out=140,in=40,looseness=1.0] node[above]{revisión, máx. 1} (f.north east);
+\draw[flow] (out.south)--node[right]{candidate} (judge.north);
+\end{tikzpicture}
+\end{center}
+\vspace{-10pt}
+
+\begin{multicols}{2}
+\sect{Agente afinado y por qué}
+Afinamos el \textbf{Formulador}, que traduce el análisis a variables, objetivo y restricciones: ahí estaba la falla. En el caso oftalmológico (E1), Qwen2.5-1.5B omitió la apertura $y_i$, el vínculo $x_{ij}\le y_i$ y la cardinalidad. \textbf{El prompting no lo corrigió}: CoT (1,35/5), tres pasos (1,0), verificador Python con corrección (0,8) y mejor de 10 (1,5) quedaron bajo el prompt directo (1,65). Ninguna de las 10 muestras tenía la estructura y el modelo no corregía lo señalado: faltaba conocimiento, no muestreo ni retroalimentación. El QLoRA (E2) lo aportó: 0,65$\to$3,85/5 en ese caso, aunque omitió el peso $p_j$. En la E3, el adapter en Analista o Verificador empeoró el formato (1$\to$6 fallos en 8 casos), así que queda solo en el Formulador. \textbf{No se reentrenó}: son los pesos de la E2, publicados en HF con hashes idénticos (revisión \texttt{8571958}).
+
+\sect{Datos}
+\textbf{1050 pares} enunciado$\to$formulación en español: 50 familias LP/MILP (transporte, flujo, asignación, localización, \emph{scheduling}…) $\times$ 21 variantes; 315 LP y 735 MILP. \textbf{Fuente:} José partió de ejercicios de Optimización y generó con \textbf{ChatGPT (GPT-5.6)} una formulación canónica por familia; las variantes cambian datos, nombres y apertura con semilla fija. Es un \emph{destilado}: el modelo mayor escribe, el pequeño aprende estructura y formato. \textbf{Revisión manual:} José auditó las 50 salidas distintas (100\,\%): 38 aprobadas, 12 corregidas (3 sustantivas). \textbf{Separación:} máximo Jaccard de trigramas con el entrenamiento de 0,036 (benchmark), 0,051 (desarrollo) y 0,008 (caso oftalmológico). La familia \emph{p-mediana} comparte la \emph{estructura} de este último, por eso es diagnóstico y no entra en las medias.
+
+\sect{Configuración y curva de pérdida}
+QLoRA sobre Qwen2.5-1.5B-Instruct (\texttt{989aa79}) en nf4 con doble cuantización; $r=16$, $\alpha=32$, \emph{dropout} 0,05, 7 proyecciones; lr $2\cdot10^{-4}$ coseno, 5\,\% calentamiento; lote $1\times8$; 1 época = 131 pasos; \texttt{paged\_adamw\_8bit}, fp16, 1024 tokens, semilla 42. \textbf{Hardware:} T4 16 GB (Colab), 9,04 GiB pico, 982 s. El registro original solo guardó la media (0,1054); la curva viene de repetir el mismo entrenamiento (0,1053, 892 s).\par\vspace{1pt}
+\begin{center}\includegraphics[width=.74\linewidth]{../entrenamiento/repeticion/curva_perdida.png}\end{center}
+\vspace{-6pt}
+La pérdida cae bajo 0,01 hacia el paso 60: con 50 salidas distintas, el modelo memoriza la forma canónica de cada familia. Ese riesgo de sobreajuste lo mide la evaluación externa.
+
+\columnbreak
+\sect{Experimento: Analista con thinking}
+Qwen2.5 no tiene modo de razonamiento: el Analista pasa a \textbf{Qwen3-1.7B} (\texttt{70d244c}) y comparamos thinking \emph{on}/\emph{off} con el mismo modelo y prompt; Formulador y Verificador quedan como en la E3. El razonamiento (tope 4096 tokens) se guarda en la traza aparte. En 8 casos de desarrollo, el análisis fue válido al primer intento en 7/8 con thinking y 1/8 sin él (sin razonar copia el molde vacío del JSON), a costa de 34 frente a 12 minutos.
+
+\sect{Cuatro sistemas y el control · 15 problemas}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Sistema} & \textbf{Media} & \textbf{$\Delta$ QLoRA} & \textbf{$\Delta$ E3}\\
+\midrule
+Control · prompt directo (E1) & 0,909 & $-0{,}221$ & $+0{,}170$\\
+1 · QLoRA, una llamada (E2) & 1,130 & ref. & $+0{,}391$\\
+2 · Tres agentes (E3) & 0,739 & $-0{,}391$ & ref.\\
+3 · Analista Qwen3 sin thinking & \MOff & \DOffQ & \DOffF\\
+4 · Analista Qwen3 con thinking & \MOn & \DOnQ & \DOnF\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{-3pt}
+FOM-5 v2 (0--5) con juez Qwen3-14B (\texttt{40c0698}) y referencia, igual que en la E3: $0{,}15D+0{,}20O+0{,}35R+0{,}15A+0{,}15G$. Mismos 15 enunciados; control y filas 1--2 archivados; $\Delta$ pareados por ID. \textbf{Con frente a sin thinking:} $\Delta=\DOnOff$, IC 95\,\% \ICOnOff. Análisis válidos: \AnOn{} y \AnOff; \MinOn{} y \MinOff{} min por caso. Sistema congelado (tag \texttt{v4-freeze}) antes de medir.
+
+\sect{Lectura del resultado}
+\pend{Pendiente: se redacta con las corridas oficiales.} Responde si razonar en inferencia mejora al Analista y si eso llega a la formulación, o si el cuello de botella sigue siendo el conocimiento estructural que solo aportó el ajuste.
+
+\sect{Caso de falla}
+\pend{Pendiente: traza de las corridas oficiales.} Ejemplo en desarrollo: \texttt{dev07} sin thinking. El Analista devuelve dos veces el molde vacío (\texttt{"objective":\{\}}), se agota el reintento y no hay formulación. Además, en todas las corridas el Verificador (Qwen2.5 base) responde con viñetas en vez de \texttt{ACCION:}, como en la E3: nada termina aceptado y el juez puntúa el último borrador.
+
+\sect{Límites}
+Una semilla, 15 casos, IC anchos; el juez es un modelo. La curva es de una repetición; ese adapter difiere bit a bit del original (GPU no determinista) y todas las corridas usan el original.
+
+\vfill
+{\scriptsize\color{navy}\textbf{Artefactos:} script de entrenamiento, datos y auditoría, enlace a HF, un prompt por archivo, salidas, juicios y trazas en el repositorio; decisiones en \texttt{docs/bitacora.md}.\par}
+\end{multicols}
+\end{document}
