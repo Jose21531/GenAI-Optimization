@@ -147,3 +147,21 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 - **Sin thinking, el Analista copia el esqueleto vacío** del JSON (`"objective":{}`, listas vacías) y falla la validación. Con thinking pasa casi siempre al primer intento. Esto no es un error de código sino lo que el experimento mide, así que se deja tal cual.
 - **Los estados finales son todos `fallo_formato` o `presupuesto_agotado`, en las dos configuraciones.** La causa es el Verificador (Qwen2.5 base): responde con títulos y viñetas en vez de la línea `ACCION:`. Es el mismo patrón de la Entrega 3 (`full`: 8 `fallo_formato` y 7 `presupuesto_agotado`). No se toca, porque el Verificador debe quedar igual que en la Entrega 3 para que la comparación aísle al Analista. El juez evalúa el texto final (la última formulación del Formulador), así que estos estados no impiden puntuar.
 - **Decisión: congelar sin cambios** (tag `v4-freeze`). Tiempo estimado de las series oficiales de 15 casos: unos 65 min con thinking y unos 25 min sin él.
+
+## 29-11-2026 (noche) · Corridas oficiales
+
+`colab/02_sistema_thinking.ipynb` en modo `official`, `opt_01`–`opt_15`, T4 fp16, una cuenta por configuración. Las salidas y trazas están en `results/official/`. Las dos corridas tienen las mismas huellas de código, prompts, entradas y adapter; solo cambia su archivo de configuración. El sistema no cambió desde `v4-freeze`.
+
+| | thinking on | thinking off |
+|---|---|---|
+| Analista válido al primer intento | 10/15 | 1/15 |
+| Analista válido tras el reintento | 14/15 | 15/15 |
+| Llamadas al Analista | 20 | 29 |
+| Cortes forzados del razonamiento | 3 | — |
+| Tokens de razonamiento (mediana) | 1888 | — |
+| Estados finales | 8 `fallo_formato`, 7 `presupuesto_agotado` | 11 `fallo_formato`, 4 `presupuesto_agotado` |
+| Textos finales vacíos | 1 (`opt_06`) | 0 |
+| Tiempo total | 74,1 min | 23,2 min |
+
+- **Sin thinking, el reintento compensa el primer fallo.** Casi siempre el primer intento devuelve el molde vacío; el segundo, con el error a la vista, sí entrega un análisis.
+- **Caso de falla elegido: `opt_06` con thinking** (traza `official-thinking_on-opt_06-160262ee.jsonl`). El Analista razonó 2971 tokens y escribió 11 requisitos con sus citas, pero omitió el `]` que cierra `requirements` antes de `"uncertainties"`. El JSON queda inválido; la reparación del parser recupera un objeto interior sin `action` y la validación falla. El reintento (644 tokens de razonamiento) repite el mismo error. Se agota el presupuesto y el caso termina sin formulación, así que el juez le pondrá 0. Es un error de formato del modelo, no del código; no se corrige, porque el sistema está congelado. Muestra que razonar mejora el contenido pero no garantiza la sintaxis.
