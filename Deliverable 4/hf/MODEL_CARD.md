@@ -42,7 +42,8 @@ En el sistema de agentes de la Entrega 3, este adapter se activa solo en el Form
 ## Datos de entrenamiento
 
 - 1050 pares enunciado → formulación: 50 familias de problemas × 21 variantes. 315 son LP y 735 MILP.
-- Los generó ChatGPT (modelo GPT-5.6) a partir de ejercicios de la asignatura Optimización de Ingeniería Civil Industrial (Universidad de Concepción). El modelo escribió directamente enunciados y formulaciones, sin script.
+- Se generaron con ChatGPT (modelo GPT-5.6) a partir de ejercicios de la asignatura Optimización de Ingeniería Civil Industrial (Universidad de Concepción). El paquete OR-SFT v1.2 describe una construcción determinista: 50 formulaciones canónicas auditadas y 21 variantes por familia con semilla por registro. El código que generó las variantes no se conservó.
+- Auditoría del paquete: la formulación canónica y un par representativo de cada familia; 38 familias aprobadas sin cambios y 12 corregidas (3 sustantivas: F43, F48 y F49).
 - Las familias incluyen producción, mezclas, transporte, flujos, asignación, localización, cobertura, mochila, inventario, rutas y secuenciación.
 - Cada familia tiene una formulación canónica. Las 21 variantes cambian los datos numéricos, los nombres y la redacción del enunciado.
 - La pérdida se calcula solo sobre la respuesta.

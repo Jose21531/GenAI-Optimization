@@ -80,3 +80,13 @@ La familia `p_median` comparte la estructura del caso diagnóstico **a propósit
 - Hay 4 pruebas nuevas en `tests/test_analista_e4.py`. En total pasan 155.
 
 **Revisión manual.** Se revisan a mano las formulaciones y los enunciados que generen dudas o se vean extraños. La muestra revisada y su criterio de selección se declaran en el informe, como exige el PDF.
+
+## 29-11-2026 (tarde) · Documento de contexto integral del proyecto
+
+Sebastián compartió un documento de contexto (estado al 29-11, commit `050e57d`) que precisa varios puntos:
+
+- **Corpus.** Paquete *OR-SFT Dataset v1.2-final* (`or_sft_dataset_v1_2_final.zip`), con semillas por registro, catálogo de familias, versión rica, *splits* y auditoría. Describe la construcción como **determinista**, basada en formulaciones canónicas auditadas, sin pedirle a un LLM una etiqueta nueva por ejemplo. Esto matiza lo anotado arriba ("ChatGPT escribió directamente…"). Lo que se puede afirmar: se generó con ChatGPT (GPT-5.6, según José); las variantes son deterministas, con semilla; el código generador no se conservó.
+- **Revisión manual previa.** Ya existe una auditoría de la formulación canónica y de un par representativo por familia: 38 familias aprobadas sin cambios y 12 corregidas (3 sustantivas: F43, F48 y F49). Si la hizo el equipo a mano, cubre el requisito del PDF. Falta confirmar quién la hizo y obtener `docs/dataset_review.md`.
+- **Validación en el desarrollo.** En el piloto de QLoRA hubo una partición por familia: 40 familias de entrenamiento (840 pares) y 10 de validación (210): F05, F11, F17, F21, F27, F31, F38, F43, F47 y F49. El entrenamiento final usó los 1050 pares sin validación interna.
+- **Métricas del entrenamiento final.** `train_loss` final 0,1054 y torch 2.11.0+cu128. Existen `results/colab/final/user_only_run01/manifest.json` y `clean_delivery/Deliverable 2/evidence/train_metrics.json`, en la copia de trabajo de José, no en el repo. **Si `train_metrics.json` trae la pérdida por paso, no hace falta repetir el entrenamiento.**
+- **Archivos pedidos a José:** el ZIP del paquete, `train_metrics.json`, `manifest.json` y `dataset_review.md`.
