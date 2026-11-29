@@ -113,7 +113,9 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 
 ## 29-11-2026 (noche) · Adapter publicado en Hugging Face
 
-- Sebastián publicó el adapter en <https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora>, revisión `0c0f5d51ac860a3996230eeb4d42c7ec3c482333`.
+- Sebastián publicó el adapter en <https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora>, revisión `85719584b6bdcc6fc2efe57646d6a75003918182`.
 - **Verificación sin token.** El repositorio es público y sin restricciones. `adapter_config.json` y `adapter_model.safetensors` tienen el mismo SHA-256 que los del zip de la Entrega 2 (`7a4902c2…` y `f1af1800…`): son los pesos que produjeron todos los resultados.
 - **Uso en el sistema.** Las dos configuraciones fijan repositorio, revisión y hashes (`adapter_hf`). `run_e4.py` descarga el adapter desde Hugging Face por defecto (`--adapter-source hf`) y verifica cada archivo; `--adapter-source zip` usa la copia del repo. La descarga real se probó en local. Hay una prueba nueva que compara los hashes fijados con el zip; en total pasan 162.
 - **Pendiente menor.** La ficha publicada en HF todavía muestra `<este repositorio>` en el ejemplo de uso. La versión corregida está en `hf/MODEL_CARD.md`; se sube al volver a correr el script de publicación.
+
+**Actualización de la ficha (29-11, noche).** Se volvió a publicar para corregir el ejemplo de uso de la ficha. La revisión vigente es `85719584b6bdcc6fc2efe57646d6a75003918182`, con los mismos hashes de pesos; las configuraciones y la prueba se fijaron a ella. Carpeta compartida por José (`fine_tune_optimizacion`): solo contiene `ejercicios_1050.md`, una versión anterior del corpus (26-09) con otro formato, que no se usó en el entrenamiento final, y subcarpetas sin archivos legibles. No trae el historial de pérdida, así que se corre `colab/01_curva_perdida.ipynb`.

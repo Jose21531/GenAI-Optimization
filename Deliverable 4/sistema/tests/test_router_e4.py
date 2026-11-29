@@ -103,7 +103,7 @@ class AdapterHfTests(unittest.TestCase):
         for name in ("thinking_on", "thinking_off"):
             raw, _ = run_e4.load_config(name)
             self.assertEqual(raw["adapter_hf"]["sha256"], original)
-            self.assertEqual(raw["adapter_hf"]["revision"], "0c0f5d51ac860a3996230eeb4d42c7ec3c482333")
+            self.assertEqual(raw["adapter_hf"]["revision"], "85719584b6bdcc6fc2efe57646d6a75003918182")
 
 
 if __name__ == "__main__":

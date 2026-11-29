@@ -32,7 +32,7 @@ rev = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 tok = AutoTokenizer.from_pretrained(base, revision=rev)
 model = AutoModelForCausalLM.from_pretrained(base, revision=rev, torch_dtype="float16", device_map="auto")
 model = PeftModel.from_pretrained(model, "sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora",
-                                  revision="0c0f5d51ac860a3996230eeb4d42c7ec3c482333")
+                                  revision="85719584b6bdcc6fc2efe57646d6a75003918182")
 messages = [{"role": "user", "content": "<enunciado del problema>"}]
 ids = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt").to(model.device)
 print(tok.decode(model.generate(ids, max_new_tokens=1200, do_sample=False)[0, ids.shape[1]:], skip_special_tokens=True))

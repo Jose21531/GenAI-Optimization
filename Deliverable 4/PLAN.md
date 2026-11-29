@@ -24,7 +24,7 @@ Leer este archivo y `AGENTS.md` al comenzar cada sesión. Las decisiones de la s
 | Si lo generó un modelo mayor: nombrarlo y revisar una muestra a mano | Revisar a mano las 50 formulaciones canónicas (100 % de las salidas distintas) y 100 enunciados | pendiente | T9 |
 | Separación del conjunto de evaluación | Superposición de trigramas medida: máx. 0,036 con el benchmark | script + tabla | T9 |
 | Método, hiperparámetros, **curvas de pérdida**, tiempo, hardware | Todo consta salvo la curva: el log no se guardó | pendiente | T7 |
-| Pesos en Hugging Face, y que sean los que produjeron los resultados | Subir el adapter original (SHA-256 `68583e9…`) | pendiente | T8 | Publicar en HF con `hf/publicar_adapter.py` y fijar la revisión | **hecha**: `sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión `0c0f5d5`, fijada en las configuraciones | 0,3 | — |
+| Pesos en Hugging Face, y que sean los que produjeron los resultados | Subir el adapter original (SHA-256 `68583e9…`) | pendiente | T8 | Publicar en HF con `hf/publicar_adapter.py` y fijar la revisión | **hecha**: `sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión `8571958`, fijada en las configuraciones | 0,3 | — |
 | Caso de falla con su traza en el repo | Elegir entre las corridas nuevas | pendiente | T10 |
 | Tabla: cuatro sistemas y control | Sección 2, D3. Dos corridas nuevas | pendiente | T4, T5 |
 | Video ≤ 3 min: agente base vs afinado en la misma entrada, mensajes visibles | Caso oftalmológico, Formulador con adapter apagado y encendido | pendiente | T11, T13 |
@@ -157,7 +157,7 @@ El camino crítico es T2 → T3 → T4 → T5 → T12. T2 debe quedar listo el 2
 | T5 | Juez FOM-5 v2 sobre las 30 respuestas y resumen pareado contra las filas archivadas (script nuevo que reutiliza `Deliverable 3/eval`) | pendiente | 2 + 0,5 GPU | T4 |
 | T6 | Métricas del Analista desde las trazas | pendiente | 1,5 | T4 |
 | T7 | Curva de pérdida con `entrenamiento/train_qlora.py` | **script listo**; falta correrlo (~20 min T4) | 0,5 GPU | — |
-| T8 | Publicar en HF con `hf/publicar_adapter.py` y fijar la revisión | **hecha**: `sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión `0c0f5d5`, fijada en las configuraciones | 0,3 | — |
+| T8 | Publicar en HF con `hf/publicar_adapter.py` y fijar la revisión | **hecha**: `sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión `8571958`, fijada en las configuraciones | 0,3 | — |
 | T9 | Revisión a mano de lo dudoso: Claude marca formulaciones y enunciados con dudas o rarezas; Sebastián los revisa en `datos/revision_manual.csv` | ficha y separación **hechas**; falta la revisión | 2–3 | — |
 | T10 | Caso de falla con explicación y traza | pendiente | 1 | T4 |
 | T11 | Cuaderno de Entrega 4, README de la entrega, README raíz y `AGENTS.md` | README borrador | 3 | T2, T8 |
