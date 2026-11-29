@@ -28,3 +28,11 @@ Este proyecto estudia si un modelo de lenguaje **pequeño y abierto**, ejecutabl
 En 30 problemas de distintos tipos (producción, redes, localización, rutas, secuenciación…), el ajuste con QLoRA cambió el puntaje medio de **0,5884 a 0,8024 sobre 5** y redujo los casos con puntaje cero de 21 a 12. El intervalo bootstrap del cambio incluye cero y 8 casos empeoraron. El detalle, los límites y la forma de reproducirlo están en el [README de la Entrega 2](Deliverable%202/README.md).
 
 En la Entrega 3, sobre los primeros 15 casos, el sistema completo de tres agentes obtuvo **0,739/5** frente a **1,130/5** de QLoRA archivado; no se demostró una mejora. Las ablaciones, los 75 juicios y las limitaciones están en la [guía de la Entrega 3](Deliverable%203/README.md).
+
+En la Entrega 4, el Formulador sigue afinado y el Analista pasa a Qwen3-1.7B:
+- **Sin thinking:** 0,802/5.
+- **Con thinking:** 0,671/5.
+- **Efecto del thinking:** no hay mejora; el IC incluye 0 y el thinking triplica el tiempo.
+- **Ningún sistema de agentes supera al QLoRA de una llamada** (1,130).
+
+**Fe de erratas:** el juez puntuaba la referencia cuando la respuesta llegaba vacía. Con la regla "vacía = 0", la media de la Entrega 3 `full` es **0,453**, no 0,739. El detalle está en la [guía de la Entrega 4](Deliverable%204/README.md).
