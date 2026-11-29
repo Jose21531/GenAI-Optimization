@@ -91,7 +91,7 @@ Mismos 15 enunciados de la Entrega 3 (`opt_01`–`opt_15`). Juez FOM-5 v2 con Qw
 
 ## Cómo reproducir
 
-Cada cuaderno se abre en Colab con *Archivo → Abrir cuaderno → GitHub*, pegando su enlace de la rama `entrega4`. Después: *Entorno de ejecución → T4 → Ejecutar todo*. Si pide reiniciar tras instalar, se reinicia y se vuelve a ejecutar todo.
+Cada cuaderno se abre en Colab con *Archivo → Abrir cuaderno → GitHub*, pegando su enlace de la rama `main`. Después: *Entorno de ejecución → T4 → Ejecutar todo*. Si pide reiniciar tras instalar, se reinicia y se vuelve a ejecutar todo.
 
 | Cuaderno | Qué hace | T4 |
 |---|---|---|
@@ -101,7 +101,7 @@ Cada cuaderno se abre en Colab con *Archivo → Abrir cuaderno → GitHub*, pega
 | `04_demo_video` | Caso oftalmológico con el Formulador base y el afinado; muestra los mensajes | ~20 min |
 
 **Reproducir lo que muestra el video.** Abre el cuaderno 04 en Colab:
-<https://colab.research.google.com/github/Jose21531/GenAI-Optimization/blob/entrega4/Deliverable%204/colab/04_demo_video.ipynb>
+<https://colab.research.google.com/github/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/colab/04_demo_video.ipynb>
 
 Elige una T4 y ejecuta todo. El cuaderno:
 1. Descarga el adapter desde Hugging Face y verifica su hash.

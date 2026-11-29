@@ -2,7 +2,7 @@
 
 Entrega: **30-11-2026, 23:59** · 40 % del proyecto. Reescrito el 28-11-2026 con las indicaciones del profesor; reemplaza el plan del 15-11 (afinar el Verificador), que queda descartado.
 
-Leer este archivo y `AGENTS.md` al comenzar cada sesión. Las decisiones de la sección 2 están tomadas; solo se reabren con un dato nuevo.
+**Estado al 30-11-2026:** todo hecho salvo el video (ver la tabla de la sección 5 y [README.md](README.md)). Leer este archivo y `AGENTS.md` al comenzar cada sesión. Las decisiones de la sección 2 están tomadas; solo se reabren con un dato nuevo.
 
 ## 0. Lo que pidió el profesor
 
@@ -151,21 +151,21 @@ El camino crítico es T2 → T3 → T4 → T5 → T12. T2 debe quedar listo el 2
 | # | Tarea | Estado | Horas | Depende |
 |---|---|---|---:|---|
 | T1 | Fuente del corpus: ChatGPT GPT-5.6 (José), desde ejercicios de Optimización; sin script | **hecha** | 0,2 | — |
-| T2 | En `sistema/`: enrutador por rol (Analista → Qwen3), thinking en dos fases, razonamiento en la traza, `data` dict→lista, configuraciones `thinking_on`/`thinking_off` y pruebas MockLLM | **hecha** (161 pruebas OK); falta la prueba real en T4 | 3–4 | — |
+| T2 | En `sistema/`: enrutador por rol (Analista → Qwen3), thinking en dos fases, razonamiento en la traza, `data` dict→lista, configuraciones `thinking_on`/`thinking_off` y pruebas MockLLM | **hecha** (162 pruebas OK; probada en T4) | 3–4 | — |
 | T3 | Analista en los 8 `dev_cases` con el sistema completo, en T4 fp16; fijar el presupuesto y crear el tag `v4-freeze` | **hecho**: 8 casos en T4, congelado en `v4-freeze` (bitácora 29-11) | 1,5 + GPU | T2 |
-| T4 | Series oficiales `opt_01`–`opt_15` con thinking on y off, en dos cuentas T4 | pendiente | ~2 h GPU c/u | T3 |
-| T5 | Juez FOM-5 v2 sobre las 30 respuestas y resumen pareado contra las filas archivadas (script nuevo que reutiliza `Deliverable 3/eval`) | pendiente | 2 + 0,5 GPU | T4 |
-| T6 | Métricas del Analista desde las trazas | pendiente | 1,5 | T4 |
+| T4 | Series oficiales `opt_01`–`opt_15` con thinking on y off, en dos cuentas T4 | **hecha**: `results/official/` | ~2 h GPU c/u | T3 |
+| T5 | Juez FOM-5 v2 sobre las 30 respuestas y resumen pareado contra las filas archivadas (script nuevo que reutiliza `Deliverable 3/eval`) | **hecha**, con la regla "respuesta vacía = 0" | 2 + 0,5 GPU | T4 |
+| T6 | Métricas del Analista desde las trazas | **hecha** | 1,5 | T4 |
 | T7 | Curva de pérdida con `entrenamiento/train_qlora.py` | **hecho**: 131 pasos, 892 s, pérdida media 0,1053 | 0,5 GPU | — |
 | T8 | Publicar en HF con `hf/publicar_adapter.py` y fijar la revisión | **hecha**: `sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión `8571958`, fijada en las configuraciones | 0,3 | — |
-| T9 | Revisión a mano de lo dudoso: Claude marca formulaciones y enunciados con dudas o rarezas; Sebastián los revisa en `datos/revision_manual.csv` | ficha y separación **hechas**; falta la revisión | 2–3 | — |
-| T10 | Caso de falla con explicación y traza | pendiente | 1 | T4 |
-| T11 | Cuaderno de Entrega 4, README de la entrega, README raíz y `AGENTS.md` | README borrador | 3 | T2, T8 |
-| T12 | Informe de una página en LaTeX, adaptando `Deliverable 3/informe/informe.tex` | pendiente | 3–4 | T5, T7, T9 |
-| T13 | Video ≤ 3 min con enlace abierto | pendiente | 1,5 | T11 |
-| T14 | Revisión final de enlaces y entrega | pendiente | 1 | todo |
+| T9 | Revisión a mano de lo dudoso: Claude marca formulaciones y enunciados con dudas o rarezas; Sebastián los revisa en `datos/revision_manual.csv` | **hecha**: la cubre la auditoría de José (`AUDIT_50.md`) | 2–3 | — |
+| T10 | **hecha**: `opt_06` y `opt_05` (`docs/analisis.md`) | 1 | T4 |
+| T11 | Cuaderno de Entrega 4, README de la entrega, README raíz y `AGENTS.md` | **hecha**, más `docs/` (análisis, casos, diagramas) y cuaderno 04 | 3 | T2, T8 |
+| T12 | Informe de una página en LaTeX, adaptando `Deliverable 3/informe/informe.tex` | **hecha** (una página) | 3–4 | T5, T7, T9 |
+| T13 | Video ≤ 3 min con enlace abierto | pendiente: grabar con `colab/04_demo_video.ipynb` | 1,5 | T11 |
+| T14 | Revisión final de enlaces y entrega | merge a `main` hecho; falta el enlace del video | 1 | todo |
 
-**Restante:** unas 20 horas de trabajo y 5–6 horas de GPU, repartidas en varias cuentas.
+**Restante (30-11):** grabar el video y poner su enlace en el informe y los README.
 
 Para cada sesión de Claude: tomar una tarea, probar en CPU antes de usar GPU y registrar las decisiones en `Deliverable 4/docs/bitacora.md`.
 

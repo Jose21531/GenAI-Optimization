@@ -204,3 +204,7 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
   - Es el segundo caso de falla, ahora del agente afinado.
 - `docs/diagrama.md`: diagramas Mermaid del sistema, del origen de los pesos, de la comparación y de la cronología. `docs/mapa_agentes.html`: copia del mapa interactivo.
 - En el informe, la lectura del resultado ahora nombra la causa (el plan del modelo base).
+
+## 30-11-2026 · Merge a `main`
+
+Los enlaces del informe, del README y de los cuadernos (`BRANCH`) apuntan ahora a `main`, para que sigan funcionando al corregir. `PLAN.md` queda con el estado final. Solo falta el enlace del video.
