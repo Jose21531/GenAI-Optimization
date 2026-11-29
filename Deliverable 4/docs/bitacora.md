@@ -100,3 +100,13 @@ Sebastián compartió un documento de contexto (estado al 29-11, commit `050e57d
 - **Configuraciones.** `config/e4_thinking_on.yaml` y `config/e4_thinking_off.yaml` son copias de `frozen.yaml` con un bloque `analyst_model`; solo difieren en `thinking`.
 - **Lanzador.** `run_e4.py`: modos `development` (8 casos), `official` (`opt_01`–`opt_15`) y `diagnostic`. Guarda la identidad (hashes de código, configuración, prompts y entradas) y reanuda por ID. No usa la procedencia de la Entrega 3, que está atada a `v3-freeze`.
 - **Pruebas.** 6 nuevas en `tests/test_router_e4.py`; en total pasan 161. La corrida real con los dos modelos no cabe en la GPU de 4 GB local, así que la primera prueba real va en Colab (`colab/02_sistema_thinking.ipynb`).
+
+## 29-11-2026 (noche) · Evidencia del entrenamiento original
+
+José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `entrenamiento/evidencia_original/` y `datos/or_sft_dataset_v1_2_final.zip`.
+
+- **Integridad.** Los 11 archivos del paquete pasan `SHA256SUMS.txt`. El SHA-256 del ZIP coincide con `dataset_sha256` del `manifest.json`. Los 1050 pares publicados en la Entrega 2 son idénticos a los del paquete; su procedencia declarada es `synthetic_canonical_or_v1_2_audited`.
+- **Auditoría manual (José), `AUDIT_50.md`.** Cubre la formulación canónica y una instancia representativa de cada una de las 50 familias: 38 aprobadas sin cambios, 12 corregidas (3 sustantivas: F43, F48 y F49), 0 errores estructurales tras corregir. Deja explícito su criterio de aprobación. **Con esto se cumple la revisión manual del PDF.** Ya no hace falta que Claude marque nada: `dataset_review.md` lista los matices que quedan (Big-M en F44/F46/F47, condiciones iniciales en F30–F32/F48/F49, F19 y la unidad de tierra en F50) y se declaran como límites.
+- **Pérdida.** `train_metrics.json` solo trae el promedio final (0,1054); no hay serie por paso. Según el LEEME de José, el historial original puede estar en el Drive de la cuenta que entrenó: `MyDrive/IA/qwen25_qlora_or_v2/final/user_only_run01/trainer_log_history.json`, o en `checkpoints/checkpoint-*/trainer_state.json`. **Si aparece, se usa ese. Si no, se corre `colab/01_curva_perdida.ipynb`.**
+- **Similitud con el benchmark.** El paquete declara un máximo de 0,27 con otra métrica; nuestra medida reproducible (Jaccard de trigramas) da 0,036. Se informa la nuestra, porque su script está en el repo.
+- **Partición de desarrollo.** 840 pares (40 familias) para entrenar y 210 (10 familias) para validar, solo para elegir la configuración. El adapter final se entrenó con los 1050.

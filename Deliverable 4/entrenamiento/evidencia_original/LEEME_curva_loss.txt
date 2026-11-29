@@ -1,0 +1,7 @@
+EVIDENCIA DEL ENTRENAMIENTO FINAL QLORA
+
+Este paquete contiene las cuatro fuentes solicitadas. El ZIP del dataset coincide con el SHA-256 del manifest.json. train_metrics.json registra train_loss=0.10543996608417965 como resumen de toda la corrida y global_step=131; NO contiene una serie de loss por paso. Por tanto, no permite trazar una curva de aprendizaje real.
+
+El notebook original notebooks/04_qlora_user_only_controlado.ipynb ejecuta trainer.save_state() y escribe trainer.state.log_history en trainer_log_history.json. Ese archivo no est? en esta copia local. Su ubicaci?n esperada en la cuenta de Colab usada para entrenar es:
+MyDrive/IA/qwen25_qlora_or_v2/final/user_only_run01/trainer_log_history.json
+Tambi?n puede existir en checkpoints/checkpoint-*/trainer_state.json dentro de ese directorio. Recuperarlo permitir?a graficar la p?rdida por paso sin repetir el entrenamiento. No usar training_log.jsonl del piloto como curva del entrenamiento final. Si no aparece el registro hist?rico, el resultado correcto es reportar solo la p?rdida final, sin inventar puntos intermedios.
