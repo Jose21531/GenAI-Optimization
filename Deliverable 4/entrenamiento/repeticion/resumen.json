@@ -1,0 +1,16 @@
+{
+ "nota": "repetición con la configuración, datos y semilla de Entrega 2 para registrar la curva; los resultados usan el adapter original",
+ "adapter_original_sha256": "68583e9dffa6647a5c0b89a74168363264daf246e4337ef1ae0c644243391151",
+ "adapter_repeticion_sha256": "375118bc5fc66129ff7bde5d0fe37a152260b46994a81713e11eeb4c2b730c73",
+ "datos_sha256": "30e25bf93d33d7b27e903e13dff708828da701ecec00fe21adcfca19836f3501",
+ "ejemplos": 1050,
+ "pasos": 131,
+ "train_loss_media": 0.1053423995711087,
+ "segundos": 892.2,
+ "memoria_pico_gib": 9.04,
+ "gpu": "Tesla T4",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu128",
+ "transformers": "4.51.3",
+ "peft": "0.15.2"
+}

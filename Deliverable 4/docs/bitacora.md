@@ -128,3 +128,22 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 - Cuaderno: `colab/03_evaluar_juez.ipynb`, unos 30–40 minutos en una T4.
 
 **Fallo del cuaderno 01 (29-11, noche).** Colab ahora trae Python 3.13 y PyTorch para CUDA 13. `bitsandbytes 0.45.5` no tiene binario para CUDA 13, cae a CPU y no puede cuantizar a nf4 (`undefined symbol: cquantize_blockwise_fp16_nf4`). El cuaderno ahora instala las versiones del entrenamiento original según `manifest.json`: torch 2.11.0+cu128, transformers 4.51.3, peft 0.15.2, accelerate 1.6.0, bitsandbytes 0.45.5 y datasets 3.5.0. Verifica la versión y pide reiniciar la sesión la primera vez. Los cuadernos 02 y 03 ya fijan torch 2.6.0+cu124 (perfil de la Entrega 3), que tiene wheel para Python 3.13.
+
+## 29-11-2026 (noche) · Curva de pérdida y prueba de desarrollo en T4
+
+**Curva de pérdida (`colab/01_curva_perdida.ipynb`).** Se repitió el entrenamiento con los mismos datos (`30e25bf9…`), configuración y semilla, en una T4 con torch 2.11.0+cu128. Resultado: 131 pasos, 892 s, 9,04 GiB de memoria pico y pérdida media de 0,1053 (original: 0,1054, 982 s y 9,04 GiB). La pérdida baja de 0,94 a menos de 0,01 hacia el paso 60 y luego se queda plana. El adapter repetido tiene otro hash (`375118bc…`), porque la GPU no es determinista bit a bit. **Todas las corridas usan el adapter original publicado en HF**; la repetición solo sirve para documentar la curva. Los archivos están en `entrenamiento/repeticion/` (sin pesos).
+
+**Desarrollo en T4 fp16 (`colab/02_sistema_thinking.ipynb`, 8 `dev_cases`).** Los dos modelos cupieron juntos y la cadena completa corrió sin errores de código. Las salidas están en `results/development/`.
+
+| | thinking on | thinking off |
+|---|---|---|
+| Analista válido al primer intento | 7/8 | 1/8 |
+| Analista válido tras el reintento | 8/8 | 7/8 (dev07 sin análisis) |
+| Cortes forzados del razonamiento (tope 4096) | 3 de 9 llamadas | — |
+| Tokens de razonamiento (mediana) | 2382 | — |
+| Textos finales vacíos | 0 | 1 |
+| Tiempo, 8 casos | 34,1 min | 12,5 min |
+
+- **Sin thinking, el Analista copia el esqueleto vacío** del JSON (`"objective":{}`, listas vacías) y falla la validación. Con thinking pasa casi siempre al primer intento. Esto no es un error de código sino lo que el experimento mide, así que se deja tal cual.
+- **Los estados finales son todos `fallo_formato` o `presupuesto_agotado`, en las dos configuraciones.** La causa es el Verificador (Qwen2.5 base): responde con títulos y viñetas en vez de la línea `ACCION:`. Es el mismo patrón de la Entrega 3 (`full`: 8 `fallo_formato` y 7 `presupuesto_agotado`). No se toca, porque el Verificador debe quedar igual que en la Entrega 3 para que la comparación aísle al Analista. El juez evalúa el texto final (la última formulación del Formulador), así que estos estados no impiden puntuar.
+- **Decisión: congelar sin cambios** (tag `v4-freeze`). Tiempo estimado de las series oficiales de 15 casos: unos 65 min con thinking y unos 25 min sin él.

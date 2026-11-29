@@ -23,7 +23,7 @@ Leer este archivo y `AGENTS.md` al comenzar cada sesión. Las decisiones de la s
 | Dataset: fuente, tamaño, cómo se produjo cada salida | 1050 pares; hechos en sección 4 | falta la **fuente** de las 50 formulaciones | T1, T9 |
 | Si lo generó un modelo mayor: nombrarlo y revisar una muestra a mano | Revisar a mano las 50 formulaciones canónicas (100 % de las salidas distintas) y 100 enunciados | pendiente | T9 |
 | Separación del conjunto de evaluación | Superposición de trigramas medida: máx. 0,036 con el benchmark | script + tabla | T9 |
-| Método, hiperparámetros, **curvas de pérdida**, tiempo, hardware | Todo consta salvo la curva: el log no se guardó | pendiente | T7 |
+| Método, hiperparámetros, **curvas de pérdida**, tiempo, hardware | Curva registrada repitiendo el entrenamiento (`entrenamiento/repeticion/`) | hecho | T7 |
 | Pesos en Hugging Face, y que sean los que produjeron los resultados | Subir el adapter original (SHA-256 `68583e9…`) | pendiente | T8 | Publicar en HF con `hf/publicar_adapter.py` y fijar la revisión | **hecha**: `sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión `8571958`, fijada en las configuraciones | 0,3 | — |
 | Caso de falla con su traza en el repo | Elegir entre las corridas nuevas | pendiente | T10 |
 | Tabla: cuatro sistemas y control | Sección 2, D3. Dos corridas nuevas | pendiente | T4, T5 |
@@ -152,11 +152,11 @@ El camino crítico es T2 → T3 → T4 → T5 → T12. T2 debe quedar listo el 2
 |---|---|---|---:|---|
 | T1 | Fuente del corpus: ChatGPT GPT-5.6 (José), desde ejercicios de Optimización; sin script | **hecha** | 0,2 | — |
 | T2 | En `sistema/`: enrutador por rol (Analista → Qwen3), thinking en dos fases, razonamiento en la traza, `data` dict→lista, configuraciones `thinking_on`/`thinking_off` y pruebas MockLLM | **hecha** (161 pruebas OK); falta la prueba real en T4 | 3–4 | — |
-| T3 | Analista en los 8 `dev_cases` con el sistema completo, en T4 fp16; fijar el presupuesto y crear el tag `v4-freeze` | 2 pruebas locales hechas (sección 8) | 1,5 + GPU | T2 |
+| T3 | Analista en los 8 `dev_cases` con el sistema completo, en T4 fp16; fijar el presupuesto y crear el tag `v4-freeze` | **hecho**: 8 casos en T4, congelado en `v4-freeze` (bitácora 29-11) | 1,5 + GPU | T2 |
 | T4 | Series oficiales `opt_01`–`opt_15` con thinking on y off, en dos cuentas T4 | pendiente | ~2 h GPU c/u | T3 |
 | T5 | Juez FOM-5 v2 sobre las 30 respuestas y resumen pareado contra las filas archivadas (script nuevo que reutiliza `Deliverable 3/eval`) | pendiente | 2 + 0,5 GPU | T4 |
 | T6 | Métricas del Analista desde las trazas | pendiente | 1,5 | T4 |
-| T7 | Curva de pérdida con `entrenamiento/train_qlora.py` | **script listo**; falta correrlo (~20 min T4) | 0,5 GPU | — |
+| T7 | Curva de pérdida con `entrenamiento/train_qlora.py` | **hecho**: 131 pasos, 892 s, pérdida media 0,1053 | 0,5 GPU | — |
 | T8 | Publicar en HF con `hf/publicar_adapter.py` y fijar la revisión | **hecha**: `sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora`, revisión `8571958`, fijada en las configuraciones | 0,3 | — |
 | T9 | Revisión a mano de lo dudoso: Claude marca formulaciones y enunciados con dudas o rarezas; Sebastián los revisa en `datos/revision_manual.csv` | ficha y separación **hechas**; falta la revisión | 2–3 | — |
 | T10 | Caso de falla con explicación y traza | pendiente | 1 | T4 |
