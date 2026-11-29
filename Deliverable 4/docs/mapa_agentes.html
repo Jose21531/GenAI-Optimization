@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de agentes · Entrega 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Layout: una columna de lectura; el diagrama ocupa el ancho con su panel al lado; el avance son cuatro columnas de bloques. */
+:root {
+  --bg: #f4f6f7; --surface: #ffffff; --fg: #1a2127; --muted: #5a6670; --line: #d3d9de;
+  --a: #4a5a8a; --a-tint: #e7eaf4; --b: #0b7a75; --b-tint: #def0ee; --c: #a96f17; --c-tint: #f5ebda;
+  --s: #5d6670; --s-tint: #eceff1;
+  --done: #2c7a4b; --next: #2560a3; --pending: #7b8690; --warn: #b23b3b; --warn-tint: #f8e6e6;
+  --need: #6b3fb8; --need-tint: #efe8fb; --after: #c25218; --after-tint: #fdeee5;
+  --ft: #c25218; --ft-tint: #fdeee5; --exp: #6b3fb8; --exp-tint: #efe8fb;
+  --display: "IBM Plex Serif", Georgia, serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111519; --surface: #192026; --fg: #e3e8ec; --muted: #97a2ac; --line: #2d363f;
+  --a: #93a3d8; --a-tint: #222a3e; --b: #52c2b9; --b-tint: #13302e; --c: #e1aa5a; --c-tint: #382b16;
+  --s: #a3adb7; --s-tint: #232b33;
+  --done: #62c58e; --next: #82b2ec; --pending: #8a959f; --warn: #e47e7e; --warn-tint: #3a1f21;
+  --need: #b799ee; --need-tint: #2e2443; --after: #f39a6a; --after-tint: #3d261a;
+  --ft: #f39a6a; --ft-tint: #3d261a; --exp: #b799ee; --exp-tint: #2e2443;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #111519; --surface: #192026; --fg: #e3e8ec; --muted: #97a2ac; --line: #2d363f;
+  --a: #93a3d8; --a-tint: #222a3e; --b: #52c2b9; --b-tint: #13302e; --c: #e1aa5a; --c-tint: #382b16;
+  --s: #a3adb7; --s-tint: #232b33;
+  --done: #62c58e; --next: #82b2ec; --pending: #8a959f; --warn: #e47e7e; --warn-tint: #3a1f21;
+  --need: #b799ee; --need-tint: #2e2443; --after: #f39a6a; --after-tint: #3d261a;
+  --ft: #f39a6a; --ft-tint: #3d261a; --exp: #b799ee; --exp-tint: #2e2443;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 40px; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.15; }
+h2 { font-size: 1.3rem; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+header { display: grid; gap: 12px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 0.88rem; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 500; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.st-done { color: var(--done); } .st-next { color: var(--next); } .st-pending { color: var(--pending); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); align-items: center; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 2px solid; }
+.sw.a { background: var(--a-tint); border-color: var(--a); } .sw.b { background: var(--b-tint); border-color: var(--b); }
+.sw.c { background: var(--c-tint); border-color: var(--c); } .sw.dash { background: transparent; border: 2px dashed var(--pending); }
+.sw.ft { background: var(--ft-tint); border-color: var(--ft); } .sw.exp { background: var(--exp-tint); border-color: var(--exp); }
+.sw.need { background: var(--need-tint); border-color: var(--need); } .sw.after { background: var(--after-tint); border-color: var(--after); }
+.hint { font-size: 0.85rem; color: var(--muted); }
+section { display: grid; gap: 14px; }
+
+.answer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 800px) { .answer { grid-template-columns: minmax(0, 1fr); } }
+.answer div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.answer strong { font-size: 0.95rem; }
+.answer div.ft { border-left: 4px solid var(--ft); } .answer div.exp { border-left: 4px solid var(--exp); } .answer div.doc { border-left: 4px solid var(--a); }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .map { grid-template-columns: minmax(0, 1fr); } }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+.diagram svg { display: block; min-width: 820px; width: 100%; height: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.panel h3 { margin: 0; font-family: var(--display); font-size: 1.15rem; }
+.panel dl { margin: 0; display: grid; gap: 10px; }
+.panel dt { font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.panel dd { margin: 2px 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+
+svg text { font-family: var(--body); fill: var(--fg); }
+svg .t { font-size: 14px; font-weight: 600; }
+svg .t.m { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+svg .s { font-size: 11px; fill: var(--muted); }
+svg .s.m { font-family: var(--mono); }
+svg .k { font-size: 11px; font-weight: 600; }
+svg .lbl { font-size: 11px; fill: var(--muted); font-family: var(--mono); }
+svg .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+svg .edge.loop { stroke-dasharray: 5 4; }
+svg .arrowhead { fill: var(--muted); }
+svg .badge-ft { fill: var(--ft); } svg .badge-exp { fill: var(--exp); }
+svg .badge-t { fill: var(--surface); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
+.node { cursor: pointer; }
+.node rect { stroke-width: 2; }
+.node.own-a rect { fill: var(--a-tint); stroke: var(--a); }
+.node.own-b rect { fill: var(--b-tint); stroke: var(--b); }
+.node.own-c rect { fill: var(--c-tint); stroke: var(--c); }
+.node.ft rect { fill: var(--ft-tint); stroke: var(--ft); }
+.node.exp rect { fill: var(--exp-tint); stroke: var(--exp); }
+.node.gold rect { fill: var(--warn-tint); stroke: var(--warn); }
+.node.is-pending rect { stroke-dasharray: 6 4; }
+.node .k.done { fill: var(--done); } .node .k.next { fill: var(--next); } .node .k.pending { fill: var(--pending); }
+.node:hover rect, .node:focus-visible rect { stroke-width: 3.5; }
+.node.sel rect { stroke-width: 3.5; filter: drop-shadow(0 2px 6px rgba(0,0,0,.18)); }
+.node:focus { outline: none; }
+.orq rect { fill: none; stroke: var(--a); stroke-width: 1.5; stroke-dasharray: 8 5; }
+.orq:hover rect, .orq:focus-visible rect, .orq.sel rect { stroke-width: 3; }
+.barrier { stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.barrier-t { fill: var(--warn); font-size: 11px; font-weight: 600; }
+
+.flow { display: grid; gap: 10px; counter-reset: paso; padding: 0; margin: 0; list-style: none; }
+.flow li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.flow li::before { counter-increment: paso; content: counter(paso); font-family: var(--mono); font-size: 0.85rem; color: var(--muted); text-align: right; }
+
+.lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 1000px) { .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lanes { grid-template-columns: minmax(0, 1fr); } }
+.lane { display: grid; gap: 8px; min-width: 0; }
+.lane-head { border-top: 4px solid; padding-top: 8px; display: grid; gap: 0; }
+.lane-head.a { border-color: var(--exp); } .lane-head.b { border-color: var(--ft); }
+.lane-head.c { border-color: var(--c); } .lane-head.s { border-color: var(--s); }
+.lane-head strong { font-size: 0.95rem; }
+.lane-head span { font-size: 0.8rem; color: var(--muted); }
+.task { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 2px; padding: 9px 11px 9px 12px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; position: relative;
+  transition: opacity .15s, background-color .15s, border-color .15s; }
+.task::before { content: ""; position: absolute; left: -1.5px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--pending); }
+.task.st-done::before { background: var(--done); } .task.st-next::before { background: var(--next); }
+.task .tt { font-size: 0.9rem; font-weight: 500; color: var(--fg); overflow-wrap: anywhere; }
+.task .ts { font-size: 0.74rem; color: var(--muted); }
+.task:hover { border-color: var(--muted); }
+.task:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.lanes.focus .task { opacity: 0.35; }
+.lanes.focus .task.is-sel, .lanes.focus .task.is-need, .lanes.focus .task.is-after { opacity: 1; }
+.task.is-sel { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+.task.is-need { background: var(--need-tint); border-color: var(--need); }
+.task.is-after { background: var(--after-tint); border-color: var(--after); }
+.focusline { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 4px; font-size: 0.9rem; }
+.focusline .need { color: var(--need); font-weight: 600; } .focusline .after { color: var(--after); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+tr.new td { background: var(--exp-tint); }
+tr:last-child td { border-bottom: 0; }
+footer { color: var(--muted); font-size: 0.85rem; }
+
+/* Pestañas */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+.tabs button { all: unset; cursor: pointer; padding: 8px 14px; font-size: 0.92rem; font-weight: 500; color: var(--muted);
+  border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--exp); }
+.tabs button:hover { color: var(--fg); }
+.tabs button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px; }
+
+/* Cronología de la reparación del Analista */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline > li { display: grid; grid-template-columns: 96px 22px minmax(0, 1fr); gap: 0 14px; }
+.timeline .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); text-align: right; padding-top: 2px; }
+.timeline .rail { position: relative; }
+.timeline .rail::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.timeline > li:last-child .rail::before { bottom: auto; height: 14px; }
+.timeline .dot { position: absolute; left: 4px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--exp); }
+.timeline .dot.ok { border-color: var(--done); } .timeline .dot.bad { border-color: var(--warn); } .timeline .dot.todo { border-style: dashed; border-color: var(--pending); }
+.timeline .body { display: grid; gap: 8px; padding-bottom: 26px; min-width: 0; }
+.timeline .body strong { font-size: 1rem; }
+.timeline .body p { font-size: 0.92rem; }
+@media (max-width: 560px) { .timeline > li { grid-template-columns: 22px minmax(0, 1fr); } .timeline .when { grid-column: 2; text-align: left; } .timeline .rail { grid-row: 1 / span 2; grid-column: 1; } .timeline .body { grid-column: 2; } }
+.score { display: grid; gap: 6px; }
+.score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.82rem; }
+.score-row .who { width: 112px; color: var(--muted); }
+.case { font-family: var(--mono); font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; border: 1.5px solid; }
+.case.ok { color: var(--done); border-color: var(--done); }
+.case.bad { color: var(--warn); border-color: var(--warn); background: var(--warn-tint); }
+.score-row .tot { font-weight: 600; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+.compare figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; min-width: 0; }
+.compare figcaption { font-size: 0.8rem; color: var(--muted); }
+.compare pre { margin: 0; font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; white-space: pre; overflow-x: auto; }
+.compare figure.good { border-color: var(--done); } .compare figure.bad { border-color: var(--warn); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">GenAI-Optimization · Entrega 4 · curso 580694 · entrega 30-11-2026</span>
+    <h1>Mapa del sistema de agentes</h1>
+    <p>El mismo sistema de la Entrega 3 (Analista, Formulador y Verificador) con dos cambios: el Formulador queda declarado como el agente afinado, con el adapter QLoRA de la Entrega 2 publicado en Hugging Face, y el Analista pasa a Qwen3-1.7B para probar el modo thinking. Pincha cualquier parte del diagrama para ver qué hace y en qué estado está.</p>
+    <div class="meta"><span>Actualizado el 29-11-2026, noche</span><span>Rama: <code>entrega4</code></span><span>Bitácora: <code>Deliverable 4/docs/bitacora.md</code></span><span>Plan: <code>Deliverable 4/PLAN.md</code></span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button type="button" role="tab" data-go="mapa" aria-selected="true">Sistema y avance</button>
+    <button type="button" role="tab" data-go="cronologia" aria-selected="false">Cronología del Analista</button>
+  </nav>
+
+  <section>
+    <h2>Qué cambia en esta entrega</h2>
+    <div class="answer">
+      <div class="ft"><strong>Agente afinado: Formulador</strong><span class="hint">Qwen2.5-1.5B con el adapter QLoRA de la Entrega 2, sin reentrenar. En el video se muestra con el adapter apagado (base) y encendido (afinado) sobre la misma entrada.</span></div>
+      <div class="exp"><strong>Experimento: Analista con thinking</strong><span class="hint">Qwen3-1.7B, porque Qwen2.5 no tiene modo thinking. Se compara thinking encendido y apagado, con el mismo modelo y el mismo prompt, sobre los 15 casos de la Entrega 3.</span></div>
+      <div class="doc"><strong>Fine-tuning documentado</strong><span class="hint">Corpus de 1050 pares generado con ChatGPT desde ejercicios de Optimización, revisión manual, separación de la evaluación y curva de pérdida repetida con la misma configuración.</span></div>
+    </div>
+  </section>
+
+  <section data-tab="cronologia" hidden>
+    <h2>Cronología: cómo se reparó el Analista</h2>
+    <p class="hint">Pruebas en el computador de Sebastián con 3 casos de desarrollo (dev01, dev03 y dev07). Un caso es válido cuando el Analista entrega un análisis que el sistema puede leer y pasar al Formulador.</p>
+    <ol class="timeline">
+      <li>
+        <span class="when">28-11</span><span class="rail"><i class="dot bad"></i></span>
+        <div class="body">
+          <strong>Primera prueba: casi todo falla</strong>
+          <p>Con thinking, el modelo piensa antes de responder. Dejamos un tope de 2048 tokens (trozos de palabra) para pensar; en dos casos lo agotó y la respuesta salió mal armada. Sin thinking, respondió rápido pero vacío: solo el objetivo, sin requisitos.</p>
+          <div class="score">
+            <div class="score-row"><span class="who">con thinking</span><span class="case ok">dev01</span><span class="case bad">dev03</span><span class="case bad">dev07</span><span class="tot">1 de 3</span></div>
+            <div class="score-row"><span class="who">sin thinking</span><span class="case bad">dev01</span><span class="case bad">dev03</span><span class="case bad">dev07</span><span class="tot">0 de 3</span></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="when">28-11</span><span class="rail"><i class="dot"></i></span>
+        <div class="body">
+          <strong>Segunda prueba: más tiempo para pensar y un segundo intento</strong>
+          <p>Subimos el tope a 4096 y le dimos un segundo intento cuando el formato falla, igual que hace el sistema real. Mejoró, pero cada caso pasó a tardar entre 2 y 10 minutos.</p>
+          <div class="score">
+            <div class="score-row"><span class="who">con thinking</span><span class="case ok">dev01</span><span class="case ok">dev03</span><span class="case bad">dev07</span><span class="tot">2 de 3</span></div>
+            <div class="score-row"><span class="who">sin thinking</span><span class="case bad">dev01</span><span class="case bad">dev03</span><span class="case bad">dev07</span><span class="tot">0 de 3</span></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="when">29-11</span><span class="rail"><i class="dot"></i></span>
+        <div class="body">
+          <strong>Diagnóstico: el contenido estaba bien, el envase no</strong>
+          <p>Al leer los errores, 3 de los 4 fallos con thinking eran el mismo: el modelo entregaba los datos como un diccionario con nombres en vez de una lista. La información era correcta; solo venía en otro formato, como entregar una carpeta con pestañas cuando se pidió una lista numerada.</p>
+          <div class="compare">
+            <figure class="good"><figcaption>Lo que el sistema espera: una lista</figcaption><pre>"data": [
+  {"name": "w", "description": "peso del pallet"},
+  {"name": "W", "description": "capacidad"}
+]</pre></figure>
+            <figure class="bad"><figcaption>Lo que entregó el modelo: un diccionario</figcaption><pre>"data": {
+  "w": {"description": "peso del pallet"},
+  "W": {"description": "capacidad"}
+}</pre></figure>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="when">29-11</span><span class="rail"><i class="dot ok"></i></span>
+        <div class="body">
+          <strong>Reparación: el sistema cambia el envase solo</strong>
+          <p>Agregamos una regla al Analista: si recibe un diccionario, lo convierte en lista usando cada nombre como identificador. No inventa ni corrige datos, solo los reordena; cualquier otra forma rara se sigue rechazando. La regla vale igual con y sin thinking. Volvimos a pasar las 13 respuestas que habían fallado.</p>
+          <div class="score">
+            <div class="score-row"><span class="who">con thinking</span><span class="case ok">dev01</span><span class="case ok">dev03</span><span class="case ok">dev07</span><span class="tot">3 de 3</span></div>
+            <div class="score-row"><span class="who">sin thinking</span><span class="case ok">dev01</span><span class="case bad">dev03</span><span class="case bad">dev07</span><span class="tot">1 de 3</span></div>
+          </div>
+          <p class="hint">El caso dev01 sin thinking pasa con un solo requisito, así que su análisis sigue siendo pobre. Lectura: el thinking es lo que vuelve útil al Analista de Qwen3, a cambio de mucho más tiempo.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">29-11 · noche</span><span class="rail"><i class="dot ok"></i></span>
+        <div class="body">
+          <strong>Prueba en Colab con los 8 casos de desarrollo</strong>
+          <p>Sistema completo en una T4. Los dos modelos cupieron juntos y la cadena corrió sin errores de código. El patrón local se mantuvo con más casos:</p>
+          <div class="scores">
+            <div class="score-row"><span class="who">con thinking</span><span class="tot">7 de 8 al primer intento · 8 de 8 tras reintentar · 34 min</span></div>
+            <div class="score-row"><span class="who">sin thinking</span><span class="tot">1 de 8 al primer intento · 7 de 8 tras reintentar · 12 min</span></div>
+          </div>
+          <p class="hint">Sin thinking, el Analista copia el molde vacío del JSON (objetivo vacío, listas vacías). Con thinking razona unos 2400 tokens (mediana) y en 3 de 9 llamadas llega al tope de 4096. En las dos configuraciones el Verificador sigue sin escribir la línea ACCION, como en la Entrega 3; no se toca, para que la comparación aísle al Analista. Se congeló el sistema (tag v4-freeze).</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">29-11 · noche</span><span class="rail"><i class="dot ok"></i></span>
+        <div class="body">
+          <strong>15 casos oficiales con y sin thinking</strong>
+          <div class="scores">
+            <div class="score-row"><span class="who">con thinking</span><span class="tot">10 de 15 al primer intento · 14 de 15 tras reintentar · 74 min</span></div>
+            <div class="score-row"><span class="who">sin thinking</span><span class="tot">1 de 15 al primer intento · 15 de 15 tras reintentar · 23 min</span></div>
+          </div>
+          <p class="hint">Sin thinking, el reintento compensa casi siempre el primer molde vacío. Con thinking, el caso opt_06 se perdió entero: el Analista escribió 11 requisitos bien citados pero olvidó un solo corchete <code>]</code> y repitió el error al reintentar. Es el caso de falla del informe.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">29-11 · noche</span><span class="rail"><i class="dot ok"></i></span>
+        <div class="body">
+          <strong>Juez FOM-5 sobre las 30 respuestas</strong>
+          <div class="scores">
+            <div class="score-row"><span class="who">con thinking</span><span class="tot">0,671 / 5</span></div>
+            <div class="score-row"><span class="who">sin thinking</span><span class="tot">0,802 / 5</span></div>
+          </div>
+          <p class="hint">El análisis mejor hecho no llega a la formulación final: con frente a sin thinking, la diferencia es −0,13 y su intervalo incluye 0. El thinking cuesta 3 veces el tiempo. Al revisar apareció un error del juez: si la respuesta viene vacía, le pone nota a la referencia. Se corrigió con "vacía = 0", y eso también baja la Entrega 3 de 0,739 a 0,453.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">siguiente</span><span class="rail"><i class="dot todo"></i></span>
+        <div class="body">
+          <strong>Video y entrega</strong>
+          <p>Caso oftalmológico con el Formulador base y el afinado (cuaderno 04), y revisión final.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Flujo de un caso</h2>
+    <div class="legend">
+      <span><i class="sw exp"></i>Analista con thinking (nuevo)</span><span><i class="sw ft"></i>agente afinado</span>
+      <span><i class="sw a"></i>orquestación</span><span><i class="sw b"></i>herramienta del Analista</span>
+      <span><i class="sw c"></i>verificación y evaluación</span><span><i class="sw dash"></i>borde punteado: pendiente</span>
+    </div>
+    <div class="map">
+      <div class="diagram">
+        <svg viewBox="0 0 1040 640" role="img" aria-label="Diagrama del flujo entre agentes en la Entrega 4">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arrowhead" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+          </defs>
+          <g class="orq" data-id="orquestador" tabindex="0" role="button">
+            <rect x="150" y="56" width="680" height="398" rx="14"/>
+            <text x="168" y="82" class="t m">orchestrator.py</text>
+            <text x="168" y="100" class="s">enruta cada agente a su modelo · valida formatos · registra trazas · presupuestos</text>
+          </g>
+          <line class="edge" x1="130" y1="240" x2="173" y2="240" marker-end="url(#arr)"/>
+          <line class="edge" x1="325" y1="240" x2="413" y2="240" marker-end="url(#arr)"/>
+          <text class="lbl" x="369" y="232" text-anchor="middle">ProblemSpec</text>
+          <line class="edge" x1="565" y1="240" x2="653" y2="240" marker-end="url(#arr)"/>
+          <text class="lbl" x="609" y="232" text-anchor="middle">candidate</text>
+          <line class="edge" x1="805" y1="240" x2="868" y2="240" marker-end="url(#arr)"/>
+          <text class="lbl" x="837" y="232" text-anchor="middle">accept</text>
+          <text class="lbl" x="837" y="258" text-anchor="middle">stop</text>
+          <path class="edge loop" d="M 455 204 C 455 132, 285 132, 285 202" marker-end="url(#arr)"/>
+          <text class="lbl" x="370" y="138" text-anchor="middle">clarify · máx. 1</text>
+          <path class="edge loop" d="M 720 204 C 720 116, 525 116, 525 202" marker-end="url(#arr)"/>
+          <text class="lbl" x="622" y="124" text-anchor="middle">revise · máx. 1</text>
+          <line class="edge" x1="225" y1="276" x2="225" y2="334" marker-end="url(#arr)"/>
+          <text class="lbl" x="219" y="310" text-anchor="end">reread</text>
+          <line class="edge" x1="275" y1="336" x2="275" y2="278" marker-end="url(#arr)"/>
+          <text class="lbl" x="281" y="310">fragmentos</text>
+          <line class="edge" x1="705" y1="276" x2="705" y2="334" marker-end="url(#arr)"/>
+          <text class="lbl" x="699" y="310" text-anchor="end">CoverageMap</text>
+          <line class="edge" x1="755" y1="336" x2="755" y2="278" marker-end="url(#arr)"/>
+          <text class="lbl" x="761" y="310">hallazgos</text>
+          <line class="edge loop" x1="1005" y1="276" x2="1005" y2="358" marker-end="url(#arr)"/>
+          <line class="edge" x1="947" y1="472" x2="947" y2="434" marker-end="url(#arr)"/>
+          <line class="edge" x1="545" y1="566" x2="545" y2="534" marker-end="url(#arr)"/>
+          <text class="lbl" x="551" y="554">adapter</text>
+          <line class="barrier" x1="850" y1="300" x2="850" y2="548"/>
+          <text class="barrier-t" x="860" y="318">después de generar</text>
+          <text class="barrier-t" x="860" y="334">gold solo aquí</text>
+
+          <g class="node own-a" data-id="enunciado" tabindex="0" role="button">
+            <rect x="10" y="204" width="120" height="72" rx="8"/>
+            <text x="22" y="228" class="t">Enunciado</text>
+            <text x="22" y="246" class="s m">id · title · problem</text>
+            <text x="22" y="264" class="k" data-k></text>
+          </g>
+          <g class="node exp" data-id="analista" tabindex="0" role="button">
+            <rect x="175" y="204" width="150" height="72" rx="8"/>
+            <rect class="badge-exp" x="175" y="190" width="98" height="16" rx="4" style="stroke:none"/>
+            <text x="181" y="202" class="badge-t">THINKING · E4</text>
+            <text x="187" y="228" class="t">Analista</text>
+            <text x="187" y="246" class="s m">Qwen3-1.7B</text>
+            <text x="187" y="264" class="k" data-k></text>
+          </g>
+          <g class="node own-b" data-id="spans" tabindex="0" role="button">
+            <rect x="175" y="336" width="150" height="72" rx="8"/>
+            <text x="187" y="360" class="t m">extract_data_spans</text>
+            <text x="187" y="378" class="s">cantidades y unidades</text>
+            <text x="187" y="396" class="k" data-k></text>
+          </g>
+          <g class="node ft" data-id="formulador" tabindex="0" role="button">
+            <rect x="415" y="204" width="150" height="72" rx="8"/>
+            <rect class="badge-ft" x="415" y="190" width="108" height="16" rx="4" style="stroke:none"/>
+            <text x="421" y="202" class="badge-t">AGENTE AFINADO</text>
+            <text x="427" y="228" class="t">Formulador</text>
+            <text x="427" y="246" class="s m">Qwen2.5 + QLoRA</text>
+            <text x="427" y="264" class="k" data-k></text>
+          </g>
+          <g class="node own-c" data-id="verificador" tabindex="0" role="button">
+            <rect x="655" y="204" width="150" height="72" rx="8"/>
+            <text x="667" y="228" class="t">Verificador</text>
+            <text x="667" y="246" class="s m">Qwen2.5 sin adapter</text>
+            <text x="667" y="264" class="k" data-k></text>
+          </g>
+          <g class="node own-c" data-id="audit" tabindex="0" role="button">
+            <rect x="655" y="336" width="150" height="72" rx="8"/>
+            <text x="667" y="360" class="t m">audit_model</text>
+            <text x="667" y="378" class="s">chequeos deterministas</text>
+            <text x="667" y="396" class="k" data-k></text>
+          </g>
+          <g class="node own-a" data-id="final" tabindex="0" role="button">
+            <rect x="870" y="204" width="155" height="72" rx="8"/>
+            <text x="882" y="228" class="t">Formulación final</text>
+            <text x="882" y="246" class="s">candidate + traza JSONL</text>
+            <text x="882" y="264" class="k" data-k></text>
+          </g>
+          <g class="node own-c" data-id="eval" tabindex="0" role="button">
+            <rect x="870" y="360" width="155" height="72" rx="8"/>
+            <text x="882" y="384" class="t m">eval/</text>
+            <text x="882" y="402" class="s">juez FOM-5 v2</text>
+            <text x="882" y="420" class="k" data-k></text>
+          </g>
+          <g class="node gold" data-id="gold" tabindex="0" role="button">
+            <rect x="870" y="472" width="155" height="60" rx="8"/>
+            <text x="882" y="496" class="t">Gold oficial</text>
+            <text x="882" y="514" class="s">referencia y requisitos R</text>
+          </g>
+          <g class="node exp" data-id="qwen3" tabindex="0" role="button">
+            <rect x="150" y="474" width="200" height="58" rx="8"/>
+            <text x="166" y="498" class="t m">Qwen3-1.7B</text>
+            <text x="166" y="518" class="s">solo Analista · thinking on / off</text>
+          </g>
+          <g class="node own-a" data-id="model" tabindex="0" role="button">
+            <rect x="370" y="474" width="460" height="58" rx="8"/>
+            <text x="386" y="498" class="t m">model.py · Qwen2.5-1.5B-Instruct</text>
+            <text x="386" y="518" class="s">Formulador con adapter encendido · Verificador con adapter apagado</text>
+          </g>
+          <g class="node ft" data-id="qlora" tabindex="0" role="button">
+            <rect x="430" y="568" width="230" height="60" rx="8"/>
+            <text x="446" y="592" class="t">Adapter QLoRA</text>
+            <text x="446" y="610" class="s">1050 pares · publicado en HF</text>
+            <text x="644" y="592" class="k" data-k text-anchor="end"></text>
+          </g>
+        </svg>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section>
+    <h2>Paso a paso</h2>
+    <ol class="flow">
+      <li><p>El orquestador entrega al Analista solo <code>id</code>, <code>title</code> y <code>problem</code>. Nunca la referencia ni los requisitos oficiales.</p></li>
+      <li><p>El Analista, ahora con Qwen3-1.7B, primero razona en un bloque de thinking de hasta 4096 tokens; si llega al tope, el sistema cierra el razonamiento y le pide la respuesta. Luego entrega el <code>ProblemSpec</code> en JSON. El razonamiento queda en la traza como un mensaje aparte.</p></li>
+      <li><p>Con el <code>ProblemSpec</code> (requisitos <code>U1..Un</code> con citas literales), el Formulador decide <code>formular</code> o <code>aclarar</code> y escribe el plan interno <code>Uk -> ecuación</code> con el modelo base.</p></li>
+      <li><p>El Formulador escribe el <code>candidate</code> con el adapter QLoRA encendido: es el paso donde actúa el agente afinado. Mantiene los cinco encabezados de la Entrega 2.</p></li>
+      <li><p>El Verificador arma su <code>CoverageMap</code>, consulta a <code>audit_model</code> y decide <code>accept</code>, <code>revise</code> (vuelve una vez al Formulador) o <code>stop</code>.</p></li>
+      <li><p>La formulación final y todos los mensajes quedan en <code>results/</code> y <code>traces/</code>. Solo entonces <code>eval/</code> lee el gold y aplica el juez FOM-5 v2, el mismo de las entregas anteriores.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Tabla de resultados que se va a llenar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fila</th><th>Sistema</th><th>Origen</th><th class="num">FOM-5 v2 · 15 casos</th></tr></thead>
+        <tbody>
+          <tr><td>Control</td><td>Qwen2.5-1.5B, prompt directo, una llamada (Entrega 1)</td><td>archivado</td><td class="num">0,909</td></tr>
+          <tr><td>1</td><td>QLoRA, una llamada (Entrega 2)</td><td>archivado</td><td class="num">1,130</td></tr>
+          <tr><td>2</td><td>Tres agentes, Analista Qwen2.5 (Entrega 3, <code>full</code>), corregida: respuesta vacía = 0 (antes 0,739)</td><td>archivado</td><td class="num">0,453</td></tr>
+          <tr class="new"><td>3</td><td>Tres agentes, Analista Qwen3-1.7B sin thinking</td><td>corrida nueva</td><td class="num">0,802</td></tr>
+          <tr class="new"><td>4</td><td>Tres agentes, Analista Qwen3-1.7B con thinking</td><td>corrida nueva</td><td class="num">0,671</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">La pregunta del profesor se responde con la fila 4 frente a la 3. Junto a la media se informan las métricas del Analista: fallos de formato, tokens y tiempo de razonamiento, cortes por tope y requisitos entregados. En la prueba local con 3 casos de desarrollo, el Analista con thinking entregó 3 de 3 análisis válidos (con la reparación del parser) y sin thinking 1 de 3.</p>
+  </section>
+
+  <section>
+    <h2>Avance</h2>
+    <div class="legend">
+      <span><span class="chip st-done">hecho</span></span>
+      <span><span class="chip st-next">se puede hacer ya</span></span>
+      <span><span class="chip st-pending">en espera</span></span>
+      <span>Al pinchar una tarea: <i class="sw need"></i>lo que necesita · <i class="sw after"></i>lo que depende de ella</span>
+    </div>
+    <div class="lanes" id="lanes"></div>
+    <div class="focusline" id="focusline" aria-live="polite"></div>
+  </section>
+
+  <footer>Trabajo de la Entrega 4: Sebastián con Claude; el resto del equipo aporta cuentas de Colab con T4. Fuente: <code>Deliverable 4/PLAN.md</code> y <code>Deliverable 4/docs/bitacora.md</code>, al 29-11-2026.</footer>
+</div>
+
+<script>
+const STATUS = { done: "hecho", next: "se puede hacer ya", pending: "en espera" };
+const NODE_STATUS = { done: "listo", pending: "pendiente" };
+
+const NODES = {
+  orquestador: { title: "Orquestador", tag: "Orquestación", status: "done", files: "Deliverable 4/sistema/orchestrator.py, run.py",
+    does: "Coordina el caso como en la Entrega 3. En la Entrega 4 además envía cada llamada al modelo que le corresponde (Analista a Qwen3, el resto a Qwen2.5) y guarda el razonamiento del Analista en la traza.",
+    input: "Los 15 primeros enunciados (opt_01 a opt_15), sin gold.",
+    output: "RunResult por caso y variante; trazas JSONL.",
+    note: "Tiene un enrutador por rol: antes había un solo modelo y todos los agentes le hablaban a ese. Ahora el enrutador mira quién pregunta y manda las preguntas del Analista a Qwen3 y las del Formulador y el Verificador a Qwen2.5, como una central telefónica. 161 pruebas pasan; falta la prueba real en una T4." },
+  enunciado: { title: "Enunciado", tag: "Entrada", status: "done", files: "sistema/data/benchmark_30_generation_only.jsonl",
+    does: "Los mismos 15 enunciados medidos en la Entrega 3.", input: "-", output: "id, title, problem.",
+    note: "Los 8 casos de desarrollo siguen siendo los únicos usados para ajustar." },
+  analista: { title: "Analista", tag: "Experimento de la Entrega 4", status: "pending", files: "sistema/agents/analista.py, prompts/analista_v6.md, prototipo/smoke_think.py",
+    does: "Lee el enunciado y entrega conjuntos, datos, decisiones, objetivo y requisitos U1..Un con citas. Ahora corre en Qwen3-1.7B, con el modo thinking encendido o apagado.",
+    input: "Enunciado; opcionalmente fragmentos de extract_data_spans.",
+    output: "Razonamiento (traza) y ProblemSpec en JSON.",
+    note: "Cambio de modelo porque Qwen2.5 no tiene modo thinking; queda registrado en la bitácora. Prueba local: con thinking 3 de 3 análisis válidos tras reparar listas entregadas como diccionario; sin thinking 1 de 3. Con thinking cuesta de 2 a 10 minutos por caso en la GPU local." },
+  spans: { title: "extract_data_spans", tag: "Herramienta", status: "done", files: "sistema/tools/extract_data_spans.py",
+    does: "Encuentra números con unidad y contexto en el enunciado.", input: "Texto del enunciado.", output: "Lista de fragmentos.",
+    note: "Sin cambios respecto de la Entrega 3." },
+  formulador: { title: "Formulador", tag: "Agente afinado", status: "done", files: "sistema/agents/formulador.py, prompts/formulador_v3.md",
+    does: "Escribe el plan con el modelo base y el candidate con el adapter QLoRA encendido.",
+    input: "Enunciado, ProblemSpec y, en una revisión, las observaciones del Verificador.",
+    output: "candidate con los cinco encabezados de la Entrega 2.",
+    note: "Es el agente afinado de la entrega: mismo modelo base (Qwen2.5-1.5B) y el adapter de la Entrega 2, sin reentrenar. Evidencia de elección: ninguna estrategia de prompting corrigió la estructura en la Entrega 1; el adapter solo ayuda en este rol y empeora al Analista y al Verificador." },
+  verificador: { title: "Verificador", tag: "Verificación", status: "done", files: "sistema/agents/verificador.py, prompts/verificador_v10.md",
+    does: "Vincula requisitos con ecuaciones y decide aceptar, revisar o detener.",
+    input: "Enunciado, ProblemSpec, candidate e informe de audit_model.", output: "CoverageMap y ReviewDecision.",
+    note: "Sin cambios. En la Entrega 3 ninguna corrida terminó aceptada; es un límite conocido del sistema." },
+  audit: { title: "audit_model", tag: "Herramienta", status: "done", files: "sistema/tools/audit_model.py",
+    does: "Chequeos deterministas de símbolos, dominios, índices y cobertura.", input: "ProblemSpec, candidate y CoverageMap.", output: "AuditReport.",
+    note: "Sin cambios." },
+  final: { title: "Formulación final", tag: "Salida", status: "pending", files: "Deliverable 4/results/, traces/",
+    does: "La última formulación con su estado y la traza completa, incluido el razonamiento del Analista.",
+    input: "Decisión del Verificador.", output: "RunResult por caso.",
+    note: "Las corridas oficiales (tarea T4) van en dos cuentas T4 en paralelo." },
+  eval: { title: "Evaluación", tag: "Evaluación", status: "pending", files: "Deliverable 3/eval/ (reutilizado) y un resumen nuevo",
+    does: "Aplica FOM-5 v2 con Qwen3-14B a las 30 respuestas nuevas y compara por caso con las filas archivadas.",
+    input: "Formulación final + gold.", output: "Puntajes, diferencias pareadas e intervalos bootstrap.",
+    note: "Juez, prompt, agregación y calibración sin cambios." },
+  gold: { title: "Gold oficial", tag: "Evaluación", status: null, files: "Deliverable 2/data/benchmark_30.jsonl",
+    does: "Referencia y requisitos R oficiales.", input: "-", output: "Solo para la evaluación.",
+    note: "Los agentes no lo leen." },
+  qwen3: { title: "Qwen3-1.7B", tag: "Modelo del Analista", status: null, files: "revisión 70d244c · Apache-2.0",
+    does: "Modelo con modo thinking activable. Decodificación recomendada por Qwen: con thinking T=0,6, top-p 0,95; sin thinking T=0,7, top-p 0,8; semilla 42.",
+    input: "Prompt del Analista y la opción enable_thinking.", output: "Razonamiento y respuesta, separados por </think>.",
+    note: "Pesa unos 4 GB; en la T4 convive con Qwen2.5 en fp16." },
+  model: { title: "model.py · Qwen2.5-1.5B-Instruct", tag: "Modelo base", status: null, files: "sistema/model.py · revisión 989aa79",
+    does: "Carga el modelo base y el adapter; lo apaga con disable_adapter() en las llamadas que no lo usan.",
+    input: "prompt y adapter_on.", output: "Texto con decodificación determinista.",
+    note: "En la Entrega 4 deberá cargar el adapter desde Hugging Face, fijado por revisión." },
+  qlora: { title: "Adapter QLoRA", tag: "Fine-tuning de la Entrega 2", status: "done", files: "Deliverable 2/adapter_qlora_qwen25_final.zip · hf/publicar_adapter.py · entrenamiento/train_qlora.py",
+    does: "LoRA r=16, alpha=32 sobre Qwen2.5-1.5B en 4 bits; 1 época, 131 pasos, T4, 982 s.",
+    input: "1050 pares enunciado → formulación: 50 familias × 21 variantes. José los generó con ChatGPT (GPT-5.6) a partir de ejercicios de Optimización; el modelo escribió directamente enunciados y formulaciones, sin script.",
+    output: "Adapter de 68 MB, el mismo que produjo todos los resultados.",
+    note: "Publicado en huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora (revisión 8571958), con los mismos bytes del zip de la Entrega 2. Las 50 formulaciones canónicas las auditó José a mano: 38 aprobadas y 12 corregidas. Curva de pérdida registrada repitiendo el entrenamiento." },
+};
+
+const LANES = [
+  { k: "a", name: "Sistema", who: "Analista con thinking", items: [
+    { id: "s_copy", t: "Copia del sistema en Deliverable 4", done: true, note: "155 pruebas CPU pasan. Deliverable 3 no se toca. Subida a la rama entrega4." },
+    { id: "s_smoke", t: "Pruebas locales del thinking", done: true, note: "Dos pruebas en 3 casos de desarrollo; resultados en la bitácora." },
+    { id: "s_fix", t: "Reparar listas como diccionario", done: true, deps: ["s_smoke"], note: "Con thinking, 3 de 4 fallos pasan a válidos." },
+    { id: "s_router", t: "Enrutador por rol y thinking en la traza", done: true, deps: ["s_copy", "s_fix"], note: "RoleRouter en model.py, run_e4.py y configuraciones thinking on/off. 161 pruebas pasan." },
+    { id: "s_nb2", t: "Cuaderno Colab del sistema", done: true, deps: ["s_router"], note: "Deliverable 4/colab/02_sistema_thinking.ipynb: guarda cada caso en Drive y descarga un zip." },
+    { id: "s_dev", t: "8 casos de desarrollo en T4 y tag v4-freeze", done: true, deps: ["s_nb2"], note: "Analista válido: con thinking 8 de 8 (7 al primer intento, 34 min); sin thinking 7 de 8 (1 al primer intento, 12 min). Congelado en v4-freeze." },
+  ] },
+  { k: "b", name: "Fine-tuning", who: "documentación del QLoRA", items: [
+    { id: "f_corpus", t: "Ficha del corpus y separación", done: true, note: "Máximo Jaccard 0,036 con el benchmark." },
+    { id: "f_source", t: "Modelo exacto de ChatGPT", done: true, note: "GPT-5.6, según José. Escribió enunciados y formulaciones directamente, sin script." },
+    { id: "f_jose", t: "Evidencia del entrenamiento (José)", done: true, note: "Manifest, métricas, revisión del dataset y paquete OR-SFT v1.2. Hashes verificados; los 1050 pares coinciden con los publicados." },
+    { id: "f_manual", t: "Revisión manual del corpus", done: true, deps: ["f_corpus", "f_jose"], note: "Auditoría de José en AUDIT_50.md: 50 familias, 38 aprobadas, 12 corregidas (3 sustantivas). Los matices pendientes se declaran como límites." },
+    { id: "f_nb", t: "Cuaderno Colab de la curva", done: true, note: "Deliverable 4/colab/01_curva_perdida.ipynb en la rama entrega4." },
+    { id: "f_log", t: "Buscar el historial de pérdida original", done: true, deps: ["f_jose"], note: "No apareció: la carpeta compartida por José solo trae una versión anterior del corpus (ejercicios_1050.md). Se repite el entrenamiento." },
+    { id: "f_loss", t: "Curva de pérdida", done: true, deps: ["f_nb", "f_log"], note: "Repetición en T4: 131 pasos, 892 s, pérdida media 0,1053 (original 0,1054). Baja de 0,94 a menos de 0,01 hacia el paso 60." },
+    { id: "f_hf", t: "Publicar adapter en Hugging Face", done: true, note: "huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora, revisión 8571958. Archivos idénticos al zip de la Entrega 2; el sistema lo descarga de ahí y verifica los hashes." },
+  ] },
+  { k: "c", name: "Evaluación", who: "corridas y juez", items: [
+    { id: "e_runs", t: "15 casos con thinking on y off", done: true, deps: ["s_dev"], note: "results/official/: 74 min con thinking y 23 min sin él. Mismo código (v4-freeze)." },
+    { id: "e_script", t: "Evaluador y cuaderno del juez", done: true, note: "evaluacion/evaluar_e4.py y colab/03_evaluar_juez.ipynb: mismo juez de la Entrega 3, comparaciones pareadas y métricas del Analista." },
+    { id: "e_judge", t: "Juez FOM-5 v2 y comparación", done: true, deps: ["e_runs", "e_script"], note: "Sin thinking 0,802; con thinking 0,671; QLoRA 1,130. Respuesta vacía = 0." },
+    { id: "e_metrics", t: "Métricas del Analista", done: true, deps: ["e_runs"], note: "Válido al primer intento: 10/15 con thinking y 1/15 sin él; Analista 214 s frente a 18 s por caso." },
+    { id: "e_fail", t: "Caso de falla con traza", done: true, deps: ["e_runs"], note: "opt_06 con thinking: falta un ] en el JSON del Analista, dos veces; sin formulación." },
+  ] },
+  { k: "s", name: "Entrega", who: "lo que se entrega", items: [
+    { id: "d_nb", t: "Cuaderno y README", deps: ["s_router", "f_hf"] },
+    { id: "d_report", t: "Informe de una página", done: true, deps: ["e_judge", "e_metrics", "f_loss", "f_manual", "f_source"], note: "Deliverable 4/informe/informe.pdf; solo falta el enlace del video." },
+    { id: "d_video", t: "Video de 3 minutos", deps: ["d_nb"] },
+    { id: "d_final", t: "Revisión de enlaces y entrega", deps: ["d_report", "d_video", "e_fail"] },
+  ] },
+];
+
+const TASKS = {};
+LANES.forEach(l => l.items.forEach(it => { TASKS[it.id] = { deps: [], done: false, ...it, owner: l.k }; }));
+const stateOf = t => t.done ? "done" : t.deps.every(d => TASKS[d].done) ? "next" : "pending";
+const dependents = id => Object.values(TASKS).filter(t => t.deps.includes(id)).map(t => t.id);
+const laneName = Object.fromEntries(LANES.map(l => [l.k, l.name]));
+
+document.getElementById("lanes").innerHTML = LANES.map(l => `
+  <div class="lane"><div class="lane-head ${l.k}"><strong>${l.name}</strong><span>${l.who}</span></div>
+  ${l.items.map(it => { const s = stateOf(TASKS[it.id]); return `
+    <button class="task st-${s}" data-task="${it.id}" type="button">
+      <span class="tt">${it.t}</span><span class="ts">${STATUS[s]}</span>
+    </button>`; }).join("")}</div>`).join("");
+
+const nameList = ids => ids.length ? ids.map(id => `${TASKS[id].t} (${laneName[TASKS[id].owner]})`).join(" · ") : "nada";
+const lanesEl = document.getElementById("lanes");
+function focusTask(id) {
+  const t = TASKS[id];
+  const needs = t.deps, after = dependents(id);
+  lanesEl.classList.add("focus");
+  lanesEl.querySelectorAll(".task").forEach(el => {
+    const k = el.dataset.task;
+    el.classList.toggle("is-sel", k === id);
+    el.classList.toggle("is-need", needs.includes(k));
+    el.classList.toggle("is-after", after.includes(k));
+    el.setAttribute("aria-pressed", k === id ? "true" : "false");
+  });
+  const missing = needs.filter(d => !TASKS[d].done);
+  document.getElementById("focusline").innerHTML = `
+    <strong>${t.t} · ${STATUS[stateOf(t)]}</strong>
+    <span><span class="need">Necesita:</span> ${nameList(needs)}${missing.length && !t.done ? ` <span class="hint">(falta: ${nameList(missing)})</span>` : ""}</span>
+    <span><span class="after">Dependen de ella:</span> ${nameList(after)}</span>
+    ${t.note ? `<span class="hint">${t.note}</span>` : ""}`;
+}
+lanesEl.addEventListener("click", e => {
+  const el = e.target.closest(".task");
+  if (el) focusTask(el.dataset.task);
+});
+focusTask("s_router");
+
+document.querySelectorAll("[data-id]").forEach(g => {
+  const n = NODES[g.dataset.id];
+  g.setAttribute("aria-label", n.title);
+  const k = g.querySelector("[data-k]");
+  if (n.status) {
+    if (k) { k.textContent = NODE_STATUS[n.status]; k.classList.add(n.status); }
+    if (n.status === "pending") g.classList.add("is-pending");
+  }
+  const pick = e => { e.stopPropagation(); show(g.dataset.id); };
+  g.addEventListener("click", pick);
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
+});
+
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function show(id) {
+  const n = NODES[id];
+  document.querySelectorAll("[data-id]").forEach(g => g.classList.toggle("sel", g.dataset.id === id));
+  document.getElementById("panel").innerHTML = `
+    <span class="eyebrow">${esc(n.tag)}</span>
+    <h3>${esc(n.title)}</h3>
+    ${n.status ? `<span class="chip st-${n.status}">${NODE_STATUS[n.status]}</span>` : ""}
+    <dl>
+      <div><dt>Qué hace</dt><dd>${esc(n.does)}</dd></div>
+      <div><dt>Recibe</dt><dd>${esc(n.input)}</dd></div>
+      <div><dt>Entrega</dt><dd>${esc(n.output)}</dd></div>
+      <div><dt>Archivos</dt><dd class="mono">${esc(n.files)}</dd></div>
+      <div><dt>Nota</dt><dd>${esc(n.note)}</dd></div>
+    </dl>
+    <span class="hint">Pincha otra parte del diagrama para cambiar el detalle.</span>`;
+}
+show("analista");
+
+const sections = document.querySelectorAll(".wrap > section");
+const tabButtons = document.querySelectorAll(".tabs button");
+function openTab(tab) {
+  if (!["mapa", "cronologia"].includes(tab)) tab = "mapa";
+  sections.forEach(s => { s.hidden = (s.dataset.tab || "mapa") !== tab; });
+  tabButtons.forEach(b => b.setAttribute("aria-selected", b.dataset.go === tab ? "true" : "false"));
+}
+tabButtons.forEach(b => b.addEventListener("click", () => {
+  openTab(b.dataset.go);
+  try { history.replaceState(null, "", b.dataset.go === "mapa" ? location.pathname + location.search : "#" + b.dataset.go); } catch (e) {}
+}));
+window.addEventListener("hashchange", () => openTab(location.hash.slice(1)));
+openTab(location.hash.slice(1));
+</script>
+
+</html>

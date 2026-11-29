@@ -74,7 +74,7 @@ Afinamos el \textbf{Formulador}, que traduce el análisis a variables, objetivo 
 
 \sect{Configuración y curva de pérdida}
 QLoRA sobre Qwen2.5-1.5B-Instruct (\texttt{989aa79}) en nf4 con doble cuantización; $r=16$, $\alpha=32$, \emph{dropout} 0,05, 7 proyecciones; lr $2\cdot10^{-4}$ coseno, 5\,\% calentamiento; lote $1\times8$; 1 época = 131 pasos; \texttt{paged\_adamw\_8bit}, fp16, 1024 tokens, semilla 42. \textbf{Hardware:} T4 16 GB (Colab), 9,04 GiB pico, 982 s. El registro original solo guardó la media (0,1054); la curva viene de repetir el mismo entrenamiento (0,1053, 892 s).\par\vspace{1pt}
-\begin{center}\includegraphics[width=.86\linewidth]{../entrenamiento/repeticion/curva_perdida.png}\end{center}
+\begin{center}\includegraphics[width=.9\linewidth]{../entrenamiento/repeticion/curva_perdida.png}\end{center}
 \vspace{-6pt}
 La pérdida cae bajo 0,01 hacia el paso 60: con 50 salidas distintas, el modelo memoriza la forma canónica de cada familia. Ese riesgo de sobreajuste lo mide la evaluación externa.
 
@@ -113,14 +113,11 @@ Tiempo total por caso & 4,9 min & 1,5 min\\
 \end{tabularx}
 \end{center}
 \vspace{-3pt}
-\textbf{El thinking no mejora el sistema.} Con frente a sin thinking: $\Delta=-0{,}131$, IC 95\,\% $[-0{,}639;\,0{,}421]$ (mejora 2, empata 7, empeora 6). Sin \texttt{opt\_06}, $\Delta\approx+0{,}03$. Razonar vuelve fiable al Analista al primer intento, pero el reintento ya compensaba ese fallo, y la calidad del análisis no llega a la formulación. Cuesta $3\times$ el tiempo y arriesga perder un caso entero. Cambiar el Analista a Qwen3 sí mejora a la E3 (fila 3: $+0{,}349$, IC $[0{,}093;\,0{,}634]$, el único que excluye 0), pero \textbf{ningún sistema de agentes supera al QLoRA de una llamada}. El cuello de botella sigue en la formulación: el conocimiento estructural solo lo aportó el ajuste, y el Verificador base nunca acepta.
+\textbf{El thinking no mejora el sistema.} Con frente a sin thinking: $\Delta=-0{,}131$, IC 95\,\% $[-0{,}639;\,0{,}421]$ (mejora 2, empata 7, empeora 6). Sin \texttt{opt\_06}, $\Delta\approx+0{,}03$. Razonar vuelve fiable al Analista al primer intento, pero el reintento ya compensaba ese fallo, y la calidad del análisis no llega a la formulación. Cuesta $3\times$ el tiempo y arriesga perder un caso entero. Cambiar el Analista a Qwen3 sí mejora a la E3 (fila 3: $+0{,}349$, IC $[0{,}093;\,0{,}634]$, el único que excluye 0), pero \textbf{ningún sistema de agentes supera al QLoRA de una llamada}. La causa está en el Formulador: antes de redactar recibe un plan de ecuaciones escrito por Qwen2.5 \emph{sin} adapter. Si lo sigue, hereda sus errores (\texttt{opt\_05}: 5,00 con QLoRA solo y 0 en los tres sistemas); si lo ignora, repite su respuesta de una llamada (\texttt{opt\_10} y \texttt{opt\_11}, idénticas). Además, el Verificador base nunca acepta.
 
 \sect{Caso de falla · \texttt{opt\_06} con thinking}
-El Analista razona 2971 tokens y escribe 11 requisitos bien citados, pero omite el \texttt{]} que cierra \texttt{requirements}. La reparación del JSON recupera un objeto interior sin \texttt{action} y la validación falla. El reintento repite el error, se agota el presupuesto y no hay formulación (traza \texttt{official-thinking\_on-opt\_06}). Razonar mejora el contenido, pero no garantiza la sintaxis.
+El Analista razona 2971 tokens y escribe 11 requisitos bien citados, pero omite el \texttt{]} que cierra \texttt{requirements}. La reparación del JSON recupera un objeto interior sin \texttt{action} y la validación falla. El reintento repite el error y no hay formulación (traza \texttt{official-thinking\_on-opt\_06}): razonar mejora el contenido, no la sintaxis.
 
-\textbf{Límites:} una semilla, 15 casos e IC anchos; el juez es un modelo. El adapter de la repetición difiere bit a bit del original (GPU no determinista); todas las corridas usan el original.
-
-\vfill
-{\scriptsize\color{navy}\textbf{Artefactos:} script de entrenamiento, datos y auditoría, enlace a HF, un prompt por archivo, salidas, juicios y trazas en el repositorio; decisiones en \texttt{docs/bitacora.md}.\par}
+\textbf{Límites:} una semilla, 15 casos e IC anchos; el juez es un modelo. El adapter de la repetición difiere bit a bit del original (GPU no determinista); todas las corridas usan el original. Salidas por caso, trazas, script y datos: repositorio (\texttt{docs/analisis.md}).
 \end{multicols}
 \end{document}

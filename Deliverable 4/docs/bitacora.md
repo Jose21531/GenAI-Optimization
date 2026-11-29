@@ -193,3 +193,14 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 - **Sin thinking frente a la E3:** +0,349, IC [0,093; 0,634]. Es el único IC que excluye 0.
 - **Frente al QLoRA:** −0,328 sin thinking y −0,459 con thinking.
 - **Fe de erratas de la Entrega 3.** Las medias publicadas de `full`, `no_plan`, `no_audit` y `no_review` incluyen el 4,3 de `opt_14` vacío. Corregidas: 0,453, 0,812, 0,833 y 0,833; `no_evidence` no cambia (0,563). La conclusión de la E3 se mantiene: ningún sistema supera al QLoRA. `Deliverable 3/` no se modifica.
+
+## 29-11-2026 (noche) · Análisis caso a caso y diagramas
+
+- `evaluacion/comparar_casos.py` genera `docs/casos/` con una página por caso: notas de los cinco sistemas, enunciado, referencia, requisitos del Analista (con y sin thinking), plan del Formulador, respuestas finales y errores del juez. El índice incluye cuánto se parece cada salida a la del QLoRA solo.
+- **Hallazgo principal** (`docs/analisis.md`). Antes de redactar, el Formulador afinado recibe un plan de "ecuaciones planificadas" escrito por Qwen2.5 **sin adapter**, con la orden de incluirlas todas.
+  - Si lo sigue, hereda los errores del modelo base: en `opt_05`, el QLoRA solo saca 5,00 y los tres sistemas, 0.
+  - Si lo ignora, repite su respuesta de una llamada: en `opt_10` y `opt_11` sin thinking, los textos son idénticos al QLoRA.
+  - Coincide con la ablación `no_plan` de la E3 (0,812 corregida, frente a 0,453 de `full`).
+  - Es el segundo caso de falla, ahora del agente afinado.
+- `docs/diagrama.md`: diagramas Mermaid del sistema, del origen de los pesos, de la comparación y de la cronología. `docs/mapa_agentes.html`: copia del mapa interactivo.
+- En el informe, la lectura del resultado ahora nombra la causa (el plan del modelo base).

@@ -7,6 +7,15 @@ El sistema de tres agentes de la Entrega 3 (Analista → Formulador → Verifica
 - **Video:** [carpeta de Drive](https://drive.google.com/drive/folders/1M359YtVCZHlfftQCqXL95YfEljeaWHqg?usp=sharing)
 - **Bitácora:** [docs/bitacora.md](docs/bitacora.md), con las decisiones y los cambios con fecha (por ejemplo, el paso del Analista a Qwen3, la reparación del parser y las corridas).
 
+## Documentación
+
+| Sección | Qué contiene |
+|---|---|
+| [Análisis: por qué no mejora](docs/analisis.md) | Explica, con ejemplos, por qué el thinking no mejora el resultado y por qué ningún sistema de agentes supera al QLoRA solo. |
+| [Comparación caso a caso](docs/casos/README.md) | Una página por caso (`opt_01`–`opt_15`): enunciado, referencia, análisis del Analista, plan del Formulador, las cinco respuestas finales y los errores que señaló el juez. |
+| [Diagramas](docs/diagrama.md) | El sistema con el agente afinado marcado, el origen de los pesos, qué se compara y la cronología. Versión interactiva: [docs/mapa_agentes.html](docs/mapa_agentes.html). |
+| [Bitácora](docs/bitacora.md) | Decisiones y cambios con fecha. |
+
 ## Por qué afinar el Formulador
 
 1. **La falla era estructural (Entrega 1).** En el caso oftalmológico, Qwen2.5-1.5B omitió la variable de apertura $y_i$, el vínculo $x_{ij}\le y_i$ y la cardinalidad.
@@ -59,9 +68,12 @@ Mismos 15 enunciados de la Entrega 3 (`opt_01`–`opt_15`). Juez FOM-5 v2 con Qw
 - **Por qué no ayuda.** Razonar hace que el Analista acierte al primer intento, pero sin thinking el reintento ya corregía ese fallo, y un análisis mejor no llega a la formulación final.
 - **Costo.** El thinking triplica el tiempo y puede perder un caso entero.
 - **El cambio a Qwen3 sí mejora a la E3:** sin thinking, +0,349, IC [0,093; 0,634]. Es la única diferencia cuyo IC excluye 0.
-- **Ningún sistema de agentes supera al QLoRA de una llamada.** El cuello de botella está en la formulación: el conocimiento estructural solo lo aportó el ajuste, y el Verificador base nunca acepta.
+- **Ningún sistema de agentes supera al QLoRA de una llamada.** Antes de redactar, el Formulador afinado recibe un plan de ecuaciones escrito por el modelo base: si lo sigue, hereda sus errores; si lo ignora, repite su respuesta de una llamada (`opt_10` y `opt_11`, textos idénticos). Además, el Verificador base nunca acepta. El detalle está en [docs/analisis.md](docs/analisis.md).
 
-**Caso de falla: `opt_06` con thinking** ([trazas](results/official/thinking_on/traces/)). El Analista razona 2971 tokens y escribe 11 requisitos bien citados, pero omite el `]` que cierra `requirements`. Repite el mismo error al reintentar, así que el caso termina sin formulación.
+**Casos de falla**
+
+1. **`opt_06` con thinking: el sistema se rompe.** [Página del caso](docs/casos/opt_06.md) · traza `results/official/thinking_on/traces/official-thinking_on-opt_06-160262ee.jsonl`. El Analista razona 2971 tokens y escribe 11 requisitos bien citados, pero omite el `]` que cierra `requirements`. Repite el mismo error al reintentar, así que el caso termina sin formulación.
+2. **`opt_05`: el agente afinado empeora dentro del sistema.** [Página del caso](docs/casos/opt_05.md) · trazas `official-*-opt_05-*.jsonl`. El QLoRA solo escribe la formulación correcta (5,00). Dentro del sistema, el Formulador afinado recibe primero un plan de ecuaciones escrito por el modelo base, con variables binarias por día y coberturas mal planteadas, y lo sigue: 0 en los tres sistemas. El detalle está en [docs/analisis.md](docs/analisis.md#2-el-plan-del-formulador-base-contamina-al-formulador-afinado).
 
 ## Estructura
 
@@ -72,7 +84,8 @@ Mismos 15 enunciados de la Entrega 3 (`opt_01`–`opt_15`). Juez FOM-5 v2 con Qw
 | [datos/](datos/) | Corpus empaquetado, `analizar_corpus.py` y sus salidas (ficha, separación, revisión). |
 | [hf/](hf/) | Script de publicación del adapter y ficha del modelo. |
 | [results/](results/) | `development/` (8 casos), `official/` (15 casos × thinking on/off: salidas, trazas e identidad de cada corrida). |
-| [evaluacion/](evaluacion/) | `evaluar_e4.py`: juez, comparaciones pareadas y métricas del Analista. |
+| [evaluacion/](evaluacion/) | `evaluar_e4.py`: juez, comparaciones pareadas y métricas del Analista. `comparar_casos.py`: genera `docs/casos/`. |
+| [docs/](docs/) | Análisis, comparación caso a caso, diagramas y bitácora. |
 | [colab/](colab/) | Cuadernos para T4: `01` curva de pérdida, `02` corridas del sistema, `03` juez, `04` demostración para el video. |
 | [informe/](informe/) | Informe de una página. |
 
@@ -86,6 +99,14 @@ Cada cuaderno se abre en Colab con *Archivo → Abrir cuaderno → GitHub*, pega
 | `02_sistema_thinking` | Corre el sistema (`MODE` = development u official; `CONFIG` = thinking_on/off) | 25–75 min |
 | `03_evaluar_juez` | Juez FOM-5 v2 y resumen | ~40 min |
 | `04_demo_video` | Caso oftalmológico con el Formulador base y el afinado; muestra los mensajes | ~20 min |
+
+**Reproducir lo que muestra el video.** Abre el cuaderno 04 en Colab:
+<https://colab.research.google.com/github/Jose21531/GenAI-Optimization/blob/entrega4/Deliverable%204/colab/04_demo_video.ipynb>
+
+Elige una T4 y ejecuta todo. El cuaderno:
+1. Descarga el adapter desde Hugging Face y verifica su hash.
+2. Corre el caso oftalmológico con el Formulador base y con el afinado (`sistema/demo_video.py`).
+3. Muestra el enunciado, las dos respuestas lado a lado y todos los mensajes entre agentes (`sistema/ver_traza.py`), con el razonamiento del Analista.
 
 Pruebas sin GPU:
 
