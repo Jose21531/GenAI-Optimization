@@ -241,3 +241,19 @@ class RoleRouter:
         stats.setdefault("model", f"{MODEL_ID}@{REVISION[:7]}" + (" + QLoRA" if adapter_on else ""))
         self.last_stats = stats
         return raw
+
+
+def download_adapter_hf(repo: str, revision: str, sha256: dict[str, str], dest: Path) -> Path:
+    """Descarga el adapter publicado en Hugging Face y verifica cada archivo por SHA-256."""
+    from huggingface_hub import hf_hub_download
+
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    if set(sha256) != ADAPTER_FILES:
+        raise ValueError(f"se esperaban los archivos {sorted(ADAPTER_FILES)}")
+    for name, expected in sha256.items():
+        path = Path(hf_hub_download(repo, name, revision=revision, local_dir=dest))
+        actual = sha256_file(path)
+        if actual != expected:
+            raise ValueError(f"SHA-256 de {name} en Hugging Face no coincide: {actual}")
+    return dest

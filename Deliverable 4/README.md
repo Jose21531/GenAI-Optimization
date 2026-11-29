@@ -5,7 +5,7 @@
 ## Qué contiene esta entrega
 
 - **Agente afinado: el Formulador.** Usa Qwen2.5-1.5B-Instruct con el adapter QLoRA de la Entrega 2. No se reentrena.
-  - Pesos en Hugging Face: *(enlace pendiente)*
+  - Pesos en Hugging Face: <https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora> (revisión `0c0f5d5`; archivos idénticos al zip de la Entrega 2)
   - Ficha del modelo: [hf/MODEL_CARD.md](hf/MODEL_CARD.md)
 - **Experimento nuevo: Analista con modo thinking.** Qwen3-1.7B, con thinking encendido y apagado, sobre los mismos 15 casos de la Entrega 3.
 - **Procedimiento de entrenamiento documentado.** Corpus, separación del conjunto de evaluación, revisión manual y curva de pérdida.

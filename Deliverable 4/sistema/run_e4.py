@@ -152,6 +152,8 @@ def main(argv=None):
     parser.add_argument("--cases", default="", help="IDs separados por coma; por defecto todos los del modo")
     parser.add_argument("--precision", choices=("fp16", "nf4"), default=None,
                         help="precisión de Qwen3; nf4 solo para GPUs de 4 GB")
+    parser.add_argument("--adapter-source", choices=("hf", "zip"), default="hf",
+                        help="hf: pesos publicados en Hugging Face (por defecto); zip: copia de Entrega 2")
     args = parser.parse_args(argv)
 
     import torch
@@ -170,10 +172,16 @@ def main(argv=None):
     prepare_dir(out, ident)
     print(f"GPU: {torch.cuda.get_device_name(0)} · {len(cases)} casos · salida: {out}", flush=True)
 
-    from model import RoleRouter, extract_adapter, load_qwen, load_qwen3
+    from model import RoleRouter, download_adapter_hf, extract_adapter, load_qwen, load_qwen3
 
     with tempfile.TemporaryDirectory(prefix="e4-adapter-") as temporary:
-        base = load_qwen(extract_adapter(ADAPTER_ZIP, Path(temporary) / "adapter"))
+        if args.adapter_source == "hf":
+            hf = raw["adapter_hf"]
+            adapter_dir = download_adapter_hf(hf["repo"], hf["revision"], hf["sha256"], Path(temporary) / "adapter")
+        else:
+            adapter_dir = extract_adapter(ADAPTER_ZIP, Path(temporary) / "adapter")
+        print(f"Adapter desde {args.adapter_source}: {adapter_dir}", flush=True)
+        base = load_qwen(adapter_dir)
         analyst = load_qwen3(thinking=bool(raw["analyst_model"]["thinking"]),
                              think_budget=int(raw["analyst_model"].get("think_budget", 4096)),
                              precision=precision,

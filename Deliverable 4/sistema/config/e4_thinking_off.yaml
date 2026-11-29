@@ -43,3 +43,10 @@ analyst_model:
   thinking: false
   think_budget: 4096        # tokens de razonamiento antes de forzar el cierre
   precision: fp16           # nf4 solo en GPUs de 4 GB (pruebas locales)
+# Entrega 4: el adapter del Formulador se descarga de Hugging Face, fijado por revisión y verificado por SHA-256.
+adapter_hf:
+  repo: sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora
+  revision: 0c0f5d51ac860a3996230eeb4d42c7ec3c482333
+  sha256:
+    adapter_config.json: 7a4902c2c0b8f63cbd4a2e54a9efe5db999d452f1943dcf68726d3765b8523d1
+    adapter_model.safetensors: f1af1800d0d35155b939e923794dd89e411e1f21140478ec4954e260f599cc4a

@@ -92,5 +92,19 @@ class ConfigTests(unittest.TestCase):
                 run_e4.prepare_dir(out, {"config": "thinking_off", "git_commit": "a"})
 
 
+
+class AdapterHfTests(unittest.TestCase):
+    def test_hashes_de_hugging_face_son_los_del_adapter_original(self):
+        import hashlib
+        import zipfile
+
+        with zipfile.ZipFile(run_e4.ADAPTER_ZIP) as archive:
+            original = {n: hashlib.sha256(archive.read(n)).hexdigest() for n in archive.namelist()}
+        for name in ("thinking_on", "thinking_off"):
+            raw, _ = run_e4.load_config(name)
+            self.assertEqual(raw["adapter_hf"]["sha256"], original)
+            self.assertEqual(raw["adapter_hf"]["revision"], "0c0f5d51ac860a3996230eeb4d42c7ec3c482333")
+
+
 if __name__ == "__main__":
     unittest.main()

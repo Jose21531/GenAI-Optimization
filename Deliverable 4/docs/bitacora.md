@@ -110,3 +110,10 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 - **Pérdida.** `train_metrics.json` solo trae el promedio final (0,1054); no hay serie por paso. Según el LEEME de José, el historial original puede estar en el Drive de la cuenta que entrenó: `MyDrive/IA/qwen25_qlora_or_v2/final/user_only_run01/trainer_log_history.json`, o en `checkpoints/checkpoint-*/trainer_state.json`. **Si aparece, se usa ese. Si no, se corre `colab/01_curva_perdida.ipynb`.**
 - **Similitud con el benchmark.** El paquete declara un máximo de 0,27 con otra métrica; nuestra medida reproducible (Jaccard de trigramas) da 0,036. Se informa la nuestra, porque su script está en el repo.
 - **Partición de desarrollo.** 840 pares (40 familias) para entrenar y 210 (10 familias) para validar, solo para elegir la configuración. El adapter final se entrenó con los 1050.
+
+## 29-11-2026 (noche) · Adapter publicado en Hugging Face
+
+- Sebastián publicó el adapter en <https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora>, revisión `0c0f5d51ac860a3996230eeb4d42c7ec3c482333`.
+- **Verificación sin token.** El repositorio es público y sin restricciones. `adapter_config.json` y `adapter_model.safetensors` tienen el mismo SHA-256 que los del zip de la Entrega 2 (`7a4902c2…` y `f1af1800…`): son los pesos que produjeron todos los resultados.
+- **Uso en el sistema.** Las dos configuraciones fijan repositorio, revisión y hashes (`adapter_hf`). `run_e4.py` descarga el adapter desde Hugging Face por defecto (`--adapter-source hf`) y verifica cada archivo; `--adapter-source zip` usa la copia del repo. La descarga real se probó en local. Hay una prueba nueva que compara los hashes fijados con el zip; en total pasan 162.
+- **Pendiente menor.** La ficha publicada en HF todavía muestra `<este repositorio>` en el ejemplo de uso. La versión corregida está en `hf/MODEL_CARD.md`; se sube al volver a correr el script de publicación.
