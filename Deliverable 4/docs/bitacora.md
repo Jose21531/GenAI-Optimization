@@ -165,3 +165,9 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 
 - **Sin thinking, el reintento compensa el primer fallo.** Casi siempre el primer intento devuelve el molde vacío; el segundo, con el error a la vista, sí entrega un análisis.
 - **Caso de falla elegido: `opt_06` con thinking** (traza `official-thinking_on-opt_06-160262ee.jsonl`). El Analista razonó 2971 tokens y escribió 11 requisitos con sus citas, pero omitió el `]` que cierra `requirements` antes de `"uncertainties"`. El JSON queda inválido; la reparación del parser recupera un objeto interior sin `action` y la validación falla. El reintento (644 tokens de razonamiento) repite el mismo error. Se agota el presupuesto y el caso termina sin formulación, así que el juez le pondrá 0. Es un error de formato del modelo, no del código; no se corrige, porque el sistema está congelado. Muestra que razonar mejora el contenido pero no garantiza la sintaxis.
+
+## 29-11-2026 (noche) · Demostración para el video y documentación
+
+- `sistema/demo_video.py` corre el caso oftalmológico dos veces con el sistema completo y el Analista con thinking: Formulador **base** (sin adapter) y **afinado**. Solo cambia `adapter_enabled.formulador_candidate`; los modelos se cargan una vez. `sistema/ver_traza.py` muestra la traza como mensajes entre agentes (razonamiento y prompts desplegables) y los textos finales lado a lado. Cuaderno: `colab/04_demo_video.ipynb`.
+- Son archivos nuevos que no usa `run_e4.py`, así que las corridas oficiales no cambian.
+- README de la entrega, fila en el README raíz y sección de la Entrega 4 en `AGENTS.md`.
