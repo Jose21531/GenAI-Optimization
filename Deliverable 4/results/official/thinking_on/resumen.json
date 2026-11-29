@@ -1,0 +1,11 @@
+{
+  "casos": 15,
+  "esperados": 15,
+  "estados": {
+    "presupuesto_agotado": 7,
+    "fallo_formato": 8
+  },
+  "textos_vacios": 1,
+  "tokens_total": 263435,
+  "minutos_total": 74.1
+}
