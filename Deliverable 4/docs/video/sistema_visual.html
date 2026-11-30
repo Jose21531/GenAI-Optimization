@@ -13,7 +13,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 header h1{font-size:20px;margin:0;color:var(--navy)} header span{color:var(--muted);font-size:13px}
 /* diagrama */
-.flow{display:grid;grid-template-columns:1fr auto 1.25fr auto 1.6fr auto 1.25fr auto 1fr;align-items:center;gap:6px;margin:16px 0 6px}
+.flowwrap{position:relative;padding-top:58px}
+#back{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#back path{fill:none;stroke:#c4cbd3;stroke-width:1.6;transition:stroke .25s}
+#back text{font:600 11px Inter,system-ui,sans-serif;fill:#9aa4ae;transition:fill .25s}
+#back .on path{stroke:var(--orange);stroke-width:2.2}
+#back marker path{stroke:none!important} #back #mk path{fill:#c4cbd3} #back #mk-on path{fill:#E08A2C} #back .on text{fill:#b8641a}
+.flow{display:grid;grid-template-columns:1fr auto 1.25fr auto 1.6fr auto 1.25fr auto 1fr;align-items:center;gap:6px;margin:0 0 6px}
 .node{border:2px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.25;background:#fff;transition:all .25s;opacity:.45;min-height:64px;display:flex;flex-direction:column;justify-content:center}
 .node b{font-size:14px}
 .node.on{opacity:1;transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,58,92,.18)}
@@ -102,6 +108,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <div class="wrap">
 <header><h1>Formulador afinado con QLoRA dentro de un sistema de tres agentes</h1><span>Entrega 4 · ← → para recorrer el detalle · 1 vuelve al resumen</span></header>
 
+<div class="flowwrap"><svg id="back" aria-hidden="true"></svg>
 <div class="flow" aria-label="Diagrama del sistema">
   <div class="node io" id="n-in"><b>Enunciado</b>sin referencia</div>
   <div class="arrow" id="a1">→</div>
@@ -115,6 +122,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <div class="node io" id="n-out"><b>Formulación</b>final y traza</div>
 </div>
 
+</div>
 <div class="panel">
 
 <section class="step" data-on="n-in n-an n-fo n-ve n-out a1 a2 a3 a4 s-plan s-qlora">
@@ -287,7 +295,8 @@ function go(i){cur=Math.max(0,Math.min(steps.length-1,i));
   const on=steps[cur].dataset.on.split(' ');
   ids.forEach(id=>document.getElementById(id).classList.toggle('on',on.includes(id)));
   [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
-  try{location.hash='p'+(cur+1)}catch(e){}}
+  try{location.hash='p'+(cur+1)}catch(e){}
+  drawBack()}
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}if(e.key==='1'||e.key==='Home'){go(0)}});
@@ -315,6 +324,19 @@ function setSw(id,cls,on){document.getElementById(id).setAttribute('aria-pressed
   try{localStorage.setItem(id,on?'1':'0')}catch(e){}}
 ['sw-th','sw-ad'].forEach(id=>{const cls=id==='sw-th'?'th-off':'ad-off';let on=id==='sw-ad';try{const v=localStorage.getItem(id);if(v!==null)on=v==='1'}catch(e){}
   setSw(id,cls,on);document.getElementById(id).addEventListener('click',e=>{e.stopPropagation();setSw(id,cls,document.getElementById(id).getAttribute('aria-pressed')!=='true')})});
+function drawBack(){const svg=document.getElementById('back'),wrap=svg.parentElement,W=wrap.getBoundingClientRect();
+  const r=id=>{const b=document.getElementById(id).getBoundingClientRect();return{x:b.left-W.left,y:b.top-W.top,w:b.width}};
+  const an=r('n-an'),fo=r('n-fo'),ve=r('n-ve');
+  if(Math.abs(ve.y-fo.y)>20){svg.innerHTML='';return}
+  const active=steps[cur]?steps[cur].dataset.on.split(' '):[];
+  const arc=(from,to,label,on,id)=>{const x1=from.x+from.w*0.5,x2=to.x+to.w*(from.x>to.x?0.82:0.18),y=Math.min(from.y,to.y),h=40;
+    return `<g class="${on?'on':''}"><path marker-end="url(#${on?'mk-on':'mk'})" d="M${x1},${y} C${x1},${y-h} ${x2},${y-h} ${x2},${y-2}"/>`+
+      `<text x="${(x1+x2)/2}" y="${y-h+6}" text-anchor="middle">${label}</text></g>`};
+  svg.innerHTML='<defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c4cbd3" stroke="none"/></marker>'+
+    '<marker id="mk-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E08A2C" stroke="none"/></marker></defs>'+
+    arc(ve,fo,'↩ revisión con observaciones (máx. 1)',active.includes('n-ve')&&active.includes('n-fo'))+
+    arc({x:fo.x-fo.w*0.32,y:fo.y,w:fo.w},an,'↩ aclaración (máx. 1)',active.includes('n-an')&&active.includes('n-fo')&&!active.includes('n-ve'))}
+addEventListener('resize',drawBack);
 go(Math.max(0,(parseInt((location.hash||'').replace('#p',''))||1)-1));
 </script>
 </body>
