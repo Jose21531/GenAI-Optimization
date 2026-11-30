@@ -1,6 +1,6 @@
 # Entrega 4 · Formulador afinado con QLoRA dentro de un sistema de tres agentes
 
-**[Abrir el cuaderno en Colab](https://colab.research.google.com/github/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/Deliverable_4.ipynb)** · [Informe de una página (PDF)](informe/informe.pdf) · [Fuente LaTeX](informe/informe.tex) · [Pesos en Hugging Face](https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora) · [Video](https://drive.google.com/drive/folders/1M359YtVCZHlfftQCqXL95YfEljeaWHqg?usp=sharing) · [Apoyo visual del sistema](https://htmlpreview.github.io/?https://github.com/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/docs/video/sistema_visual.html)
+**[Abrir el cuaderno en Colab](https://colab.research.google.com/github/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/Deliverable_4.ipynb)** · [Informe de una página (PDF)](informe/informe.pdf) · [Fuente LaTeX](informe/informe.tex) · [Pesos en Hugging Face](https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora) · [Video](https://drive.google.com/drive/folders/1M359YtVCZHlfftQCqXL95YfEljeaWHqg?usp=sharing) · [Página visual de la entrega](https://htmlpreview.github.io/?https://github.com/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/docs/video/sistema_visual.html)
 
 **Subpáginas:** [Por qué no mejora](docs/analisis.md) · [Comparación caso a caso](docs/casos/README.md) · [Diagramas](docs/diagrama.md) · [Guion del video](docs/video/README.md) · [Bitácora](docs/bitacora.md)
 
@@ -181,7 +181,7 @@ Resultado de la corrida publicada ([results/demo_colab/](results/demo_colab/), T
 | Cada sector asignado a un centro | ✗ | ✓ |
 | Población en el objetivo y vínculo $y_{ij} \le x_i$ | ✗ | ✗ |
 
-El [apoyo visual](https://htmlpreview.github.io/?https://github.com/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/docs/video/sistema_visual.html) recorre el mismo caso paso a paso y resalta dónde actúa el fine-tuning. El [guion del video](docs/video/README.md) indica qué mostrar y qué decir.
+La [página visual de la entrega](https://htmlpreview.github.io/?https://github.com/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/docs/video/sistema_visual.html) resume la entrega en una pantalla con el diagrama, y cada tarjeta abre el detalle: el caso paso a paso, dónde actúa el fine-tuning, los datos, la curva y los resultados. El [guion del video](docs/video/README.md) indica qué mostrar y qué decir.
 
 ## 10. Archivos
 
