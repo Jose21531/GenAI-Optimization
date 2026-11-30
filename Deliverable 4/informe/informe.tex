@@ -15,12 +15,14 @@
 \definecolor{light}{HTML}{EEF1F4}
 \definecolor{green}{HTML}{1F7A5A}
 \definecolor{plum}{HTML}{7A3E8E}
+\definecolor{soft}{HTML}{FBF1E6}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2pt}
 \setlength{\columnsep}{6mm}
 \renewcommand{\arraystretch}{1.1}
 \newcommand{\sect}[1]{\par\vspace{3pt}{\color{orange}\rule[.25ex]{4mm}{1.1pt}}\,{\color{blue}\bfseries\large #1}\par\vspace{1pt}}
+\newcommand{\subsect}[1]{\par\vspace{2pt}{\color{navy}\bfseries #1}\par}
 \newcommand{\taglink}[2]{\colorbox{navy}{\color{white}\bfseries\scriptsize\strut #1}\,\href{#2}{\scriptsize abrir}}
 
 \begin{document}
@@ -30,7 +32,7 @@
 {\small Inteligencia Artificial Generativa (580694) · Entrega 4 · 30 de noviembre de 2026}\par
 {\small Rayen Muñoz · Isidora Rivera · Sebastián Soto · José Luis Erices}\par\vspace{3pt}
 \taglink{Código}{https://github.com/Jose21531/GenAI-Optimization/tree/main/Deliverable\%204}\quad
-\taglink{Pesos HF}{https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora}\quad
+\taglink{Pesos en Hugging Face}{https://huggingface.co/sebastianmsl/qwen2.5-1.5b-formulador-lp-qlora}\quad
 \taglink{Colab}{https://github.com/Jose21531/GenAI-Optimization/tree/main/Deliverable\%204/colab}\quad
 \taglink{Video}{https://drive.google.com/drive/folders/1M359YtVCZHlfftQCqXL95YfEljeaWHqg?usp=sharing}
 \end{center}
@@ -67,37 +69,36 @@
 
 \begin{multicols}{2}
 \sect{Agente afinado y por qué}
-Afinamos el \textbf{Formulador}, que traduce el análisis a variables, objetivo y restricciones: ahí estaba la falla. En el caso oftalmológico (E1), Qwen2.5-1.5B omitió la apertura $y_i$, el vínculo $x_{ij}\le y_i$ y la cardinalidad. \textbf{El prompting no lo corrigió}: CoT (1,35/5), tres pasos (1,0), verificador Python con corrección (0,8) y mejor de 10 (1,5) quedaron bajo el prompt directo (1,65). Ninguna de 10 muestras tenía la estructura y el modelo no corregía lo señalado: faltaba conocimiento. El QLoRA (E2) lo aportó: 0,65$\to$3,85/5 en ese caso, aunque omitió el peso $p_j$. En la E3, con el adapter en todos los roles el Analista copiaba plantillas y el Verificador pasó de 1 a 6 fallos de formato en 8 casos, así que queda solo en el Formulador. \textbf{No se reentrenó}: son los pesos de la E2, publicados en HF con hashes idénticos (revisión \texttt{8571958}).
+Se afinó el \textbf{Formulador}, que traduce el análisis a variables, objetivo y restricciones, porque ahí estaba la falla. En el caso oftalmológico de la Entrega 1, Qwen2.5-1.5B omitió la apertura $y_i$, el vínculo $x_{ij}\le y_i$ y la cardinalidad. \textbf{El prompting no lo corrigió}: CoT, tres pasos, verificador con corrección y mejor de 10 quedaron bajo el prompt directo (1,65/5); al modelo le faltaba conocimiento, no instrucciones. El QLoRA de la Entrega 2 lo aportó: 0,65$\to$3,85/5 en ese caso. En la Entrega 3 el adapter quedó solo en el Formulador: probado en los otros roles, el Analista respondía con la plantilla de formulación en vez del JSON pedido y el Verificador pasó de 1 a 6 respuestas inválidas en 8 casos. \textbf{No se reentrenó}: se usan los pesos de la Entrega 2, publicados en Hugging Face (revisión \texttt{8571958}), cuya huella SHA-256 es idéntica a la del archivo entregado entonces.
 
 \sect{Datos}
-\textbf{1050 pares} enunciado$\to$formulación en español: 50 familias LP/MILP (transporte, flujo, asignación, localización, \emph{scheduling}…) $\times$ 21 variantes; 315 LP y 735 MILP. \textbf{Fuente:} José partió de ejercicios de Optimización y generó con \textbf{ChatGPT (GPT-5.6)} una formulación canónica por familia; las variantes cambian datos, nombres y apertura con semilla fija. Es un \emph{destilado}: el modelo mayor escribe, el pequeño aprende estructura y formato. \textbf{Revisión manual:} José auditó las 50 salidas distintas (100\,\%): 38 aprobadas, 12 corregidas (3 sustantivas). \textbf{Separación:} máximo Jaccard de trigramas con el entrenamiento de 0,036 (benchmark), 0,051 (desarrollo) y 0,008 (caso oftalmológico). La familia \emph{p-mediana} comparte la \emph{estructura} de este último, por eso es diagnóstico y no entra en las medias.
+Respecto a los datos, el adapter se entrenó con \textbf{1050 pares enunciado–formulación} en español, construidos por el grupo a partir de ejercicios del curso de Optimización. Son 50 familias de problemas con 21 variantes cada una: 315 lineales y 735 enteros mixtos. Para cada familia, un modelo mayor, \textbf{ChatGPT (GPT-5.6)}, escribió una formulación canónica; las variantes cambian datos y nombres, y la conservan. Por eso el corpus es un \emph{destilado}: el modelo grande escribe las respuestas y el pequeño aprende su estructura y su formato. Como cada familia tiene una sola formulación, hay 50 respuestas distintas, y el grupo las revisó todas a mano: 38 se aprobaron tal cual y 12 se corrigieron, 3 de ellas por errores de fondo. Para asegurar que la evaluación no estuviera en el entrenamiento se usó el \textbf{índice de Jaccard sobre trigramas}, que mide qué fracción de los grupos de tres palabras seguidas comparten dos textos (0, nada; 1, idénticos). El par más parecido entre entrenamiento y evaluación comparte apenas un 3,6\,\% (0,036); con desarrollo, un 5,1\,\%, y con el caso oftalmológico, un 0,8\,\%.
 
-\sect{Configuración y curva de pérdida}
-QLoRA sobre Qwen2.5-1.5B-Instruct (\texttt{989aa79}) en nf4 con doble cuantización; $r=16$, $\alpha=32$, \emph{dropout} 0,05, 7 proyecciones; lr $2\cdot10^{-4}$ coseno, 5\,\% calentamiento; lote $1\times8$; 1 época = 131 pasos; \texttt{paged\_adamw\_8bit}, fp16, 1024 tokens, semilla 42. \textbf{Hardware:} T4 16 GB (Colab), 9,04 GiB pico, 982 s. El registro original solo guardó la media (0,1054); la curva viene de repetir el mismo entrenamiento (0,1053, 892 s).\par\vspace{1pt}
-\begin{center}\includegraphics[width=.9\linewidth]{../entrenamiento/repeticion/curva_perdida.png}\end{center}
+\sect{Curva de pérdida}
+\begin{center}\includegraphics[width=.7\linewidth]{../entrenamiento/repeticion/curva_perdida.png}\end{center}
 \vspace{-6pt}
-La pérdida cae bajo 0,01 hacia el paso 60: con 50 salidas distintas, el modelo memoriza la forma canónica de cada familia. Ese riesgo de sobreajuste lo mide la evaluación externa.
+El entrenamiento original (QLoRA $r=16$, una época de 131 pasos, T4) solo guardó la pérdida media; se repitió igual para registrar la curva y la media coincide (0,1053 frente a 0,1054). La pérdida baja de 0,94 a 0,23 en 20 pasos y queda bajo 0,01 en el paso 60, \textbf{antes de media época}; termina en 0,001. Aprende tan rápido porque las 21 variantes de cada familia comparten la respuesta: la segunda mitad del entrenamiento casi no aporta. Una pérdida tan baja indica que memorizó el formato y las 50 formulaciones, no que sepa formular problemas nuevos; eso lo mide la evaluación externa (1,130/5).
 
-\columnbreak
-\sect{Experimento: Analista con thinking}
-Qwen2.5 no tiene modo de razonamiento: el Analista pasa a \textbf{Qwen3-1.7B} (\texttt{70d244c}) y comparamos thinking \emph{on}/\emph{off} con el mismo modelo y prompt; Formulador y Verificador quedan como en la E3. El razonamiento (tope 4096 tokens) queda en la traza como mensaje aparte. Sin razonar, el Analista suele copiar el molde vacío del JSON.
-
-\sect{Cuatro sistemas y el control · 15 problemas}
-\begin{center}\small
+\sect{Experimento: cuatro sistemas y el control}
+Qwen2.5 no razona: el Analista pasa a \textbf{Qwen3-1.7B} y se compara thinking \emph{on}/\emph{off} (tope 4096 tokens, guardado en la traza); el resto queda como en la Entrega 3.
+\begin{center}\footnotesize
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \toprule
-\textbf{Sistema} & \textbf{Media} & \textbf{$\Delta$ QLoRA} & \textbf{$\Delta$ E3}\\
+\textbf{Sistema} & \textbf{Media} & \textbf{$\Delta$ QLoRA} & \textbf{$\Delta$ Entrega 3}\\
 \midrule
-Control · prompt directo (E1) & 0,909 & $-0{,}221$ & $+0{,}456$\\
-1 · QLoRA, una llamada (E2) & \textbf{1,130} & ref. & $+0{,}677$\\
-2 · Tres agentes (E3)$^{*}$ & 0,453 & $-0{,}677$ & ref.\\
-3 · Analista Qwen3 sin thinking & 0,802 & $-0{,}328$ & $+0{,}349$\\
-4 · Analista Qwen3 con thinking & 0,671 & $-0{,}459$ & $+0{,}218$\\
+Control: prompt (Entrega 1) & 0,909 & $-0{,}221$ & $+0{,}456$\\
+1 · QLoRA solo (Entrega 2) & \textbf{1,130} & ref. & $+0{,}677$\\
+2 · Agentes (Entrega 3)$^{*}$ & 0,453 & $-0{,}677$ & ref.\\
+3 · Qwen3 sin thinking & 0,802 & $-0{,}328$ & $+0{,}349$\\
+4 · Qwen3 con thinking & 0,671 & $-0{,}459$ & $+0{,}218$\\
 \bottomrule
 \end{tabularx}
 \end{center}
 \vspace{-3pt}
-FOM-5 v2 (0--5), juez Qwen3-14B (\texttt{40c0698}) con referencia, igual que en la E3: $0{,}15D+0{,}20O+0{,}35R+0{,}15A+0{,}15G$. Mismos 15 enunciados; control y filas 1--2 archivados; $\Delta$ pareados por ID. Sistema congelado (tag \texttt{v4-freeze}) antes de medir. $^{*}$\textbf{Corrección:} con el candidato vacío, el juez puntuaba la referencia (4,3 en \texttt{opt\_14} de la E3, 3,85 en \texttt{opt\_06} con thinking). Una respuesta vacía vale 0; sin corregir, la E3 daba 0,739 y la fila 4, 0,928.
+Misma rúbrica, juez y 15 enunciados de la entrega anterior; sistema congelado antes de medir.
+
+\subsect{$^{*}$Corrección del juez}
+Cuando el sistema no entrega formulación, el juez evalúa la referencia como si fuera la respuesta y le pone nota alta (4,3 en \texttt{opt\_14} de la Entrega 3; 3,85 en \texttt{opt\_06} con thinking). Se fijó que una respuesta vacía vale 0, para todos los sistemas. Sin corregir, la Entrega 3 daba 0,739 y la fila 4, 0,928.
 
 \sect{Lectura del resultado}
 \begin{center}\small
@@ -107,17 +108,18 @@ FOM-5 v2 (0--5), juez Qwen3-14B (\texttt{40c0698}) con referencia, igual que en 
 \midrule
 Análisis válido al 1.\textsuperscript{er} intento & 10/15 & 1/15\\
 Análisis válido tras el reintento & 14/15 & 15/15\\
-Analista, mediana por caso & 214 s & 18 s\\
 Tiempo total por caso & 4,9 min & 1,5 min\\
 \bottomrule
 \end{tabularx}
 \end{center}
 \vspace{-3pt}
-\textbf{El thinking no mejora el sistema.} Con frente a sin thinking: $\Delta=-0{,}131$, IC 95\,\% $[-0{,}639;\,0{,}421]$ (mejora 2, empata 7, empeora 6). Sin \texttt{opt\_06}, $\Delta\approx+0{,}03$. Razonar vuelve fiable al Analista al primer intento, pero el reintento ya compensaba ese fallo, y la calidad del análisis no llega a la formulación. Cuesta $3\times$ el tiempo y arriesga perder un caso entero. Cambiar el Analista a Qwen3 sí mejora a la E3 (fila 3: $+0{,}349$, IC $[0{,}093;\,0{,}634]$, el único que excluye 0), pero \textbf{ningún sistema de agentes supera al QLoRA de una llamada}. La causa está en el Formulador: antes de redactar recibe un plan de ecuaciones escrito por Qwen2.5 \emph{sin} adapter. Si lo sigue, hereda sus errores (\texttt{opt\_05}: 5,00 con QLoRA solo y 0 en los tres sistemas); si lo ignora, repite su respuesta de una llamada (\texttt{opt\_10} y \texttt{opt\_11}, idénticas). Además, el Verificador base nunca acepta.
+\textbf{El thinking no mejora el sistema.} Con thinking, la media baja 0,131 (IC 95\,\% $[-0{,}639;\,0{,}421]$; mejora en 2 casos, empata en 7, empeora en 6). Casi toda esa baja viene de un solo caso, \texttt{opt\_06}, donde con thinking no hubo formulación (0 frente a 2,35); si se excluye, la diferencia es +0,03, es decir, nula. Razonar vuelve fiable al Analista al primer intento, pero el reintento ya compensaba eso y un mejor análisis no llega a la formulación; cuesta el triple de tiempo.
 
 \sect{Caso de falla · \texttt{opt\_06} con thinking}
-El Analista razona 2971 tokens y escribe 11 requisitos bien citados, pero omite el \texttt{]} que cierra \texttt{requirements}. La reparación del JSON recupera un objeto interior sin \texttt{action} y la validación falla. El reintento repite el error y no hay formulación (traza \texttt{official-thinking\_on-opt\_06}): razonar mejora el contenido, no la sintaxis.
+El Analista razona 2971 tokens y escribe 11 requisitos bien citados, pero omite el \texttt{]} que cierra la lista; el JSON no valida, el reintento repite el error y no hay formulación (traza \texttt{official-thinking\_on-opt\_06}). Razonar mejora el contenido, no la sintaxis.
 
-\textbf{Límites:} una semilla, 15 casos e IC anchos; el juez es un modelo. El adapter de la repetición difiere bit a bit del original (GPU no determinista); todas las corridas usan el original. Salidas por caso, trazas, script y datos: repositorio (\texttt{docs/analisis.md}).
+\sect{Conclusión}
+\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Cambiar el Analista mejora el sistema de la Entrega 3 (+0,349, IC $[0{,}093;\,0{,}634]$, la única diferencia que excluye 0), pero ningún sistema de agentes supera al Formulador afinado usado solo, en una llamada (1,130).}}}\par\vspace{2pt}
+La causa está en el Formulador: antes de redactar recibe un plan de ecuaciones escrito por Qwen2.5 \emph{sin} adapter. Si lo sigue, hereda sus errores (\texttt{opt\_05}: 5,00 con el QLoRA solo y 0 en los tres sistemas); si lo ignora, repite su respuesta de una llamada (\texttt{opt\_10} y \texttt{opt\_11}, idénticas). Y el Verificador base nunca acepta. El afinamiento aporta; el resto del sistema lo diluye.\par\textbf{Límites:} una semilla, 15 casos e IC anchos; el juez es un modelo.
 \end{multicols}
 \end{document}
