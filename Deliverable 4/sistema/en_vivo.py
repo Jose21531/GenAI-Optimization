@@ -113,7 +113,12 @@ def card(e: dict) -> str | None:
         items = "".join(f"<li>{_esc(f.get('check'))}: {_esc(f.get('message'))}</li>" for f in findings[:4])
         return _box(actor, f"{len(findings)} hallazgos", f'<ul style="margin:4px 0 0 18px;padding:0">{items}</ul>')
     if kind == "fallo_formato":
-        return _box(actor, f'<span style="color:#b42318">formato inválido: {_esc(str(out.get("error", ""))[:200])}</span>')
+        hint = {"analista": "el JSON del análisis no cumple el esquema (campos vacíos o faltantes)",
+                "formulador": "la formulación no trae los encabezados del formato de la Entrega 2",
+                "verificador": "la respuesta no trae una ACCION válida"}.get(actor, "respuesta con formato inválido")
+        detail = str(out.get("error", "")).splitlines()[0][:140]
+        return _box(actor, f'<span style="color:#b42318">formato inválido: {hint}</span>',
+                    f'<div style="color:#5b6770;font-size:12px">{_esc(detail)}</div>')
     if kind == "reintento":
         return _box(actor, "reintenta con el aviso de formato")
     if kind == "presupuesto_agotado":
