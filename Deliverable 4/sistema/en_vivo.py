@@ -4,8 +4,9 @@ El orquestador escribe y vacía cada evento de la traza apenas ocurre. Este mód
 corrida en un subproceso, lee las trazas nuevas cada segundo y muestra una tarjeta breve por
 mensaje: qué recibe cada agente, qué responde y cuándo actúa el adapter QLoRA.
 
-  from en_vivo import correr_en_vivo, contraste_html
+  from en_vivo import correr_en_vivo, correr_funcion_en_vivo, contraste_html
   correr_en_vivo([sys.executable, "demo_video.py", "--out", out], cwd=SYS, trace_root=out)
+  correr_funcion_en_vivo(lambda: pasada(demo, "afinado", out), trace_root=out)
 """
 
 from __future__ import annotations
@@ -133,30 +134,17 @@ def _noise(line: str) -> bool:
     return not line.strip() or "%|" in line or "it/s]" in line or "Warning" in line
 
 
-def correr_en_vivo(cmd: list, cwd: Path, trace_root: Path, *, show_html=None, show_text=print, poll: float = 1.0) -> int:
-    """Lanza `cmd` y muestra cada mensaje nuevo de las trazas bajo `trace_root`. Devuelve el código de salida."""
-    if show_html is None:
-        from IPython.display import HTML, display
-        show_html = lambda markup: display(HTML(markup))
+def _html_display():
+    from IPython.display import HTML, display
+    return lambda markup: display(HTML(markup))
+
+
+def _seguir(trace_root: Path, done, show_html, poll: float) -> None:
+    """Muestra cada evento nuevo de las trazas bajo `trace_root` hasta que done() sea verdadero."""
     trace_root = Path(trace_root)
-    seen = {p: p.stat().st_size for p in trace_root.rglob("*.jsonl")} if trace_root.exists() else {}
-    offsets = dict(seen)
-    proc = subprocess.Popen([str(c) for c in cmd], cwd=str(cwd), stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, encoding="utf-8",
-                            errors="replace", bufsize=1)
-    lines: queue.Queue = queue.Queue()
-    threading.Thread(target=_reader, args=(proc.stdout, lines), daemon=True).start()
-    finished = False
+    offsets = {p: p.stat().st_size for p in trace_root.rglob("*.jsonl")} if trace_root.exists() else {}
     while True:
-        while True:
-            try:
-                line = lines.get_nowait()
-            except queue.Empty:
-                break
-            if line is None:
-                finished = True
-            elif not _noise(line):
-                show_text(line)
+        finished = done()
         for path in sorted(trace_root.rglob("*.jsonl")) if trace_root.exists() else []:
             with path.open("rb") as stream:
                 stream.seek(offsets.get(path, 0))
@@ -168,10 +156,55 @@ def correr_en_vivo(cmd: list, cwd: Path, trace_root: Path, *, show_html=None, sh
                     markup = card(json.loads(raw))
                     if markup:
                         show_html(markup)
-        if finished and proc.poll() is not None:
-            proc.stdout.close()
-            return proc.returncode
+        if finished:
+            return
         time.sleep(poll)
+
+
+def correr_en_vivo(cmd: list, cwd: Path, trace_root: Path, *, show_html=None, show_text=print, poll: float = 1.0) -> int:
+    """Lanza `cmd` en un subproceso y muestra cada mensaje nuevo de sus trazas. Devuelve el código de salida."""
+    show_html = show_html or _html_display()
+    proc = subprocess.Popen([str(c) for c in cmd], cwd=str(cwd), stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                            errors="replace", bufsize=1)
+    lines: queue.Queue = queue.Queue()
+    threading.Thread(target=_reader, args=(proc.stdout, lines), daemon=True).start()
+    state = {"eof": False}
+
+    def done():
+        while True:
+            try:
+                line = lines.get_nowait()
+            except queue.Empty:
+                break
+            if line is None:
+                state["eof"] = True
+            elif not _noise(line):
+                show_text(line)
+        return state["eof"] and proc.poll() is not None
+
+    _seguir(trace_root, done, show_html, poll)
+    proc.stdout.close()
+    return proc.returncode
+
+
+def correr_funcion_en_vivo(fn, trace_root: Path, *, show_html=None, poll: float = 1.0):
+    """Ejecuta fn() en un hilo (con los modelos ya cargados) y muestra sus mensajes en vivo."""
+    show_html = show_html or _html_display()
+    result: dict = {}
+
+    def target():
+        try:
+            result["value"] = fn()
+        except BaseException as error:  # se relanza en el hilo principal
+            result["error"] = error
+
+    worker = threading.Thread(target=target, daemon=True)
+    worker.start()
+    _seguir(trace_root, lambda: not worker.is_alive(), show_html, poll)
+    if "error" in result:
+        raise result["error"]
+    return result.get("value")
 
 
 def entregas_previas() -> dict:

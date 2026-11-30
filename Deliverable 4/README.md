@@ -167,7 +167,7 @@ Usado solo, el Formulador afinado escribe la formulación correcta (5,00). Dentr
 
 ## 9. Demostración en vivo
 
-La sección 2 del [cuaderno](Deliverable_4.ipynb) corre el sistema completo **dos veces sobre el mismo enunciado**, el de los centros oftalmológicos: primero con el Formulador afinado y luego con el base. El Analista entrega el mismo análisis en ambas corridas, así que la única diferencia es el adapter.
+La sección 2 del [cuaderno](Deliverable_4.ipynb) pasa el enunciado de los centros oftalmológicos **dos veces** por el sistema completo: primero con el Formulador afinado y luego con el base. Los modelos se cargan una vez en una celda aparte, así que cada pasada se puede correr y repetir por separado. El Analista entrega el mismo análisis en ambas corridas, así que la única diferencia es el adapter.
 
 Mientras corre, cada mensaje entre agentes aparece como una tarjeta apenas el agente lo escribe en la traza: los requisitos del Analista, el plan, el borrador y las observaciones del Verificador. La etiqueta naranja ★ marca el paso donde actúa el agente afinado. Al final, la sección 3 pone lado a lado las respuestas de las Entregas 1 y 2, del Formulador base, del afinado y la referencia.
 
@@ -218,7 +218,7 @@ El [apoyo visual](https://htmlpreview.github.io/?https://github.com/Jose21531/Ge
 
 1. Abre el [cuaderno en Colab](https://colab.research.google.com/github/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/Deliverable_4.ipynb) y elige una GPU T4 (*Entorno de ejecución → Cambiar tipo de entorno de ejecución*).
 2. *Entorno de ejecución → Ejecutar todo*. Si después de instalar Colab pide reiniciar, reinicia y vuelve a *Ejecutar todo*.
-3. La **sección 2** es lo que muestra el video: descarga el adapter desde Hugging Face, verifica su huella y corre el caso oftalmológico con el Formulador afinado y con el base, mostrando los mensajes en vivo (~12 min).
+3. La **sección 2** es lo que muestra el video. La celda 2a descarga el adapter desde Hugging Face, verifica su huella y carga los modelos (~2 min). Las celdas 2b y 2c pasan el caso oftalmológico por el sistema con el Formulador afinado y con el base, mostrando los mensajes en vivo (~5 min cada una con thinking; ~1,5 min con `CONFIG_VIVO = 'thinking_off'`).
 4. La **sección 3** compara las respuestas con las de las Entregas 1 y 2 y con la referencia.
 5. Para repetir el experimento completo, cambia `RUN_ALL = True` en la sección 4 (elige `CONFIG`) y luego `RUN_JUDGE = True` en la sección 5.
 

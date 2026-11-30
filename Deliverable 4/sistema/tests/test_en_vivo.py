@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from en_vivo import card, contraste_html, correr_en_vivo, entregas_previas  # noqa: E402
+from en_vivo import card, contraste_html, correr_en_vivo, correr_funcion_en_vivo, entregas_previas  # noqa: E402
 
 DEMO = ROOT.parent / "results/demo_colab/afinado/traces"
 
@@ -48,6 +48,34 @@ class LiveTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("listo", text)
             self.assertEqual(len(shown), len([e for e in events() if card(e)]))
+
+
+class InProcessTests(unittest.TestCase):
+    def test_streams_events_written_by_thread_and_returns_value(self):
+        import time
+        source = sorted(DEMO.glob("*.jsonl"))[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "afinado" / "traces" / "x.jsonl"
+
+            def work():
+                target.parent.mkdir(parents=True)
+                with target.open("w", encoding="utf-8") as stream:
+                    for line in source.read_text(encoding="utf-8").splitlines(True):
+                        stream.write(line)
+                        stream.flush()
+                        time.sleep(0.005)
+                return "ok"
+
+            shown = []
+            value = correr_funcion_en_vivo(work, Path(tmp), show_html=shown.append, poll=0.02)
+            self.assertEqual(value, "ok")
+            self.assertEqual(len(shown), len([e for e in events() if card(e)]))
+
+    def test_reraises_errors_from_the_thread(self):
+        def fail():
+            raise RuntimeError("sin GPU")
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(RuntimeError):
+            correr_funcion_en_vivo(fail, Path(tmp), show_html=lambda m: None, poll=0.01)
 
 
 class ArchiveTests(unittest.TestCase):
