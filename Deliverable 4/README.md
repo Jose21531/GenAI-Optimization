@@ -218,7 +218,7 @@ El [apoyo visual](https://htmlpreview.github.io/?https://github.com/Jose21531/Ge
 
 1. Abre el [cuaderno en Colab](https://colab.research.google.com/github/Jose21531/GenAI-Optimization/blob/main/Deliverable%204/Deliverable_4.ipynb) y elige una GPU T4 (*Entorno de ejecución → Cambiar tipo de entorno de ejecución*).
 2. *Entorno de ejecución → Ejecutar todo*. Si después de instalar Colab pide reiniciar, reinicia y vuelve a *Ejecutar todo*.
-3. La **sección 2** es lo que muestra el video. La celda 2a descarga el adapter desde Hugging Face, verifica su huella y carga los modelos (~2 min). Las celdas 2b y 2c pasan el caso oftalmológico por el sistema con el Formulador afinado y con el base, mostrando los mensajes en vivo (~5 min cada una con thinking; ~1,5 min con `CONFIG_VIVO = 'thinking_off'`).
+3. La **sección 2** es lo que muestra el video. La celda 2a descarga el adapter desde Hugging Face, verifica su huella y carga los modelos (~2 min). Las celdas 2b y 2c pasan el caso oftalmológico por el sistema con el Formulador afinado y con el base, mostrando los mensajes en vivo (~5 min cada una con thinking).
 4. La **sección 3** compara las respuestas con las de las Entregas 1 y 2 y con la referencia.
 5. Para repetir el experimento completo, cambia `RUN_ALL = True` en la sección 4 (elige `CONFIG`) y luego `RUN_JUDGE = True` en la sección 5.
 

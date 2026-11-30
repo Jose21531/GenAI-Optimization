@@ -14,13 +14,13 @@ La pauta pide un video de **máximo 3 minutos** que muestre el sistema con el ag
 
 ## Cómo grabar
 
-La sección 2 del cuaderno tiene tres celdas: **2a** carga los modelos (~2 min) y **2b** y **2c** hacen una pasada cada una, con el Formulador afinado y con el base. Cada pasada tarda unos 5 minutos con *thinking* y unos 1,5 minutos con `CONFIG_VIVO = 'thinking_off'`.
+La sección 2 del cuaderno tiene tres celdas: **2a** carga los modelos (~2 min) y **2b** y **2c** hacen una pasada cada una, con el Formulador afinado y con el base. Cada pasada tarda unos 5 minutos con *thinking* (recomendado). Con `CONFIG_VIVO = 'thinking_off'` tarda 1,5 minutos, pero el Analista suele fallar el formato: en una prueba falló dos veces y la pasada terminó sin formulación.
 
 1. **Antes de grabar:** abrir el cuaderno en Colab con una T4, correr la sección 1 y la celda 2a. Así los modelos quedan cargados y no aparecen en el video.
 2. Abrir el apoyo visual en otra pestaña, con zoom al 110–125 %.
 3. Empezar a grabar (Win + Alt + R, OBS o Loom) y lanzar la celda 2b; al terminar, la 2c y luego la sección 3.
 4. Mientras el Analista razona, cambiar al apoyo visual y explicar. Volver al cuaderno cuando aparezcan tarjetas nuevas.
-5. Al editar, acelerar las esperas y dejar un texto en pantalla como "ejecución acelerada ×8". Sin thinking casi no hay que acelerar; con thinking, las dos pasadas suman unos 10 minutos.
+5. Al editar, acelerar las esperas (el razonamiento del Analista, unos 3–4 minutos por pasada) y dejar un texto en pantalla como "ejecución acelerada ×8". Las tarjetas clave van a velocidad normal.
 
 Si una pasada sale mal, basta con volver a ejecutar su celda: no hay que recargar los modelos.
 

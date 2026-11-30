@@ -63,7 +63,7 @@ def card(e: dict) -> str | None:
                            "y lo envía al Analista (sin la referencia)")
     if kind == "llamada":
         if actor == "analista":
-            return _box(actor, "Qwen3-1.7B lee el enunciado y razona antes de responder…")
+            return _box(actor, "Qwen3-1.7B lee el enunciado y escribe los requisitos…")
         if actor == "formulador" and stage == "formulador_plan":
             return _box(actor, f"paso 1 · plan de ecuaciones {BASE}")
         if actor == "formulador":
