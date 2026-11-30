@@ -217,3 +217,16 @@ Colab no tenía GPUs disponibles (probado con dos cuentas), así que la demostra
 - **Base (sin adapter).** Solo usa $x_i$ de apertura. No asigna sectores a centros y mezcla población con asignación ($\sum_i x_i p_j = 1$).
 - **Afinado (QLoRA).** Usa $s_i$ y $x_{ij}$, pone $p_j$ en el objetivo ($\min \sum d_{ij} p_j x_{ij}$) y fija $\sum s_i = 2$. Le falta el vínculo $x_{ij} \le s_i$ y agrega cotas $D$ y $P$ que no están en el enunciado (vienen del plan del modelo base).
 - `sistema/ver_demo.py` arma `results/demo_local/demo.html` (enunciado, respuestas lado a lado y mensajes entre agentes) para grabar el video.
+
+## 30-11-2026 (tarde) · Demostración en Colab (fp16)
+
+Colab volvió a asignar una T4 y el cuaderno 04 corrió completo en fp16, la misma precisión de las corridas oficiales. Resultados en `results/demo_colab/` (commit b2029cf). Esta corrida queda como **fuente del video**; `results/demo_local/` (nf4) queda como alternativa para una GPU de 4 GB.
+- Mismo análisis del Analista en las dos corridas, así que la única diferencia es el adapter del Formulador.
+- **Base (sin adapter).** Termina en `fallo_formato`.
+  - No respeta los encabezados del formato de la E2; mete las variables en Parámetros.
+  - El objetivo es no lineal ($d_{li}\,x_l\,y_i$) y no asigna sectores a centros.
+  - Agrega una restricción sin sentido: $\sum d\,x\,y \ge p$.
+- **Afinado (QLoRA).** Termina en `presupuesto_agotado`: el Verificador pide dos revisiones y no acepta.
+  - Respeta el formato de la E2.
+  - Usa $x_i$ de apertura y $y_{ij}$ de asignación, con $\sum x_i = 2$ y cada sector asignado una vez.
+  - Le faltan $p_j$ en el objetivo y el vínculo $y_{ij} \le x_i$: escribe $x_i + y_{ij} \le 1$, que es incorrecto.

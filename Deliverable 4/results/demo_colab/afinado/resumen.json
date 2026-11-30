@@ -1,0 +1,10 @@
+{
+  "casos": 1,
+  "esperados": 1,
+  "estados": {
+    "presupuesto_agotado": 1
+  },
+  "textos_vacios": 0,
+  "tokens_total": 18481,
+  "minutos_total": 4.8
+}

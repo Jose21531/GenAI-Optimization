@@ -108,6 +108,8 @@ Elige una T4 y ejecuta todo. El cuaderno:
 2. Corre el caso oftalmológico con el Formulador base y con el afinado (`sistema/demo_video.py`).
 3. Muestra el enunciado, las dos respuestas lado a lado y todos los mensajes entre agentes (`sistema/ver_traza.py`), con el razonamiento del Analista.
 
+La corrida que aparece en el video está en [results/demo_colab/](results/demo_colab/): T4, fp16, commit b2029cf. Para verla sin GPU, abre [demo.html](results/demo_colab/demo.html) o genérala con `python sistema/ver_demo.py --dir results/demo_colab --out demo.html`. Si no consigues una GPU de 16 GB, `results/demo_local/` tiene la misma demostración corrida en una GPU de 4 GB con los modelos en nf4 (`demo_video.py --precision nf4 --base-precision nf4`).
+
 Pruebas sin GPU:
 
 ```bash
