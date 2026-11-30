@@ -35,6 +35,19 @@ header h1{font-size:20px;margin:0;color:var(--navy)} header span{color:var(--mut
 .panel .kicker{color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .lead{color:var(--muted);margin:2px 0 14px;max-width:75ch}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sw{display:inline-flex;align-items:center;gap:6px;margin:6px auto 0;border:1px solid var(--line);background:#fff;border-radius:20px;padding:2px 9px 2px 3px;font:600 11px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.sw .knob{width:26px;height:14px;border-radius:9px;background:#c4cbd3;position:relative;transition:background .2s}
+.sw .knob::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-pressed="true"] .knob::after{left:14px}
+#sw-th[aria-pressed="true"] .knob{background:var(--plum)} #sw-ad[aria-pressed="true"] .knob{background:var(--orange)}
+.sw .lbl::after{content:" off"} .sw[aria-pressed="true"] .lbl::after{content:" on"}
+body.th-off .th-on, body:not(.th-off) .th-off{display:none!important}
+body.ad-off .ad-on, body:not(.ad-off) .ad-off{display:none!important}
+body.ad-off .node.fo .tag{background:#8c959f}
+body.ad-off .sub i.qlora.on{background:#e9ecef;border-color:#8c959f;color:var(--ink)}
+.pick{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.dim{opacity:.38}
+.note{font-size:12.5px;color:var(--muted);font-weight:400}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
 .card{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s;min-width:0}
 .card:hover{border-color:var(--navy);transform:translateY(-2px)}
@@ -92,10 +105,10 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <div class="flow" aria-label="Diagrama del sistema">
   <div class="node io" id="n-in"><b>Enunciado</b>sin referencia</div>
   <div class="arrow" id="a1">→</div>
-  <div class="node an" id="n-an"><b>Analista</b>Qwen3-1.7B<br>con thinking</div>
+  <div class="node an" id="n-an"><b>Analista</b>Qwen3-1.7B<button class="sw" id="sw-th" aria-pressed="true" title="Encender o apagar el thinking"><span class="knob"></span><span class="lbl">thinking</span></button></div>
   <div class="arrow" id="a2">→</div>
   <div class="node fo" id="n-fo"><span class="tag">AGENTE AFINADO</span><b>Formulador</b>Qwen2.5-1.5B
-    <div class="sub"><i class="plan" id="s-plan">1 · plan (base)</i><i class="qlora" id="s-qlora">2 · redacción ★ QLoRA</i></div></div>
+    <div class="sub"><i class="plan" id="s-plan">1 · plan (base)</i><i class="qlora" id="s-qlora"><span class="ad-on">2 · redacción ★ QLoRA</span><span class="ad-off">2 · redacción (base)</span></i></div><button class="sw" id="sw-ad" aria-pressed="true" title="Encender o apagar el adapter QLoRA"><span class="knob"></span><span class="lbl">adapter QLoRA</span></button></div>
   <div class="arrow" id="a3">→</div>
   <div class="node ve" id="n-ve"><b>Verificador</b>Qwen2.5 base<br>+ audit_model</div>
   <div class="arrow" id="a4">→</div>
@@ -149,10 +162,16 @@ s.a. Σᵢ xᵢⱼ = 1      ∀ j      cada sector, un centro
 
 <section class="step" data-on="n-in n-an a1">
   <div class="kicker">Paso 1 · Analista</div>
-  <h2>Qwen3-1.7B razona y entrega los requisitos</h2>
-  <p class="lead">En esta entrega el Analista pasa a Qwen3 para probar el modo <i>thinking</i>. En la corrida razonó <b>4120 tokens</b> antes de responder un JSON (ProblemSpec) con conjuntos, datos, decisiones y requisitos citados del enunciado.</p>
+  <h2 class="th-on">Con thinking: Qwen3-1.7B razona y luego entrega los requisitos</h2>
+  <h2 class="th-off">Sin thinking: Qwen3-1.7B entrega los requisitos directamente</h2>
+  <p class="lead">En esta entrega el Analista pasa a Qwen3 para probar el modo <i>thinking</i> (interruptor del diagrama). Responde un JSON (ProblemSpec) con conjuntos, datos, decisiones y requisitos citados del enunciado. Cifras de los 15 problemas del benchmark:</p>
+  <div class="grid3" style="margin-bottom:12px">
+    <div class="box stat"><span>Razonamiento antes de responder</span><div class="big th-on">~3600</div><div class="big th-off">0</div><span>tokens por caso (mediana; tope 4096)</span></div>
+    <div class="box stat"><span>Análisis válido al primer intento</span><div class="big th-on">10/15</div><div class="big th-off">1/15</div><span class="th-on">tras el reintento: 14/15</span><span class="th-off">tras el reintento: 15/15</span></div>
+    <div class="box stat"><span>Tiempo por caso</span><div class="big th-on">4,9 min</div><div class="big th-off">1,5 min</div><span class="th-on">Analista: 214 s (mediana) · media FOM-5: 0,671</span><span class="th-off">Analista: 18 s (mediana) · media FOM-5: 0,802</span></div>
+  </div>
   <div class="grid2">
-    <div class="box"><h3>Requisitos enviados al Formulador</h3>
+    <div class="box"><h3>Requisitos enviados al Formulador <span class="note">(corrida publicada, con thinking)</span></h3>
       <div class="req">
         <span class="id">U1</span><span class="k">objetivo</span><span>Minimizar la distancia total</span>
         <span class="id">U2</span><span class="k">restricción</span><span>Cada sector debe ser atendido por un único centro</span>
@@ -161,7 +180,8 @@ s.a. Σᵢ xᵢⱼ = 1      ∀ j      cada sector, un centro
         <span class="id">U5</span><span class="k">dominio</span><span class="flag">Hectáreas continuas y no negativas ✗</span>
       </div></div>
     <div class="box"><h3>Lo que muestra el experimento</h3>
-      <p>Con thinking, el Analista entrega un análisis válido al primer intento en <b>10 de 15</b> problemas (sin thinking, 1 de 15). Pero razonar no garantiza contenido correcto: aquí olvida la población en U1 e inventa U5.</p></div>
+      <p class="th-on">Razonar hace que el JSON salga válido al primer intento casi siempre, pero no garantiza contenido correcto: aquí olvida la población en U1 e inventa U5. Y la nota final no sube.</p>
+      <p class="th-off">Sin razonar, el Analista suele copiar el molde vacío del JSON y el orquestador le pide reintentar. Con el reintento llega a 15/15 en el benchmark y es 3 veces más rápido, con una nota igual o mejor. Si falla dos veces, el caso termina sin formulación.</p></div>
   </div>
 </section>
 
@@ -186,16 +206,16 @@ U5 -> x_L, y_S ∈ {0,1}</pre></div>
 <section class="step" data-on="n-fo s-qlora">
   <div class="kicker">Paso 3 · Formulador, segunda llamada · aquí actúa el fine-tuning</div>
   <h2>Mismo enunciado, mismo análisis: solo cambia el adapter</h2>
-  <p class="lead">La demo corre el sistema dos veces. El Analista entrega exactamente el mismo análisis en ambas; la única diferencia es si la redacción usa el adapter QLoRA.</p>
+  <p class="lead">La demo corre el sistema dos veces. El Analista entrega exactamente el mismo análisis en ambas; la única diferencia es si la redacción usa el adapter QLoRA. Usa el interruptor del Formulador para resaltar cada una.</p>
   <div class="grid2">
-    <div class="box"><h3><span class="badge b-base">Formulador base</span></h3>
+    <div class="box" id="box-base"><h3><span class="badge b-base">Formulador base</span></h3>
 <pre>Parámetros: … x_L, y_S   (variables como datos)
 Variables:  z, i, l
 min z = Σₗ Σᵢ d_li · x_l · y_i
 Σₗ x_l = 2
 Σₗ x_l · y_i = 1          ∀ i
 Σₗ d_li · x_l · y_i ≥ p_S</pre></div>
-    <div class="box" style="border-color:var(--orange);background:#fff7ee"><h3><span class="badge b-ft">★ Formulador afinado (QLoRA)</span></h3>
+    <div class="box" id="box-ft" style="border-color:var(--orange);background:#fff7ee"><h3><span class="badge b-ft">★ Formulador afinado (QLoRA)</span></h3>
 <pre>xᵢ ∈ {0,1}   abre un centro en i
 yᵢⱼ ∈ {0,1}  sector j asignado a i
 min Σᵢ Σⱼ dᵢⱼ yᵢⱼ
@@ -282,11 +302,19 @@ const L=[0.9422,0.9656,0.8883,0.7971,0.659,0.6566,0.6818,0.4468,0.5931,0.4149,0.
  g+=`<polyline fill="none" stroke="#2C6AA0" stroke-width="2" points="${L.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
  s.innerHTML=g})();
 // barras de resultados
-const R=[['Control · prompt directo (Entrega 1)',0.909,'ctrl'],['QLoRA solo, una llamada (Entrega 2)',1.130,'best'],['Tres agentes (Entrega 3)',0.453,''],['Analista Qwen3 sin thinking',0.802,''],['Analista Qwen3 con thinking',0.671,'']];
+const R=[['Control · prompt directo (Entrega 1)',0.909,'ctrl'],['QLoRA solo, una llamada (Entrega 2)',1.130,'best'],['Tres agentes (Entrega 3)',0.453,''],['Analista Qwen3 sin thinking',0.802,'r-off'],['Analista Qwen3 con thinking',0.671,'r-on']];
 document.getElementById('bars').innerHTML=R.map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><div class="t" style="width:${v/1.2*100}%"></div><b>${v.toFixed(3).replace('.',',')}</b></div>`).join('')+'<div style="color:#5b6770;font-size:13px">Media FOM-5 v2 (0–5), mismos 15 enunciados, respuesta vacía = 0.</div>';
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(+a.dataset.go)}));
 const M=[['Prompt (Entrega 1)',0.909,'#8c959f'],['QLoRA solo (Entrega 2)',1.130,'#E08A2C'],['Agentes (Entrega 3)',0.453,'#2C6AA0'],['Sin thinking',0.802,'#2C6AA0'],['Con thinking',0.671,'#2C6AA0']];
 document.getElementById('mini').innerHTML=M.map(([n,v,c])=>`<div><span>${n}</span><i style="width:${v/1.2*100}%;background:${c}"></i><b>${v.toFixed(2).replace('.',',')}</b></div>`).join('');
+function setSw(id,cls,on){document.getElementById(id).setAttribute('aria-pressed',on);document.body.classList.toggle(cls,!on);
+  const th=!document.body.classList.contains('th-off');
+  document.querySelectorAll('.r-on,.r-off').forEach(r=>r.classList.toggle('pick',r.classList.contains(th?'r-on':'r-off')));
+  const ad=!document.body.classList.contains('ad-off');const bb=document.getElementById('box-base'),bf=document.getElementById('box-ft');
+  if(bb&&bf){bb.classList.toggle('dim',ad);bf.classList.toggle('dim',!ad)}
+  try{localStorage.setItem(id,on?'1':'0')}catch(e){}}
+['sw-th','sw-ad'].forEach(id=>{const cls=id==='sw-th'?'th-off':'ad-off';let on=id==='sw-ad';try{const v=localStorage.getItem(id);if(v!==null)on=v==='1'}catch(e){}
+  setSw(id,cls,on);document.getElementById(id).addEventListener('click',e=>{e.stopPropagation();setSw(id,cls,document.getElementById(id).getAttribute('aria-pressed')!=='true')})});
 go(Math.max(0,(parseInt((location.hash||'').replace('#p',''))||1)-1));
 </script>
 </body>
