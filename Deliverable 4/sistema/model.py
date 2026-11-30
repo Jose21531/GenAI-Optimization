@@ -98,18 +98,29 @@ class QwenLLM:
 
 
 def load_qwen(adapter_dir: Optional[Path] = None, *, device_map: Any = None, dtype: Any = None,
-              max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS) -> QwenLLM:
-    """Carga el modelo base y, si se indica, el adapter extraído con extract_adapter."""
+              max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS, precision: str = "fp16") -> QwenLLM:
+    """Carga el modelo base y, si se indica, el adapter extraído con extract_adapter.
+
+    precision="nf4" solo para la demostración en una GPU de 4 GB (Entrega 4); las corridas
+    oficiales usan fp16.
+    """
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, set_seed
 
     set_seed(42)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=REVISION)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    extra = {}
+    if precision == "nf4":
+        extra["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.float16)
+    elif precision != "fp16":
+        raise ValueError("precision debe ser fp16 o nf4")
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID, revision=REVISION, torch_dtype=dtype or torch.float16,
-        device_map=device_map or {"": 0})
+        device_map=device_map or {"": 0}, **extra)
     if adapter_dir is not None:
         from peft import PeftModel
 

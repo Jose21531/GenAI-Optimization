@@ -208,3 +208,12 @@ José envió `evidencia_entrenamiento_QLoRA.zip`. Se guardó sin cambios en `ent
 ## 30-11-2026 · Merge a `main`
 
 Los enlaces del informe, del README y de los cuadernos (`BRANCH`) apuntan ahora a `main`, para que sigan funcionando al corregir. `PLAN.md` queda con el estado final. Solo falta el enlace del video.
+
+## 30-11-2026 · Demostración para el video en GPU local
+
+Colab no tenía GPUs disponibles (probado con dos cuentas), así que la demostración se corrió en la RTX 3050 de 4 GB de Sebastián con los dos modelos en nf4.
+- **Cambio de código.** Se agregaron `load_qwen(..., precision="nf4")` y `demo_video.py --base-precision nf4`. El valor por defecto sigue siendo fp16, así que las corridas oficiales no cambian.
+- **Corridas.** Resultados en `results/demo_local/` (base y afinado, con sus trazas). El Analista entregó el mismo análisis en las dos (3187 tokens de razonamiento), así que la única diferencia es el adapter del Formulador.
+- **Base (sin adapter).** Solo usa $x_i$ de apertura. No asigna sectores a centros y mezcla población con asignación ($\sum_i x_i p_j = 1$).
+- **Afinado (QLoRA).** Usa $s_i$ y $x_{ij}$, pone $p_j$ en el objetivo ($\min \sum d_{ij} p_j x_{ij}$) y fija $\sum s_i = 2$. Le falta el vínculo $x_{ij} \le s_i$ y agrega cotas $D$ y $P$ que no están en el enunciado (vienen del plan del modelo base).
+- `sistema/ver_demo.py` arma `results/demo_local/demo.html` (enunciado, respuestas lado a lado y mensajes entre agentes) para grabar el video.

@@ -33,6 +33,8 @@ def main(argv=None):
     parser.add_argument("--config", choices=tuple(run_e4.CONFIGS), default="thinking_on")
     parser.add_argument("--precision", choices=("fp16", "nf4"), default=None)
     parser.add_argument("--adapter-source", choices=("hf", "zip"), default="hf")
+    parser.add_argument("--base-precision", choices=("fp16", "nf4"), default="fp16",
+                        help="nf4 para correr la demo en una GPU de 4 GB (junto con --precision nf4)")
     args = parser.parse_args(argv)
 
     import torch
@@ -45,6 +47,7 @@ def main(argv=None):
     for name, adapter_on in RUNS.items():
         ident = run_e4.identity("diagnostic", args.config, raw, cases, precision)
         ident["formulador_adapter"] = adapter_on
+        ident["base_precision"] = args.base_precision
         run_e4.prepare_dir(args.out / name, ident)
 
     from model import RoleRouter, download_adapter_hf, extract_adapter, load_qwen, load_qwen3
@@ -55,7 +58,7 @@ def main(argv=None):
             adapter_dir = download_adapter_hf(hf["repo"], hf["revision"], hf["sha256"], Path(temporary) / "adapter")
         else:
             adapter_dir = extract_adapter(run_e4.ADAPTER_ZIP, Path(temporary) / "adapter")
-        base = load_qwen(adapter_dir)
+        base = load_qwen(adapter_dir, precision=args.base_precision)
         analyst = load_qwen3(thinking=bool(raw["analyst_model"]["thinking"]),
                              think_budget=int(raw["analyst_model"].get("think_budget", 4096)),
                              precision=precision,
