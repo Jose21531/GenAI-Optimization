@@ -63,7 +63,7 @@ Para cada familia, un modelo mayor, **ChatGPT (GPT-5.6)**, escribió una formula
 
 Como cada familia tiene una sola formulación, hay 50 respuestas distintas, y el grupo **las revisó todas a mano**: 38 se aprobaron tal cual y 12 se corrigieron, 3 de ellas por errores de fondo ([revisión](datos/revision_manual.csv), [formulaciones](datos/formulaciones_canonicas.md)).
 
-**Separación de la evaluación.** Se comparó cada enunciado de evaluación con los 1050 de entrenamiento, contando las secuencias de tres palabras seguidas que comparten. El par más parecido comparte apenas un 3,6 % con los problemas del benchmark, un 5,1 % con los casos de desarrollo y un 0,8 % con el caso oftalmológico ([detalle](datos/separacion.json)).
+**Separación de la evaluación.** Se comparó cada enunciado de evaluación con los 1050 de entrenamiento, contando las secuencias de tres palabras seguidas que comparten (índice de Jaccard). El par más parecido comparte apenas un 3,6 % con los problemas del benchmark, un 5,1 % con los casos de desarrollo y un 0,8 % con el caso oftalmológico ([detalle](datos/separacion.json)).
 
 ## 4. Entrenamiento y curva de pérdida
 
