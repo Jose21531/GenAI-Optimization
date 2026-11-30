@@ -162,7 +162,7 @@ El camino crítico es T2 → T3 → T4 → T5 → T12. T2 debe quedar listo el 2
 | T10 | **hecha**: `opt_06` y `opt_05` (`docs/analisis.md`) | 1 | T4 |
 | T11 | Cuaderno de Entrega 4, README de la entrega, README raíz y `AGENTS.md` | **hecha**, más `docs/` (análisis, casos, diagramas) y cuaderno 04 | 3 | T2, T8 |
 | T12 | Informe de una página en LaTeX, adaptando `Deliverable 3/informe/informe.tex` | **hecha** (una página) | 3–4 | T5, T7, T9 |
-| T13 | Video ≤ 3 min con enlace abierto | pendiente: grabar con `colab/04_demo_video.ipynb` | 1,5 | T11 |
+| T13 | Video ≤ 3 min con enlace abierto | pendiente: grabar con `Deliverable_4.ipynb` (sección 2) y el apoyo visual `docs/video/sistema_visual.html` | 1,5 | T11 |
 | T14 | Revisión final de enlaces y entrega | merge a `main` hecho; falta el enlace del video | 1 | todo |
 
 **Restante (30-11):** grabar el video y poner su enlace en el informe y los README.

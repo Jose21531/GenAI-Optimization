@@ -31,6 +31,9 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+from graficar_curva import plot_curve
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=REPO / "Deliverable 4/entrenamiento/repeticion")
@@ -110,20 +113,7 @@ def main():
         for h in losses:
             stream.write(f"{h['step']},{h.get('epoch')},{h['loss']},{h.get('learning_rate')},{h.get('grad_norm')}\n")
 
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    fig, ax = plt.subplots(figsize=(5, 2.6), dpi=200)
-    ax.plot([h["step"] for h in losses], [h["loss"] for h in losses], color="#2C6AA0", lw=1.2)
-    ax.set_xlabel("paso de optimización")
-    ax.set_ylabel("pérdida (entrenamiento)")
-    ax.grid(alpha=.3)
-    ax2 = ax.twinx()
-    ax2.plot([h["step"] for h in losses], [h.get("learning_rate", 0) for h in losses], color="#E08A2C", lw=.8, ls="--")
-    ax2.set_ylabel("tasa de aprendizaje", color="#E08A2C")
-    fig.tight_layout()
-    fig.savefig(out / "curva_perdida.png")
+    plot_curve(out / "perdida.csv", out / "curva_perdida.png")
 
     weights = out / "final_adapter/adapter_model.safetensors"
     summary = {

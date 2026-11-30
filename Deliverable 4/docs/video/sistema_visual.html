@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulador afinado · apoyo visual</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--navy:#1B3A5C;--blue:#2C6AA0;--orange:#E08A2C;--green:#1F7A5A;--plum:#7A3E8E;--ink:#1b1f23;--muted:#5b6770;--line:#d8dee4;--soft:#f4f6f8;--bad:#b42318;--good:#1F7A5A;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 90px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;color:var(--navy)} header span{color:var(--muted);font-size:13px}
+/* diagrama */
+.flow{display:grid;grid-template-columns:1fr auto 1.25fr auto 1.6fr auto 1.25fr auto 1fr;align-items:center;gap:6px;margin:16px 0 6px}
+.node{border:2px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.25;background:#fff;transition:all .25s;opacity:.45;min-height:64px;display:flex;flex-direction:column;justify-content:center}
+.node b{font-size:14px}
+.node.on{opacity:1;transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,58,92,.18)}
+.node.an.on{border-color:var(--plum);background:#f7f0fa}
+.node.fo{position:relative}
+.node.fo.on{border-color:var(--orange);background:#fff7ee}
+.node.ve.on{border-color:var(--navy);background:#eef3f8}
+.node.io.on{border-color:var(--blue);background:#eef5fb}
+.sub{display:flex;gap:4px;margin-top:5px;justify-content:center}
+.sub i{font-style:normal;font-size:11px;border-radius:6px;padding:2px 5px;border:1px solid var(--line);opacity:.55}
+.sub i.on{opacity:1;font-weight:700}
+.sub i.plan.on{background:#e9ecef;border-color:#8c959f}
+.sub i.qlora.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.arrow{color:var(--muted);font-size:20px;opacity:.5} .arrow.on{color:var(--navy);opacity:1}
+.tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 7px;white-space:nowrap}
+/* panel */
+.panel{border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:12px;min-height:430px;background:#fff}
+.panel h2{margin:0 0 4px;font-size:24px;color:var(--navy);text-wrap:balance}
+.panel .kicker{color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.lead{color:var(--muted);margin:2px 0 14px;max-width:75ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft);min-width:0}
+.box h3{margin:0 0 6px;font-size:15px}
+pre,code{font-family:"JetBrains Mono",Consolas,monospace}
+pre{white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.55;margin:6px 0 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.req{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;font-size:15px}
+.req .id{font-weight:700;color:var(--plum)} .req .k{color:var(--muted);font-size:13px}
+.flag{color:var(--bad);font-weight:600}
+.badge{display:inline-block;border-radius:9px;padding:1px 8px;font-size:12px;font-weight:700}
+.b-base{background:#e9ecef;color:#3d444d} .b-ft{background:var(--orange);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.c{text-align:center;font-size:18px} .y{color:var(--good)} .n{color:var(--bad)} .p{color:#9a6700}
+.big{font-size:42px;font-weight:700;color:var(--navy);line-height:1}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat span{color:var(--muted);font-size:13px}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.bar{display:grid;grid-template-columns:260px 1fr 56px;align-items:center;gap:10px;font-size:15px}
+.bar .t{height:22px;border-radius:5px;background:var(--blue)}
+.bar.best .t{background:var(--orange)} .bar.ctrl .t{background:#8c959f}
+.bar b{font-variant-numeric:tabular-nums}
+.concl{border-left:6px solid var(--orange);background:#fff7ee;padding:12px 16px;border-radius:8px;font-size:17px;margin-top:14px}
+.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.chain span{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.chain .bad{border-color:var(--bad);color:var(--bad);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+nav button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer}
+nav button:hover{border-color:var(--navy)}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots button{padding:4px 10px;font-size:12px;color:var(--muted)}
+.dots button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.step{display:none}.step.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+svg text{font-family:Inter,system-ui,sans-serif}
+@media (max-width:820px){.flow{grid-template-columns:1fr;}.arrow{transform:rotate(90deg);text-align:center}.grid2,.grid3{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Formulador afinado con QLoRA dentro de un sistema de tres agentes</h1><span>Entrega 4 · caso de los centros oftalmológicos · ← → para avanzar</span></header>
+
+<div class="flow" aria-label="Diagrama del sistema">
+  <div class="node io" id="n-in"><b>Enunciado</b>sin referencia</div>
+  <div class="arrow" id="a1">→</div>
+  <div class="node an" id="n-an"><b>Analista</b>Qwen3-1.7B<br>con thinking</div>
+  <div class="arrow" id="a2">→</div>
+  <div class="node fo" id="n-fo"><span class="tag">AGENTE AFINADO</span><b>Formulador</b>Qwen2.5-1.5B
+    <div class="sub"><i class="plan" id="s-plan">1 · plan (base)</i><i class="qlora" id="s-qlora">2 · redacción ★ QLoRA</i></div></div>
+  <div class="arrow" id="a3">→</div>
+  <div class="node ve" id="n-ve"><b>Verificador</b>Qwen2.5 base<br>+ audit_model</div>
+  <div class="arrow" id="a4">→</div>
+  <div class="node io" id="n-out"><b>Formulación</b>final y traza</div>
+</div>
+
+<div class="panel">
+
+<section class="step" data-on="n-in">
+  <div class="kicker">El problema · Entrega 1</div>
+  <h2>Elegir 2 de 3 lugares para centros oftalmológicos y asignar 5 sectores</h2>
+  <p class="lead">Concepción necesita 2 centros. Hay 3 lugares posibles (Barrio Norte, Los Carrera, Collao) y 5 sectores de demanda con su población. Se busca minimizar la distancia de atención ponderada por la población de cada sector.</p>
+  <div class="grid2">
+    <div class="box"><h3>Formulación esperada</h3>
+<pre>min  Σᵢ Σⱼ pⱼ dᵢⱼ xᵢⱼ        distancia × población
+s.a. Σᵢ xᵢⱼ = 1      ∀ j      cada sector, un centro
+     xᵢⱼ ≤ yᵢ        ∀ i,j    solo a centros abiertos
+     Σᵢ yᵢ = 2                exactamente 2 centros
+     xᵢⱼ, yᵢ ∈ {0,1}</pre></div>
+    <div class="box"><h3>La falla que se ataca desde la Entrega 1</h3>
+      <p>Con solo prompting, Qwen2.5-1.5B omitía la apertura <code>yᵢ</code>, el vínculo <code>xᵢⱼ ≤ yᵢ</code> y la cardinalidad. CoT, tres pasos, verificador con corrección y mejor de 10 no lo arreglaron: <b>al modelo le faltaba conocimiento, no instrucciones</b>.</p>
+      <p>Por eso se afinó el agente que escribe la formulación: el <b>Formulador</b>.</p></div>
+  </div>
+</section>
+
+<section class="step" data-on="n-in n-an a1">
+  <div class="kicker">Paso 1 · Analista</div>
+  <h2>Qwen3-1.7B razona y entrega los requisitos</h2>
+  <p class="lead">En esta entrega el Analista pasa a Qwen3 para probar el modo <i>thinking</i>. En la corrida razonó <b>4120 tokens</b> antes de responder un JSON (ProblemSpec) con conjuntos, datos, decisiones y requisitos citados del enunciado.</p>
+  <div class="grid2">
+    <div class="box"><h3>Requisitos enviados al Formulador</h3>
+      <div class="req">
+        <span class="id">U1</span><span class="k">objetivo</span><span>Minimizar la distancia total</span>
+        <span class="id">U2</span><span class="k">restricción</span><span>Cada sector debe ser atendido por un único centro</span>
+        <span class="id">U3</span><span class="k">restricción</span><span>Solo se instalan exactamente 2 centros</span>
+        <span class="id">U4</span><span class="k">restricción</span><span>Cada sector debe ser asignado a un centro seleccionado</span>
+        <span class="id">U5</span><span class="k">dominio</span><span class="flag">Hectáreas continuas y no negativas ✗</span>
+      </div></div>
+    <div class="box"><h3>Lo que muestra el experimento</h3>
+      <p>Con thinking, el Analista entrega un análisis válido al primer intento en <b>10 de 15</b> problemas (sin thinking, 1 de 15). Pero razonar no garantiza contenido correcto: aquí olvida la población en U1 e inventa U5.</p></div>
+  </div>
+</section>
+
+<section class="step" data-on="n-an n-fo a2 s-plan">
+  <div class="kicker">Paso 2 · Formulador, primera llamada</div>
+  <h2>El plan de ecuaciones lo escribe el modelo <u>sin</u> afinar</h2>
+  <p class="lead">Antes de redactar, el Formulador hace una llamada con Qwen2.5 <span class="badge b-base">sin adapter</span> que asigna una ecuación a cada requisito. Ese plan se entrega a la segunda llamada con la orden de incluirlo.</p>
+  <div class="grid2">
+    <div class="box"><h3>Plan real de la corrida</h3>
+<pre>U1 -> min Σ_L Σ_S d_LS y_SL
+U2 -> Σ_S y_S = 1        ∀ L     <span class="flag">índices al revés</span>
+U3 -> Σ_L x_L = 2
+U4 -> Σ_S y_S x_L = 1    ∀ L     <span class="flag">producto de variables</span>
+U5 -> x_L, y_S ∈ {0,1}</pre></div>
+    <div class="box"><h3>Por qué importa</h3>
+      <p>Este paso resultó ser la causa principal de que el sistema no supere al QLoRA solo:</p>
+      <div class="chain"><span>plan del modelo base</span>→<span class="bad">errores heredados</span>→<span>Formulador afinado</span></div>
+      <p style="margin-top:10px">En <code>opt_05</code>, el QLoRA solo obtiene 5,00/5; los tres sistemas de agentes, 0.</p></div>
+  </div>
+</section>
+
+<section class="step" data-on="n-fo s-qlora">
+  <div class="kicker">Paso 3 · Formulador, segunda llamada · aquí actúa el fine-tuning</div>
+  <h2>Mismo enunciado, mismo análisis: solo cambia el adapter</h2>
+  <p class="lead">La demo corre el sistema dos veces. El Analista entrega exactamente el mismo análisis en ambas; la única diferencia es si la redacción usa el adapter QLoRA.</p>
+  <div class="grid2">
+    <div class="box"><h3><span class="badge b-base">Formulador base</span></h3>
+<pre>Parámetros: … x_L, y_S   (variables como datos)
+Variables:  z, i, l
+min z = Σₗ Σᵢ d_li · x_l · y_i
+Σₗ x_l = 2
+Σₗ x_l · y_i = 1          ∀ i
+Σₗ d_li · x_l · y_i ≥ p_S</pre></div>
+    <div class="box" style="border-color:var(--orange);background:#fff7ee"><h3><span class="badge b-ft">★ Formulador afinado (QLoRA)</span></h3>
+<pre>xᵢ ∈ {0,1}   abre un centro en i
+yᵢⱼ ∈ {0,1}  sector j asignado a i
+min Σᵢ Σⱼ dᵢⱼ yᵢⱼ
+Σᵢ xᵢ = 2
+Σᵢ yᵢⱼ = 1                ∀ j
+Σⱼ xᵢ yᵢⱼ ≤ 1             ∀ i
+xᵢ + yᵢⱼ ≤ 1              ∀ i,j</pre></div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>Elemento de la formulación esperada</th><th style="text-align:center">Base</th><th style="text-align:center">Afinado</th></tr>
+    <tr><td>Formato de la Entrega 2 (conjuntos, parámetros, variables…)</td><td class="c n">✗</td><td class="c y">✓</td></tr>
+    <tr><td>Variable de asignación sector → centro</td><td class="c n">✗</td><td class="c y">✓</td></tr>
+    <tr><td>Exactamente 2 centros</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>Cada sector asignado a un centro</td><td class="c n">✗</td><td class="c y">✓</td></tr>
+    <tr><td>Población en el objetivo · vínculo yᵢⱼ ≤ xᵢ</td><td class="c n">✗</td><td class="c n">✗</td></tr>
+  </table>
+</section>
+
+<section class="step" data-on="n-fo s-qlora">
+  <div class="kicker">De dónde viene el ajuste</div>
+  <h2>Adapter QLoRA de la Entrega 2, sin reentrenar</h2>
+  <div class="grid3" style="margin-top:10px">
+    <div class="box stat"><span>Datos</span><div class="big">1050</div><span>pares enunciado–formulación · 50 familias × 21 variantes · respuestas escritas por GPT-5.6 y revisadas a mano (50 de 50)</span></div>
+    <div class="box stat"><span>Entrenamiento</span><div class="big">131</div><span>pasos (1 época) · QLoRA r = 16 sobre Qwen2.5-1.5B · GPU T4 · ~15 min</span></div>
+    <div class="box stat"><span>Caso oftalmológico, una llamada</span><div class="big">0,65 → 3,85</div><span>FOM-5 v2 /5, del prompt directo al QLoRA</span></div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box"><h3>Curva de pérdida</h3><svg id="loss" viewBox="0 0 520 190" width="100%" role="img" aria-label="Curva de pérdida"></svg></div>
+    <div class="box"><h3>Lectura</h3><p>La pérdida baja de 0,94 a menos de 0,01 antes de media época: las variantes de cada familia comparten la respuesta, y el modelo memoriza el formato y las 50 formulaciones. Los pesos publicados en Hugging Face tienen la misma huella SHA-256 que los de la Entrega 2.</p></div>
+  </div>
+</section>
+
+<section class="step" data-on="n-fo n-ve a3">
+  <div class="kicker">Paso 4 · Verificador</div>
+  <h2>Revisa contra los requisitos y pide correcciones</h2>
+  <p class="lead">El Verificador (Qwen2.5 base) pide la auditoría automática <code>audit_model</code> y devuelve observaciones al Formulador. Hay como máximo una revisión; luego se agota el presupuesto.</p>
+  <div class="grid2">
+    <div class="box"><h3>Observaciones reales enviadas al Formulador</h3>
+<pre>U2 no tiene una ecuación que lo represente
+U4 no tiene una ecuación que lo represente
+cobertura_tipo_incorrecto: se vinculó el objetivo con una restricción</pre></div>
+    <div class="box"><h3>Cómo termina</h3>
+      <div class="chain"><span>borrador</span>→<span>revisar</span>→<span>borrador 2</span>→<span>revisar</span>→<span class="bad">presupuesto agotado</span></div>
+      <p style="margin-top:10px">En los 15 problemas, el Verificador base <b>nunca acepta</b>: el sistema entrega el último borrador.</p></div>
+  </div>
+</section>
+
+<section class="step" data-on="n-out a4">
+  <div class="kicker">Resultados · 15 problemas del benchmark</div>
+  <h2>El fine-tuning aporta, pero el sistema lo diluye</h2>
+  <div class="bars" id="bars"></div>
+  <div class="concl"><b>Cambiar el Analista mejora el sistema de la Entrega 3 (+0,349, única diferencia con IC que excluye 0), pero ningún sistema de agentes supera al Formulador afinado usado solo, en una llamada.</b> El thinking no ayuda: mejora el análisis, no la formulación, y triplica el tiempo.</div>
+</section>
+
+</div>
+</div>
+
+<nav><div class="in"><button id="prev">← Anterior</button><div class="dots" id="dots"></div><button id="next">Siguiente →</button></div></nav>
+
+<script>
+const steps=[...document.querySelectorAll('.step')];
+const names=['Problema','Analista','Plan','Fine-tuning','Ajuste','Verificador','Resultados'];
+const ids=['n-in','n-an','n-fo','n-ve','n-out','a1','a2','a3','a4','s-plan','s-qlora'];
+const dots=document.getElementById('dots');
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' · '+n;b.onclick=()=>go(i);dots.appendChild(b)});
+let cur=0;
+function go(i){cur=Math.max(0,Math.min(steps.length-1,i));
+  steps.forEach((s,j)=>s.classList.toggle('on',j===cur));
+  const on=steps[cur].dataset.on.split(' ');
+  ids.forEach(id=>document.getElementById(id).classList.toggle('on',on.includes(id)));
+  [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+  try{location.hash='p'+(cur+1)}catch(e){}}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+// curva de pérdida
+const L=[0.9422,0.9656,0.8883,0.7971,0.659,0.6566,0.6818,0.4468,0.5931,0.4149,0.2708,0.3081,0.3551,0.3395,0.3543,0.3339,0.2359,0.2483,0.1564,0.2296,0.2202,0.2962,0.182,0.3109,0.3229,0.146,0.181,0.1078,0.1616,0.1895,0.1779,0.1107,0.1047,0.1065,0.105,0.0872,0.0978,0.0993,0.047,0.0699,0.0629,0.051,0.0426,0.0462,0.0396,0.0289,0.025,0.0453,0.0229,0.0462,0.023,0.0167,0.0291,0.0146,0.0072,0.0117,0.015,0.013,0.0084,0.0101,0.0063,0.0069,0.012,0.0104,0.0199,0.0157,0.0052,0.0123,0.0034,0.0046,0.0026,0.0095,0.0036,0.0046,0.0018,0.0106,0.0052,0.0109,0.0053,0.0025,0.0022,0.0022,0.0067,0.0037,0.0021,0.0016,0.0042,0.0026,0.0015,0.0014,0.0012,0.0039,0.0014,0.0015,0.0013,0.0028,0.0027,0.0014,0.0016,0.0011,0.0013,0.0012,0.0019,0.0016,0.0012,0.001,0.0013,0.0022,0.0008,0.0009,0.0009,0.0009,0.0012,0.0019,0.0017,0.0011,0.001,0.0022,0.0012,0.0015,0.0011,0.0012,0.0011,0.0011,0.0012,0.001,0.0013,0.0014,0.0008,0.0011,0.0009];
+(function(){const s=document.getElementById('loss'),W=520,H=190,l=44,r=12,t=10,b=34;
+ const x=i=>l+(W-l-r)*i/(L.length-1), y=v=>t+(H-t-b)*(1-v/1.0);
+ let g='';[0,0.25,0.5,0.75,1].forEach(v=>{g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#e5e9ee"/><text x="${l-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#5b6770">${v.toFixed(2).replace('.',',')}</text>`});
+ [0,30,60,90,130].forEach(i=>{g+=`<text x="${x(i)}" y="${H-16}" font-size="11" text-anchor="middle" fill="#5b6770">${i+1}</text>`});
+ g+=`<text x="${(l+W-r)/2}" y="${H-2}" font-size="11" text-anchor="middle" fill="#5b6770">paso de optimización</text>`;
+ g+=`<line x1="${x(59)}" x2="${x(59)}" y1="${t}" y2="${H-b}" stroke="#E08A2C" stroke-dasharray="4 3"/><text x="${x(59)+5}" y="${t+12}" font-size="11" fill="#E08A2C">paso 60: pérdida &lt; 0,01</text>`;
+ g+=`<polyline fill="none" stroke="#2C6AA0" stroke-width="2" points="${L.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ s.innerHTML=g})();
+// barras de resultados
+const R=[['Control · prompt directo (Entrega 1)',0.909,'ctrl'],['QLoRA solo, una llamada (Entrega 2)',1.130,'best'],['Tres agentes (Entrega 3)',0.453,''],['Analista Qwen3 sin thinking',0.802,''],['Analista Qwen3 con thinking',0.671,'']];
+document.getElementById('bars').innerHTML=R.map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><div class="t" style="width:${v/1.2*100}%"></div><b>${v.toFixed(3).replace('.',',')}</b></div>`).join('')+'<div style="color:#5b6770;font-size:13px">Media FOM-5 v2 (0–5), mismos 15 enunciados, respuesta vacía = 0.</div>';
+go(Math.max(0,(parseInt((location.hash||'').replace('#p',''))||1)-1));
+</script>
+</body>
+</html>

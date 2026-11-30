@@ -230,3 +230,16 @@ Colab volvió a asignar una T4 y el cuaderno 04 corrió completo en fp16, la mis
   - Respeta el formato de la E2.
   - Usa $x_i$ de apertura y $y_{ij}$ de asignación, con $\sum x_i = 2$ y cada sector asignado una vez.
   - Le faltan $p_j$ en el objetivo y el vínculo $y_{ij} \le x_i$: escribe $x_i + y_{ij} \le 1$, que es incorrecto.
+
+## 30-11-2026 (noche) · Página de la entrega, demostración en vivo y apoyo visual
+
+- **README como página de la entrega**, con el formato de la Entrega 2: barra de enlaces, índice y once secciones (continuidad, elección del agente, datos, curva, sistema, resultados, por qué no mejora, casos de falla, demostración, archivos y reproducción). Subpáginas: análisis, casos, diagramas, guion del video y bitácora.
+- **Cuaderno principal `Deliverable_4.ipynb`**, que reemplaza a `colab/04_demo_video.ipynb`. Sigue la línea de la Entrega 3:
+  - La sección 2 corre en vivo el caso oftalmológico, primero con el Formulador afinado y luego con el base.
+  - La sección 3 contrasta esas respuestas con las de las Entregas 1 y 2 y con la referencia.
+  - Las secciones 4 y 5 son opcionales: los 15 problemas y el juez.
+- **`sistema/en_vivo.py`.** Lanza la corrida y lee las trazas cada segundo; el orquestador vacía cada evento apenas ocurre. Muestra una tarjeta breve por mensaje y marca con ★ el paso del adapter. Probado en la GPU local (nf4).
+- `demo_video.py --runs` elige qué corridas hacer y en qué orden.
+- **`docs/video/sistema_visual.html`.** Siete pantallas con el caso real que resaltan dónde actúa el fine-tuning, como apoyo mientras se explica. `docs/video/README.md` tiene el guion.
+- **Curva de pérdida.** Ahora tiene leyenda: azul es la pérdida y naranja la tasa de aprendizaje (`entrenamiento/graficar_curva.py`, la misma función que usa `train_qlora.py`).
+- **Informe.** La separación con la evaluación queda en una frase, sin el término técnico. La pauta pide demostrarla, así que se mantiene.

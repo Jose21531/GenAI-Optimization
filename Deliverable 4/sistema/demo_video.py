@@ -35,7 +35,12 @@ def main(argv=None):
     parser.add_argument("--adapter-source", choices=("hf", "zip"), default="hf")
     parser.add_argument("--base-precision", choices=("fp16", "nf4"), default="fp16",
                         help="nf4 para correr la demo en una GPU de 4 GB (junto con --precision nf4)")
+    parser.add_argument("--runs", default="base,afinado",
+                        help="corridas y su orden, separadas por coma (por ejemplo afinado,base)")
     args = parser.parse_args(argv)
+    runs = [r.strip() for r in args.runs.split(",") if r.strip()]
+    if not runs or any(r not in RUNS for r in runs):
+        parser.error("--runs acepta solo base y afinado")
 
     import torch
 
@@ -44,7 +49,8 @@ def main(argv=None):
     raw, config = run_e4.load_config(args.config)
     precision = args.precision or raw["analyst_model"].get("precision", "fp16")
     cases = run_e4.load_cases("diagnostic")
-    for name, adapter_on in RUNS.items():
+    for name in runs:
+        adapter_on = RUNS[name]
         ident = run_e4.identity("diagnostic", args.config, raw, cases, precision)
         ident["formulador_adapter"] = adapter_on
         ident["base_precision"] = args.base_precision
@@ -64,7 +70,8 @@ def main(argv=None):
                              precision=precision,
                              max_new_tokens=int(raw["generation"]["max_new_tokens"]["analista"]))
         router = RoleRouter(base, analyst)
-        for name, adapter_on in RUNS.items():
+        for name in runs:
+            adapter_on = RUNS[name]
             print(f"\n=== Formulador {name} (adapter {'encendido' if adapter_on else 'apagado'}) ===", flush=True)
             run_e4.run_cases(router, config_for(config, adapter_on), cases, args.out / name, f"demo-{name}")
 
