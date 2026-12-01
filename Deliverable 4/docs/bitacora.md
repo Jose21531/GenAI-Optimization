@@ -243,3 +243,8 @@ Colab volvió a asignar una T4 y el cuaderno 04 corrió completo en fp16, la mis
 - **`docs/video/sistema_visual.html`.** Siete pantallas con el caso real que resaltan dónde actúa el fine-tuning, como apoyo mientras se explica. `docs/video/README.md` tiene el guion.
 - **Curva de pérdida.** Ahora tiene leyenda: azul es la pérdida y naranja la tasa de aprendizaje (`entrenamiento/graficar_curva.py`, la misma función que usa `train_qlora.py`).
 - **Informe.** La separación con la evaluación queda en una frase, sin el término técnico. La pauta pide demostrarla, así que se mantiene.
+
+## 30-11-2026 · Actualización del enlace del video en el informe
+
+- Se reemplazó el enlace del botón Video en `informe/informe.tex` y en el hipervínculo de `informe/informe.pdf` por https://drive.google.com/drive/folders/1fB6KGxyHtk3Gl2g75xHgga4HncrqOvJq?usp=sharing.
+- Se verificó que el PDF conserva su contenido y presentación, y que los demás enlaces permanecen iguales.
